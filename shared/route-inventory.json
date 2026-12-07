@@ -1,0 +1,914 @@
+[
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "LOGIN",
+    "method": "POST",
+    "file": "adminAuthRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ME",
+    "method": "GET",
+    "file": "adminAuthRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "LOGOUT",
+    "method": "POST",
+    "file": "adminAuthRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PAYMENT_GATEWAYS",
+    "method": "GET",
+    "file": "api.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "OPPORTUNITIES_BY_SLUG_APPLICATIONS",
+    "method": "POST",
+    "file": "applicationRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_CATEGORY",
+    "method": "GET",
+    "file": "artCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_CATEGORY_CREATE",
+    "method": "GET",
+    "file": "artCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_CATEGORY_CREATE",
+    "method": "POST",
+    "file": "artCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_CATEGORY_BY_ID_EDIT",
+    "method": "GET",
+    "file": "artCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_CATEGORY_BY_ID_EDIT",
+    "method": "POST",
+    "file": "artCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_CATEGORY_BY_ID_STATUS",
+    "method": "POST",
+    "file": "artCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_PROFILES",
+    "method": "GET",
+    "file": "artistProfileRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_PROFILES_CREATE",
+    "method": "GET",
+    "file": "artistProfileRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_PROFILES_CREATE",
+    "method": "POST",
+    "file": "artistProfileRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_PROFILES_BY_ID_EDIT",
+    "method": "GET",
+    "file": "artistProfileRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_PROFILES_BY_ID_EDIT",
+    "method": "POST",
+    "file": "artistProfileRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_PROFILES_BY_ID_STATUS",
+    "method": "POST",
+    "file": "artistProfileRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_STORIES",
+    "method": "GET",
+    "file": "artistStoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_STORIES_CREATE",
+    "method": "GET",
+    "file": "artistStoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_STORIES_CREATE",
+    "method": "POST",
+    "file": "artistStoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_STORIES_BY_ID_EDIT",
+    "method": "GET",
+    "file": "artistStoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_STORIES_BY_ID_EDIT",
+    "method": "POST",
+    "file": "artistStoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ARTIST_STORIES_BY_ID_STATUS",
+    "method": "POST",
+    "file": "artistStoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_PRODUCTS",
+    "method": "GET",
+    "file": "artProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_PRODUCTS_CREATE",
+    "method": "GET",
+    "file": "artProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_PRODUCTS_CREATE",
+    "method": "POST",
+    "file": "artProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_PRODUCTS_BY_ID_EDIT",
+    "method": "GET",
+    "file": "artProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_PRODUCTS_BY_ID_EDIT",
+    "method": "POST",
+    "file": "artProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ART_PRODUCTS_BY_ID_STATUS",
+    "method": "POST",
+    "file": "artProductRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_SIGNUP",
+    "method": "POST",
+    "file": "authRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_LOGIN",
+    "method": "POST",
+    "file": "authRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_ME",
+    "method": "GET",
+    "file": "authRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_LOGOUT",
+    "method": "POST",
+    "file": "authRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PAINTINGS",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PAINTINGS_BY_SLUG",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "CRAFTS",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "CRAFTS_BY_SLUG",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ARTISTS",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ARTISTS_BY_SLUG",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "STORIES",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "STORIES_BY_SLUG",
+    "method": "GET",
+    "file": "catalogRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_ORDERS",
+    "method": "GET",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_ITEMS_BY_ID_FULFILL",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_INVENTORY",
+    "method": "GET",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_INVENTORY_BY_TYPE_BY_ID",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_REPORTS",
+    "method": "GET",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_HISTORY",
+    "method": "GET",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_PAYMENTS",
+    "method": "GET",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_PREVIEW",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_PAYMENTS_BY_REFERENCE_VERIFY",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_SETTINGS",
+    "method": "GET",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_SETTINGS",
+    "method": "PUT",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_PAYOUTS",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_RECONCILE",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "COMMERCE_PAYMENTS_BY_REFERENCE_LINK",
+    "method": "POST",
+    "file": "commerceAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_CATEGORIES",
+    "method": "GET",
+    "file": "craftCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_CATEGORIES_CREATE",
+    "method": "GET",
+    "file": "craftCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_CATEGORIES_CREATE",
+    "method": "POST",
+    "file": "craftCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_CATEGORIES_BY_ID_EDIT",
+    "method": "GET",
+    "file": "craftCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_CATEGORIES_BY_ID_EDIT",
+    "method": "POST",
+    "file": "craftCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_CATEGORIES_BY_ID_STATUS",
+    "method": "POST",
+    "file": "craftCategoryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_PRODUCTS",
+    "method": "GET",
+    "file": "craftProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_PRODUCTS_CREATE",
+    "method": "GET",
+    "file": "craftProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_PRODUCTS_CREATE",
+    "method": "POST",
+    "file": "craftProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_PRODUCTS_BY_ID_EDIT",
+    "method": "GET",
+    "file": "craftProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_PRODUCTS_BY_ID_EDIT",
+    "method": "POST",
+    "file": "craftProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CRAFT_PRODUCTS_BY_ID_STATUS",
+    "method": "POST",
+    "file": "craftProductRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ROOT",
+    "method": "GET",
+    "file": "dashboardRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "DELIVERY_PINCODES_BY_PINCODE",
+    "method": "GET",
+    "file": "deliveryRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ENQUIRIES",
+    "method": "POST",
+    "file": "enquiryRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS",
+    "method": "GET",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS_EDIT_NEW",
+    "method": "GET",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS_EDIT_NEW",
+    "method": "POST",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS_EDIT_BY_ID",
+    "method": "GET",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS_EDIT_BY_ID",
+    "method": "POST",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS_BY_ID_TOGGLE",
+    "method": "POST",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_EVENTS_BY_ID_DELETE",
+    "method": "POST",
+    "file": "eventRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS",
+    "method": "GET",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS_EDIT_NEW",
+    "method": "GET",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS_EDIT_NEW",
+    "method": "POST",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS_EDIT_BY_ID",
+    "method": "GET",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS_EDIT_BY_ID",
+    "method": "POST",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS_BY_ID_TOGGLE",
+    "method": "POST",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_BANNERS_BY_ID_DELETE",
+    "method": "POST",
+    "file": "homeBannerRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS",
+    "method": "GET",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS_EDIT_NEW",
+    "method": "GET",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS_EDIT_NEW",
+    "method": "POST",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS_EDIT_BY_ID",
+    "method": "GET",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS_EDIT_BY_ID",
+    "method": "POST",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS_BY_ID_TOGGLE",
+    "method": "POST",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CONTENT_CRAFTS_BY_ID_DELETE",
+    "method": "POST",
+    "file": "homeCraftRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_INBOX_ENQUIRIES",
+    "method": "GET",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_INBOX_ENQUIRIES_BY_ID_REVIEW",
+    "method": "POST",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_INBOX_SUBMISSIONS",
+    "method": "GET",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_INBOX_SUBMISSIONS_BY_ID_REVIEW",
+    "method": "POST",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_INBOX_APPLICATIONS",
+    "method": "GET",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_INBOX_APPLICATIONS_BY_ID_REVIEW",
+    "method": "POST",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_APPLICATIONS_BY_ID_SAMPLE",
+    "method": "GET",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "MEDIA",
+    "method": "GET",
+    "file": "mediaRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "MEDIA",
+    "method": "POST",
+    "file": "mediaRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "MYTESTROUTE",
+    "method": "GET",
+    "file": "myRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS",
+    "method": "GET",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS_EDIT_NEW",
+    "method": "GET",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS_EDIT_NEW",
+    "method": "POST",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS_EDIT_BY_ID",
+    "method": "GET",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS_EDIT_BY_ID",
+    "method": "POST",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS_BY_ID_TOGGLE",
+    "method": "POST",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_NEWS_BY_ID_DELETE",
+    "method": "POST",
+    "file": "newsRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES",
+    "method": "GET",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_EDIT_NEW",
+    "method": "GET",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_EDIT_NEW",
+    "method": "POST",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_EDIT_BY_ID",
+    "method": "GET",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_EDIT_BY_ID",
+    "method": "POST",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_BY_ID_TOGGLE",
+    "method": "POST",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_BY_ID_DELETE",
+    "method": "POST",
+    "file": "opportunityRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "CHECKOUT_QUOTE",
+    "method": "POST",
+    "file": "orderRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ORDERS",
+    "method": "POST",
+    "file": "orderRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ORDERS",
+    "method": "GET",
+    "file": "orderRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ORDERS_BY_ID",
+    "method": "GET",
+    "file": "orderRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ORDERS_BY_ID_CANCEL",
+    "method": "POST",
+    "file": "orderRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "PAGES",
+    "method": "GET",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "PAGES_BY_PAGE",
+    "method": "GET",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "PAGES_BY_PAGE_SECTIONS_BY_KEY",
+    "method": "POST",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "PAGES_BY_PAGE_IMAGE",
+    "method": "POST",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_SECTIONS",
+    "method": "GET",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_SECTIONS_BY_KEY",
+    "method": "POST",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "CALLBACK_ENDPOINTS",
+    "key": "WEBHOOKS_BY_GATEWAY",
+    "method": "POST",
+    "file": "paymentCallbackRoutes.js"
+  },
+  {
+    "namespace": "CALLBACK_ENDPOINTS",
+    "key": "BY_REFERENCE",
+    "method": "GET",
+    "file": "paymentCallbackRoutes.js"
+  },
+  {
+    "namespace": "CALLBACK_ENDPOINTS",
+    "key": "BY_REFERENCE",
+    "method": "POST",
+    "file": "paymentCallbackRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "ORDERS_BY_ID_PAYMENT",
+    "method": "POST",
+    "file": "paymentRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PAYMENTS_BY_REFERENCE_VERIFY",
+    "method": "POST",
+    "file": "paymentRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS",
+    "method": "GET",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS_EDIT_NEW",
+    "method": "GET",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS_EDIT_NEW",
+    "method": "POST",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS_EDIT_BY_ID",
+    "method": "GET",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS_EDIT_BY_ID",
+    "method": "POST",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS_BY_ID_TOGGLE",
+    "method": "POST",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_PODCASTS_BY_ID_DELETE",
+    "method": "POST",
+    "file": "podcastRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "SITE",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "EVENTS",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "EVENTS_BY_SLUG",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PODCASTS",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PODCASTS_BY_SLUG",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "OPPORTUNITIES",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "OPPORTUNITIES_BY_SLUG",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "NEWS",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "NEWS_BY_SLUG",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "HOMEPAGE_BANNERS",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "HOMEPAGE_CRAFTS",
+    "method": "GET",
+    "file": "publicRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "OPPORTUNITY_SUBMISSIONS",
+    "method": "POST",
+    "file": "submissionRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "USERS",
+    "method": "GET",
+    "file": "userRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "USERS_BY_ID_STATUS",
+    "method": "POST",
+    "file": "userRoutes.js"
+  }
+]

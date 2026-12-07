@@ -1,0 +1,11 @@
+import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { protect } from '../middleware/auth.js';
+import paymentController from '../controllers/paymentController.js';
+const router = Router();
+const controller = paymentController();
+const limit = rateLimit({ windowMs: 60000, limit: 30 });
+router.post(PUBLIC_ENDPOINTS.ORDERS_BY_ID_PAYMENT, protect('user'), limit, controller.create);
+router.post(PUBLIC_ENDPOINTS.PAYMENTS_BY_REFERENCE_VERIFY, protect('user'), limit, controller.verify);
+export default router;

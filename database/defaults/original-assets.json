@@ -1,0 +1,80 @@
+{
+  "source": "https://kala-ka-kissa.fillipsoftware.com/",
+  "bundle": "/assets/index-B2rWjZ8P.js",
+  "routes": [
+    "/",
+    "/about",
+    "/paintings",
+    "/paintings/:slug",
+    "/gallery",
+    "/gallery/:slug",
+    "/crafts",
+    "/crafts/:slug",
+    "/artists",
+    "/artists/:slug",
+    "/stories",
+    "/stories/:slug",
+    "/events",
+    "/podcasts",
+    "/opportunities",
+    "/opportunities/submit",
+    "/opportunities/:slug",
+    "/enquire",
+    "/login",
+    "/signup"
+  ],
+  "assets": [
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/logo-ITyGK9OE.png",
+      "name": "logo-ITyGK9OE.png"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/canvas-Ddl0ksWu.png",
+      "name": "canvas-Ddl0ksWu.png"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/hero-xSWZnKSy.png",
+      "name": "hero-xSWZnKSy.png"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/dance-DfRY2VQJ.jpg",
+      "name": "dance-DfRY2VQJ.jpg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/pottery-ScW63Jvl.jpg",
+      "name": "pottery-ScW63Jvl.jpg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/music-BMp06Awl.jpg",
+      "name": "music-BMp06Awl.jpg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/painting-Dh7c5Afh.jpg",
+      "name": "painting-Dh7c5Afh.jpg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/singhing-BOXPFeJn.jpg",
+      "name": "singhing-BOXPFeJn.jpg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/krishna-art-painting-F2OkLrkW.jpg",
+      "name": "krishna-art-painting-F2OkLrkW.jpg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/about-hero-BFpHb-ck.png",
+      "name": "about-hero-BFpHb-ck.png"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/founder-image-2-C16vZ8bc.png",
+      "name": "founder-image-2-C16vZ8bc.png"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/founder-image-CoTQsx-T.jpeg",
+      "name": "founder-image-CoTQsx-T.jpeg"
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/logo.png",
+      "name": "logo.png"
+    }
+  ]
+}

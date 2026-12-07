@@ -1,0 +1,11 @@
+{
+  "name": "@kala/api-contract",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./apiEndpoints.js"
+  },
+  "files": [
+    "apiEndpoints.js"
+  ]
+}

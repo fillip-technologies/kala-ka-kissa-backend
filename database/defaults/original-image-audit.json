@@ -1,0 +1,352 @@
+{
+  "source": "https://kala-ka-kissa.fillipsoftware.com/",
+  "bundle": "/assets/index-B2rWjZ8P.js",
+  "verifiedAt": "2026-12-03T08:34:34.070Z",
+  "routes": [
+    "/",
+    "/about",
+    "/paintings",
+    "/paintings/:slug",
+    "/gallery",
+    "/gallery/:slug",
+    "/crafts",
+    "/crafts/:slug",
+    "/artists",
+    "/artists/:slug",
+    "/stories",
+    "/stories/:slug",
+    "/events",
+    "/podcasts",
+    "/opportunities",
+    "/opportunities/submit",
+    "/opportunities/:slug",
+    "/enquire",
+    "/login",
+    "/signup"
+  ],
+  "assets": [
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/logo-ITyGK9OE.png",
+      "name": "logo-ITyGK9OE.png",
+      "localUrl": "/admin-assets/original/logo-ITyGK9OE.png",
+      "defaultName": "logo.png",
+      "bytes": 853960,
+      "sha256": "8b8ef80945084eb7d00cdbb6f220388e52055c5478ef1978cccb715cf13504c8",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/canvas-Ddl0ksWu.png",
+      "name": "canvas-Ddl0ksWu.png",
+      "localUrl": "/admin-assets/original/canvas-Ddl0ksWu.png",
+      "defaultName": "canvas.png",
+      "bytes": 2536666,
+      "sha256": "f07957ba4e514faa387a0424fcad73d631f9dfec2fd90377284c588726db6c55",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/hero-xSWZnKSy.png",
+      "name": "hero-xSWZnKSy.png",
+      "localUrl": "/admin-assets/original/hero-xSWZnKSy.png",
+      "defaultName": "hero.png",
+      "bytes": 2220683,
+      "sha256": "45ed2fd24e26bf2d60d8b1cbd3cbd3a3e2bdfaf78c2b92519973af5c4f065382",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/dance-DfRY2VQJ.jpg",
+      "name": "dance-DfRY2VQJ.jpg",
+      "localUrl": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+      "defaultName": "dance.jpg",
+      "bytes": 68673,
+      "sha256": "184e423c79d15ea7ae93a6da036e2ce9921106efcd438feb98be49d2f73cda3d",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/pottery-ScW63Jvl.jpg",
+      "name": "pottery-ScW63Jvl.jpg",
+      "localUrl": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+      "defaultName": "pottery.jpg",
+      "bytes": 74948,
+      "sha256": "978915286ce122f4a6e0682f687d9f88a5dd65e90e54b18c1956a74b870c9603",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/music-BMp06Awl.jpg",
+      "name": "music-BMp06Awl.jpg",
+      "localUrl": "/admin-assets/original/music-BMp06Awl.jpg",
+      "defaultName": "music.jpg",
+      "bytes": 56632,
+      "sha256": "1289a1cfdd3d8e603838a4758aa5bc6eaa9f14ffc9192925a70d06b3d4ad2d43",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/painting-Dh7c5Afh.jpg",
+      "name": "painting-Dh7c5Afh.jpg",
+      "localUrl": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+      "defaultName": "painting.jpg",
+      "bytes": 181738,
+      "sha256": "f61ff53798617b5d142a6340142ed237eb17b0f79c2b3599f22ea4562644b61b",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/singhing-BOXPFeJn.jpg",
+      "name": "singhing-BOXPFeJn.jpg",
+      "localUrl": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+      "defaultName": "singhing.jpg",
+      "bytes": 71830,
+      "sha256": "5dfac048baf93d90786ec97785c94c094b34c53ad816541c0db9bf50d0eeb4ad",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/krishna-art-painting-F2OkLrkW.jpg",
+      "name": "krishna-art-painting-F2OkLrkW.jpg",
+      "localUrl": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+      "defaultName": "krishna-art-painting.jpg",
+      "bytes": 79901,
+      "sha256": "9a56462d7dfba6f979aa24e03d33a1319d169eace5eac35c294cf6aab712127e",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/about-hero-BFpHb-ck.png",
+      "name": "about-hero-BFpHb-ck.png",
+      "localUrl": "/admin-assets/original/about-hero-BFpHb-ck.png",
+      "defaultName": "about-hero.png",
+      "bytes": 2217070,
+      "sha256": "e1f6d9b49f8ea6301b6045d7737a01dd6c64183eb72a6bb8b0f7369729c71007",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/founder-image-2-C16vZ8bc.png",
+      "name": "founder-image-2-C16vZ8bc.png",
+      "localUrl": "/admin-assets/original/founder-image-2-C16vZ8bc.png",
+      "defaultName": "founder-image-2.png",
+      "bytes": 2474697,
+      "sha256": "1660718b4f6d900cb09c17ef13f6f2f85b5ea5ea8bd729dc5151d685dbc2ccdf",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/assets/founder-image-CoTQsx-T.jpeg",
+      "name": "founder-image-CoTQsx-T.jpeg",
+      "localUrl": "/admin-assets/original/founder-image-CoTQsx-T.jpeg",
+      "defaultName": "founder-image.jpeg",
+      "bytes": 580194,
+      "sha256": "8d675602cfae028005d26a905ee87940cb02087a430460cd94c2f948c6168c3d",
+      "matchesLocalDefault": false
+    },
+    {
+      "sourceUrl": "https://kala-ka-kissa.fillipsoftware.com/logo.png",
+      "name": "logo.png",
+      "localUrl": "/admin-assets/original/logo.png",
+      "defaultName": "logo.png",
+      "bytes": 853960,
+      "sha256": "8b8ef80945084eb7d00cdbb6f220388e52055c5478ef1978cccb715cf13504c8",
+      "matchesLocalDefault": false
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "label": "Home Page",
+      "sections": [
+        "home-artist-opportunities",
+        "home-artist-spotlight",
+        "home-art-news",
+        "home-bazaar",
+        "home-exhibitions-events",
+        "home-four-kisse",
+        "home-marquee-strips",
+        "home-story-statement",
+        "home-street-podcasts",
+        "home-submit-work"
+      ],
+      "images": [
+        "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "/admin-assets/original/painting-Dh7c5Afh.jpg"
+      ]
+    },
+    {
+      "key": "about",
+      "label": "About Us",
+      "sections": [
+        "page-about-about-hero",
+        "about-content",
+        "page-about-founder-note",
+        "contact-content",
+        "page-about-join-kissa",
+        "page-about-mission-vision",
+        "page-about-our-story",
+        "page-about-our-values"
+      ],
+      "images": [
+        "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "/admin-assets/original/music-BMp06Awl.jpg",
+        "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "/admin-assets/original/singhing-BOXPFeJn.jpg",
+        "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "/admin-assets/original/founder-image-2-C16vZ8bc.png",
+        "/admin-assets/original/founder-image-CoTQsx-T.jpeg"
+      ]
+    },
+    {
+      "key": "paintings",
+      "label": "Shop Paintings",
+      "sections": [
+        "paintings-content",
+        "page-paintings-painting-detail",
+        "page-paintings-painting-story",
+        "page-paintings-painting-suggestions",
+        "page-paintings-painting-card",
+        "page-paintings-paintings-collection",
+        "page-paintings-paintings-hero"
+      ],
+      "images": []
+    },
+    {
+      "key": "crafts",
+      "label": "Shop Crafts",
+      "sections": [
+        "page-crafts-craft-card",
+        "page-crafts-crafts-edits",
+        "crafts-content",
+        "page-crafts-crafts-hero",
+        "page-crafts-crafts-products",
+        "page-crafts-craft-detail",
+        "page-crafts-craft-suggestions"
+      ],
+      "images": [
+        "/admin-assets/original/pottery-ScW63Jvl.jpg"
+      ]
+    },
+    {
+      "key": "artists",
+      "label": "Artist Profiles",
+      "sections": [
+        "page-artists-artist-card",
+        "page-artists-artists-directory",
+        "page-artists-artists-hero",
+        "page-artists-artist-intro",
+        "page-artists-artist-more",
+        "page-artists-artist-portfolio"
+      ],
+      "images": []
+    },
+    {
+      "key": "stories",
+      "label": "Stories of Artists",
+      "sections": [
+        "page-stories-story-article",
+        "page-stories-story-artist-band",
+        "page-stories-story-header",
+        "page-stories-story-more",
+        "page-stories-stories-hero",
+        "page-stories-stories-listing",
+        "page-stories-story-card"
+      ],
+      "images": []
+    },
+    {
+      "key": "events",
+      "label": "Exhibitions & Events",
+      "sections": [
+        "page-events-events-hero",
+        "page-events-events-listing"
+      ],
+      "images": []
+    },
+    {
+      "key": "podcasts",
+      "label": "Street Podcasts",
+      "sections": [
+        "page-podcasts-episode-card",
+        "page-podcasts-podcasts-hero",
+        "page-podcasts-podcasts-listing"
+      ],
+      "images": []
+    },
+    {
+      "key": "opportunities",
+      "label": "Artist Opportunities",
+      "sections": [
+        "page-opportunities-apply-form",
+        "page-opportunities-opportunity-more",
+        "page-opportunities-opportunity-overview",
+        "page-opportunities-opportunities-hero",
+        "page-opportunities-opportunities-listings"
+      ],
+      "images": []
+    },
+    {
+      "key": "submit-opportunity",
+      "label": "Submit an Opportunity",
+      "sections": [
+        "page-submit-opportunity-submit-opportunity-form",
+        "submit-opportunity-content",
+        "page-submit-opportunity-submit-opportunity-hero",
+        "page-submit-opportunity-submit-opportunity-stories"
+      ],
+      "images": [
+        "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "/admin-assets/original/music-BMp06Awl.jpg",
+        "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "/admin-assets/original/singhing-BOXPFeJn.jpg",
+        "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+      ]
+    },
+    {
+      "key": "enquire",
+      "label": "Enquire",
+      "sections": [
+        "contact-content",
+        "enquire-content",
+        "page-enquire-enquire-faq",
+        "page-enquire-enquire-hero",
+        "page-enquire-enquire-hero-slideshow",
+        "page-enquire-enquiry-form"
+      ],
+      "images": [
+        "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "/admin-assets/original/music-BMp06Awl.jpg",
+        "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "/admin-assets/original/singhing-BOXPFeJn.jpg",
+        "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+      ]
+    },
+    {
+      "key": "login",
+      "label": "Login",
+      "sections": [
+        "page-login-login-page"
+      ],
+      "images": [
+        "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+      ]
+    },
+    {
+      "key": "signup",
+      "label": "Signup",
+      "sections": [
+        "page-signup-signup-page"
+      ],
+      "images": [
+        "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "/admin-assets/original/music-BMp06Awl.jpg",
+        "/admin-assets/original/singhing-BOXPFeJn.jpg"
+      ]
+    },
+    {
+      "key": "navigation",
+      "label": "Navbar & Footer",
+      "sections": [
+        "navigation",
+        "footer"
+      ],
+      "images": []
+    }
+  ]
+}

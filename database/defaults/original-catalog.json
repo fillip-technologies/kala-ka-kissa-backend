@@ -1,0 +1,3718 @@
+{
+  "source": "https://kala-ka-kissa.fillipsoftware.com/",
+  "bundle": "/assets/index-B2rWjZ8P.js",
+  "verifiedAt": "2026-12-03T08:39:18.317Z",
+  "records": {
+    "artists": [
+      {
+        "id": "a-001",
+        "slug": "sunita-devi",
+        "name": "Sunita Devi",
+        "discipline": "Madhubani Painter",
+        "location": "Madhubani, Bihar",
+        "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "artForm": "Painting",
+        "region": "East",
+        "works": 140,
+        "years": 32,
+        "commissions": true,
+        "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "work": [
+          "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "/admin-assets/original/painting-Dh7c5Afh.jpg"
+        ],
+        "quote": "My grandmother painted on mud walls for weddings. I paint on paper so the walls can travel.",
+        "bio": "Self-taught from the age of nine, Sunita works only with pigments she grinds herself — turmeric, indigo, soot and flowers.",
+        "achievements": [
+          "State Award for Folk Art, 2019",
+          "India Art Fair, 2023"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-002",
+        "slug": "ramesh-prajapati",
+        "name": "Ramesh Prajapati",
+        "discipline": "Potter",
+        "location": "Khurja, Uttar Pradesh",
+        "portrait": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "artForm": "Pottery",
+        "region": "North",
+        "works": 320,
+        "years": 25,
+        "commissions": true,
+        "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "work": [
+          "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "/admin-assets/original/pottery-ScW63Jvl.jpg"
+        ],
+        "quote": "Clay remembers every mistake. That is why I trust it more than people.",
+        "bio": "Ramesh Prajapati is a potter from Khurja, Uttar Pradesh, with 25 years of practice behind them. Ramesh learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-003",
+        "slug": "ananya-iyer",
+        "name": "Ananya Iyer",
+        "discipline": "Bharatanatyam Dancer",
+        "location": "Chennai, Tamil Nadu",
+        "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "artForm": "Dance",
+        "region": "South",
+        "works": 48,
+        "years": 12,
+        "commissions": false,
+        "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "work": [
+          "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "/admin-assets/original/singhing-BOXPFeJn.jpg"
+        ],
+        "quote": "The audience sees ninety seconds. My feet remember twelve years.",
+        "bio": "Ananya Iyer is a bharatanatyam dancer from Chennai, Tamil Nadu, with 12 years of practice behind them. Ananya learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-004",
+        "slug": "kabir-sen",
+        "name": "Kabir Sen",
+        "discipline": "Street Vocalist",
+        "location": "Kolkata, West Bengal",
+        "portrait": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+        "artForm": "Music",
+        "region": "East",
+        "works": 26,
+        "years": 9,
+        "commissions": true,
+        "cover": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+        "work": [
+          "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "/admin-assets/original/music-BMp06Awl.jpg",
+          "/admin-assets/original/singhing-BOXPFeJn.jpg"
+        ],
+        "quote": "Park Street taught me to sing louder than the traffic — and softer than a secret.",
+        "bio": "Kabir Sen is a street vocalist from Kolkata, West Bengal, with 9 years of practice behind them. Kabir learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-005",
+        "slug": "imran-qureshi",
+        "name": "Imran Qureshi",
+        "discipline": "Sitar Player",
+        "location": "Lucknow, Uttar Pradesh",
+        "portrait": "/admin-assets/original/music-BMp06Awl.jpg",
+        "artForm": "Music",
+        "region": "North",
+        "works": 60,
+        "years": 21,
+        "commissions": true,
+        "cover": "/admin-assets/original/music-BMp06Awl.jpg",
+        "work": [
+          "/admin-assets/original/music-BMp06Awl.jpg",
+          "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "/admin-assets/original/music-BMp06Awl.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Imran Qureshi is a sitar player from Lucknow, Uttar Pradesh, with 21 years of practice behind them. Imran learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-006",
+        "slug": "aarav-mehta",
+        "name": "Aarav Mehta",
+        "discipline": "Contemporary Painter",
+        "location": "Jaipur, Rajasthan",
+        "portrait": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "artForm": "Painting",
+        "region": "West",
+        "works": 85,
+        "years": 11,
+        "commissions": true,
+        "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "work": [
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "/admin-assets/original/painting-Dh7c5Afh.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Aarav Mehta is a contemporary painter from Jaipur, Rajasthan, with 11 years of practice behind them. Aarav learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-007",
+        "slug": "lalit-sharma",
+        "name": "Lalit Sharma",
+        "discipline": "Pichwai Painter",
+        "location": "Nathdwara, Rajasthan",
+        "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "artForm": "Painting",
+        "region": "West",
+        "works": 64,
+        "years": 28,
+        "commissions": false,
+        "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "work": [
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Lalit Sharma is a pichwai painter from Nathdwara, Rajasthan, with 28 years of practice behind them. Lalit learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-008",
+        "slug": "meera-kumari",
+        "name": "Meera Kumari",
+        "discipline": "Folk Artist",
+        "location": "Darbhanga, Bihar",
+        "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "artForm": "Folk art",
+        "region": "East",
+        "works": 110,
+        "years": 19,
+        "commissions": true,
+        "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "work": [
+          "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Meera Kumari is a folk artist from Darbhanga, Bihar, with 19 years of practice behind them. Meera learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-009",
+        "slug": "padma-reddy",
+        "name": "Padma Reddy",
+        "discipline": "Kalamkari Artist",
+        "location": "Srikalahasti, Andhra Pradesh",
+        "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "artForm": "Folk art",
+        "region": "South",
+        "works": 72,
+        "years": 23,
+        "commissions": true,
+        "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "work": [
+          "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "/admin-assets/original/painting-Dh7c5Afh.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Padma Reddy is a kalamkari artist from Srikalahasti, Andhra Pradesh, with 23 years of practice behind them. Padma learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-010",
+        "slug": "ramkali-dhurve",
+        "name": "Ramkali Dhurve",
+        "discipline": "Gond Painter",
+        "location": "Patangarh, Madhya Pradesh",
+        "portrait": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "artForm": "Folk art",
+        "region": "Central",
+        "works": 95,
+        "years": 17,
+        "commissions": false,
+        "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "work": [
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Ramkali Dhurve is a gond painter from Patangarh, Madhya Pradesh, with 17 years of practice behind them. Ramkali learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-011",
+        "slug": "kamla-bai",
+        "name": "Kamla Bai",
+        "discipline": "Potter",
+        "location": "Kutch, Gujarat",
+        "portrait": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "artForm": "Pottery",
+        "region": "West",
+        "works": 210,
+        "years": 30,
+        "commissions": true,
+        "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "work": [
+          "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "/admin-assets/original/pottery-ScW63Jvl.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Kamla Bai is a potter from Kutch, Gujarat, with 30 years of practice behind them. Kamla learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      },
+      {
+        "id": "a-012",
+        "slug": "riya-das",
+        "name": "Riya Das",
+        "discipline": "Odissi Dancer",
+        "location": "Bhubaneswar, Odisha",
+        "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "artForm": "Dance",
+        "region": "East",
+        "works": 31,
+        "years": 8,
+        "commissions": false,
+        "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "work": [
+          "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "/admin-assets/original/dance-DfRY2VQJ.jpg"
+        ],
+        "quote": "Every piece I make carries a little of the place I come from.",
+        "bio": "Riya Das is a odissi dancer from Bhubaneswar, Odisha, with 8 years of practice behind them. Riya learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+        "achievements": [
+          "Featured artist, Kala Ka Kissa — 2026",
+          "Regional craft fair, first prize — 2023",
+          "Workshop leader, state art academy — 2021"
+        ],
+        "socials": {
+          "instagram": "#",
+          "youtube": "#"
+        },
+        "portfolio": [
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "25% 30%",
+            "zoom": 1.3
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "65% 55%",
+            "zoom": 1.5
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "80% 80%",
+            "zoom": 1.4
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "position": "40% 40%",
+            "zoom": 1.2
+          }
+        ]
+      }
+    ],
+    "paintings": [
+      {
+        "year": 2025,
+        "id": "p-001",
+        "slug": "the-peacock-bride",
+        "type": "painting",
+        "category": "Madhubani",
+        "title": "The Peacock Bride",
+        "artist": {
+          "name": "Sunita Devi",
+          "location": "Madhubani, Bihar"
+        },
+        "medium": "Natural pigments on handmade paper",
+        "size": "24 × 36 in",
+        "price": 18500,
+        "stock": 1,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "center",
+        "featured": true,
+        "ratio": "4 / 5",
+        "description": "“The Peacock Bride” is an original Madhubani painting by Sunita Devi from Madhubani, Bihar. Madhubani paintings come from the Mithila region of Bihar. Every line is drawn freehand with a nib or twig and filled with natural colours — no space on the paper is left empty.",
+        "story": "Sunita Devi learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "center",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "p-002",
+        "slug": "murlidhar",
+        "type": "painting",
+        "category": "Contemporary",
+        "title": "Murlidhar",
+        "artist": {
+          "name": "Aarav Mehta",
+          "location": "Jaipur, Rajasthan"
+        },
+        "medium": "Acrylic on canvas",
+        "size": "30 × 40 in",
+        "price": 24000,
+        "stock": 1,
+        "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "imagePosition": "center",
+        "featured": true,
+        "ratio": "1 / 1",
+        "description": "“Murlidhar” is an original Contemporary painting by Aarav Mehta from Jaipur, Rajasthan. A contemporary take on Indian themes — rooted in tradition, painted with a modern hand and palette.",
+        "story": "Aarav Mehta learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": true,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "center",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "p-003",
+        "slug": "golden-courtyard",
+        "type": "painting",
+        "category": "Folk Art",
+        "title": "Golden Courtyard",
+        "artist": {
+          "name": "Meera Kumari",
+          "location": "Darbhanga, Bihar"
+        },
+        "medium": "Gold leaf & mineral colours",
+        "size": "18 × 24 in",
+        "price": 12800,
+        "stock": 2,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "20% 60%",
+        "featured": true,
+        "ratio": "3 / 4",
+        "description": "“Golden Courtyard” is an original Folk Art painting by Meera Kumari from Darbhanga, Bihar. Folk painting traditions pass from parent to child. Colours are often ground at home from stones, flowers and soot.",
+        "story": "Meera Kumari learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "20% 60%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "p-004",
+        "slug": "blue-reverie",
+        "type": "painting",
+        "category": "Contemporary",
+        "title": "Blue Reverie",
+        "artist": {
+          "name": "Ishaan Rao",
+          "location": "Pune, Maharashtra"
+        },
+        "medium": "Acrylic on canvas",
+        "size": "24 × 24 in",
+        "price": 15500,
+        "stock": 0,
+        "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "imagePosition": "30% 35%",
+        "featured": true,
+        "ratio": "5 / 4",
+        "description": "“Blue Reverie” is an original Contemporary painting by Ishaan Rao from Pune, Maharashtra. A contemporary take on Indian themes — rooted in tradition, painted with a modern hand and palette.",
+        "story": "Ishaan Rao learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "30% 35%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "p-005",
+        "slug": "kohbar-ghar",
+        "category": "Madhubani",
+        "title": "Kohbar Ghar",
+        "artist": {
+          "name": "Sunita Devi",
+          "location": "Madhubani, Bihar"
+        },
+        "medium": "Natural pigments on handmade paper",
+        "size": "22 × 30 in",
+        "price": 16500,
+        "stock": 1,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "60% 40%",
+        "featured": false,
+        "type": "painting",
+        "ratio": "4 / 5",
+        "description": "“Kohbar Ghar” is an original Madhubani painting by Sunita Devi from Madhubani, Bihar. Madhubani paintings come from the Mithila region of Bihar. Every line is drawn freehand with a nib or twig and filled with natural colours — no space on the paper is left empty.",
+        "story": "Sunita Devi learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "60% 40%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "id": "p-006",
+        "slug": "shrinathji-at-dawn",
+        "category": "Pichwai",
+        "title": "Shrinathji at Dawn",
+        "artist": {
+          "name": "Lalit Sharma",
+          "location": "Nathdwara, Rajasthan"
+        },
+        "medium": "Stone colours & gold on cloth",
+        "size": "36 × 48 in",
+        "price": 42000,
+        "stock": 1,
+        "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "imagePosition": "40% 30%",
+        "featured": true,
+        "type": "painting",
+        "ratio": "3 / 4",
+        "description": "“Shrinathji at Dawn” is an original Pichwai painting by Lalit Sharma from Nathdwara, Rajasthan. Pichwai paintings were made to hang behind the deity at the Shrinathji temple in Nathdwara. They are painted on cloth with stone colours and real gold, often over many weeks.",
+        "story": "Lalit Sharma learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": true,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "40% 30%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "id": "p-007",
+        "slug": "tree-of-birds",
+        "category": "Gond",
+        "title": "Tree of Birds",
+        "artist": {
+          "name": "Ramkali Dhurve",
+          "location": "Patangarh, Madhya Pradesh"
+        },
+        "medium": "Acrylic on canvas",
+        "size": "24 × 24 in",
+        "price": 14200,
+        "stock": 2,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "30% 70%",
+        "featured": false,
+        "type": "painting",
+        "ratio": "4 / 5",
+        "description": "“Tree of Birds” is an original Gond painting by Ramkali Dhurve from Patangarh, Madhya Pradesh. Gond art, from the forests of central India, builds every form from dots and dashes. Trees, birds and animals are painted as living, breathing patterns.",
+        "story": "Ramkali Dhurve learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "30% 70%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "p-008",
+        "slug": "harvest-dance",
+        "category": "Warli",
+        "title": "Harvest Dance",
+        "artist": {
+          "name": "Sakharam Dhangda",
+          "location": "Dahanu, Maharashtra"
+        },
+        "medium": "Rice paste on cow-dung wash",
+        "size": "30 × 20 in",
+        "price": 9800,
+        "stock": 3,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "80% 50%",
+        "featured": false,
+        "type": "painting",
+        "ratio": "1 / 1",
+        "description": "“Harvest Dance” is an original Warli painting by Sakharam Dhangda from Dahanu, Maharashtra. Warli painting uses just circles, triangles and lines in white rice paste to tell stories of village life, harvests and dance.",
+        "story": "Sakharam Dhangda learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "80% 50%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "id": "p-009",
+        "slug": "kalpavriksha",
+        "category": "Kalamkari",
+        "title": "Kalpavriksha",
+        "artist": {
+          "name": "Padma Reddy",
+          "location": "Srikalahasti, Andhra Pradesh"
+        },
+        "medium": "Vegetable dyes on cotton",
+        "size": "28 × 40 in",
+        "price": 21000,
+        "stock": 1,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "50% 20%",
+        "featured": true,
+        "type": "painting",
+        "ratio": "3 / 4",
+        "description": "“Kalpavriksha” is an original Kalamkari painting by Padma Reddy from Srikalahasti, Andhra Pradesh. Kalamkari — \"pen work\" — is drawn with a bamboo pen and coloured with vegetable dyes, then washed and sun-dried in many stages.",
+        "story": "Padma Reddy learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": true,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "50% 20%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "id": "p-010",
+        "slug": "radha-in-the-garden",
+        "category": "Miniature",
+        "title": "Radha in the Garden",
+        "artist": {
+          "name": "Govind Soni",
+          "location": "Kishangarh, Rajasthan"
+        },
+        "medium": "Gouache & gold on wasli paper",
+        "size": "10 × 14 in",
+        "price": 27500,
+        "stock": 1,
+        "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "imagePosition": "55% 45%",
+        "featured": false,
+        "type": "painting",
+        "ratio": "5 / 4",
+        "description": "“Radha in the Garden” is an original Miniature painting by Govind Soni from Kishangarh, Rajasthan. Rajasthani miniatures are painted with squirrel-hair brushes, sometimes a single hair, using mineral pigments and gold on wasli paper.",
+        "story": "Govind Soni learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": true,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "55% 45%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "id": "p-011",
+        "slug": "village-fair",
+        "category": "Folk Art",
+        "title": "Village Fair",
+        "artist": {
+          "name": "Meera Kumari",
+          "location": "Darbhanga, Bihar"
+        },
+        "medium": "Mineral colours on paper",
+        "size": "20 × 26 in",
+        "price": 11200,
+        "stock": 0,
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "imagePosition": "10% 30%",
+        "featured": false,
+        "type": "painting",
+        "ratio": "4 / 5",
+        "description": "“Village Fair” is an original Folk Art painting by Meera Kumari from Darbhanga, Bihar. Folk painting traditions pass from parent to child. Colours are often ground at home from stones, flowers and soot.",
+        "story": "Meera Kumari learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": false,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "10% 30%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "id": "p-012",
+        "slug": "monsoon-raga",
+        "category": "Contemporary",
+        "title": "Monsoon Raga",
+        "artist": {
+          "name": "Aarav Mehta",
+          "location": "Jaipur, Rajasthan"
+        },
+        "medium": "Oil on canvas",
+        "size": "36 × 36 in",
+        "price": 36000,
+        "stock": 1,
+        "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "imagePosition": "70% 60%",
+        "featured": false,
+        "type": "painting",
+        "ratio": "3 / 4",
+        "description": "“Monsoon Raga” is an original Contemporary painting by Aarav Mehta from Jaipur, Rajasthan. A contemporary take on Indian themes — rooted in tradition, painted with a modern hand and palette.",
+        "story": "Aarav Mehta learned to paint by watching elders at home, and has spent years refining the craft. Each piece takes weeks of patient work — this one is signed on the back and comes with a certificate of authenticity.",
+        "framed": true,
+        "views": [
+          {
+            "type": "image",
+            "label": "Full view",
+            "position": "70% 60%",
+            "zoom": 1
+          },
+          {
+            "type": "image",
+            "label": "Close-up",
+            "position": "45% 40%",
+            "zoom": 1.9
+          },
+          {
+            "type": "image",
+            "label": "Detail",
+            "position": "70% 75%",
+            "zoom": 2.4
+          },
+          {
+            "type": "room",
+            "label": "On a wall"
+          }
+        ]
+      }
+    ],
+    "crafts": [
+      {
+        "id": "c-101",
+        "slug": "terracotta-matka",
+        "category": "pottery",
+        "title": "Terracotta Matka",
+        "maker": {
+          "name": "Ramesh Prajapati",
+          "location": "Khurja, Uttar Pradesh",
+          "slug": "ramesh-prajapati"
+        },
+        "material": "Hand-thrown terracotta",
+        "size": "12 in tall",
+        "price": 1450,
+        "stock": 8,
+        "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "crop": {
+          "position": "50% 50%",
+          "origin": "50% 50%",
+          "zoom": 1
+        },
+        "isNew": false,
+        "categoryLabel": "Pottery",
+        "description": "Terracotta Matka by Ramesh Prajapati, from Khurja, Uttar Pradesh. Shaped by hand on the wheel and fired in a wood kiln, so the colour and shape vary slightly from piece to piece.",
+        "care": [
+          "Wipe with a dry or slightly damp cloth.",
+          "Not dishwasher or microwave safe.",
+          "Keep away from sudden heat or cold."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "50% 50%",
+            "origin": "50% 50%",
+            "zoom": 1
+          },
+          {
+            "label": "Close-up",
+            "position": "50% 50%",
+            "origin": "50% 50%",
+            "zoom": 1.45
+          },
+          {
+            "label": "Detail",
+            "position": "50% 50%",
+            "origin": "50% 50%",
+            "zoom": 1.9
+          }
+        ]
+      },
+      {
+        "id": "c-102",
+        "slug": "hand-painted-kalash",
+        "category": "pottery",
+        "title": "Hand-painted Kalash",
+        "maker": {
+          "name": "Kamla Bai",
+          "location": "Kutch, Gujarat",
+          "slug": "kamla-bai"
+        },
+        "material": "Terracotta, natural pigments",
+        "size": "9 in tall",
+        "price": 1890,
+        "stock": 2,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "49.4% 50%",
+          "origin": "50% 90%",
+          "zoom": 3.1
+        },
+        "isNew": true,
+        "categoryLabel": "Pottery",
+        "description": "Hand-painted Kalash by Kamla Bai, from Kutch, Gujarat. Shaped by hand on the wheel and fired in a wood kiln, so the colour and shape vary slightly from piece to piece.",
+        "care": [
+          "Wipe with a dry or slightly damp cloth.",
+          "Not dishwasher or microwave safe.",
+          "Keep away from sudden heat or cold."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "49.4% 50%",
+            "origin": "50% 90%",
+            "zoom": 3.1
+          },
+          {
+            "label": "Close-up",
+            "position": "49.4% 50%",
+            "origin": "50% 90%",
+            "zoom": 4.495
+          },
+          {
+            "label": "Detail",
+            "position": "49.4% 50%",
+            "origin": "50% 90%",
+            "zoom": 5.89
+          }
+        ]
+      },
+      {
+        "id": "c-103",
+        "slug": "wheel-thrown-water-pot",
+        "category": "pottery",
+        "title": "Wheel-thrown Water Pot",
+        "maker": {
+          "name": "Ramesh Prajapati",
+          "location": "Khurja, Uttar Pradesh",
+          "slug": "ramesh-prajapati"
+        },
+        "material": "Red clay",
+        "size": "10 in tall",
+        "price": 990,
+        "stock": 12,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "92% 50%",
+          "origin": "50% 74%",
+          "zoom": 2.8
+        },
+        "isNew": false,
+        "categoryLabel": "Pottery",
+        "description": "Wheel-thrown Water Pot by Ramesh Prajapati, from Khurja, Uttar Pradesh. Shaped by hand on the wheel and fired in a wood kiln, so the colour and shape vary slightly from piece to piece.",
+        "care": [
+          "Wipe with a dry or slightly damp cloth.",
+          "Not dishwasher or microwave safe.",
+          "Keep away from sudden heat or cold."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "92% 50%",
+            "origin": "50% 74%",
+            "zoom": 2.8
+          },
+          {
+            "label": "Close-up",
+            "position": "92% 50%",
+            "origin": "50% 74%",
+            "zoom": 4.06
+          },
+          {
+            "label": "Detail",
+            "position": "92% 50%",
+            "origin": "50% 74%",
+            "zoom": 5.319999999999999
+          }
+        ]
+      },
+      {
+        "id": "c-104",
+        "slug": "clay-diya-set",
+        "category": "pottery",
+        "title": "Clay Diya Set of 6",
+        "maker": {
+          "name": "Kamla Bai",
+          "location": "Kutch, Gujarat",
+          "slug": "kamla-bai"
+        },
+        "material": "Terracotta",
+        "size": "3 in each",
+        "price": 299,
+        "stock": 40,
+        "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "crop": {
+          "position": "55% 70%",
+          "origin": "55% 70%",
+          "zoom": 1.6
+        },
+        "isNew": false,
+        "categoryLabel": "Pottery",
+        "description": "Clay Diya Set of 6 by Kamla Bai, from Kutch, Gujarat. Shaped by hand on the wheel and fired in a wood kiln, so the colour and shape vary slightly from piece to piece.",
+        "care": [
+          "Wipe with a dry or slightly damp cloth.",
+          "Not dishwasher or microwave safe.",
+          "Keep away from sudden heat or cold."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "55% 70%",
+            "origin": "55% 70%",
+            "zoom": 1.6
+          },
+          {
+            "label": "Close-up",
+            "position": "55% 70%",
+            "origin": "55% 70%",
+            "zoom": 2.32
+          },
+          {
+            "label": "Detail",
+            "position": "55% 70%",
+            "origin": "55% 70%",
+            "zoom": 3.04
+          }
+        ]
+      },
+      {
+        "id": "c-201",
+        "slug": "painted-wooden-elephant",
+        "category": "wood",
+        "title": "Painted Wooden Elephant",
+        "maker": {
+          "name": "Meera Kumari",
+          "location": "Darbhanga, Bihar",
+          "slug": "meera-kumari"
+        },
+        "material": "Mango wood, lacquer paint",
+        "size": "8 × 6 in",
+        "price": 2400,
+        "stock": 3,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "15.5% 50%",
+          "origin": "50% 74%",
+          "zoom": 2.4
+        },
+        "isNew": true,
+        "categoryLabel": "Wood & toys",
+        "description": "Painted Wooden Elephant by Meera Kumari, from Darbhanga, Bihar. Carved from a single piece of wood and finished with lacquer by hand. Every grain and brushstroke is unique.",
+        "care": [
+          "Dust with a soft, dry cloth.",
+          "Keep away from water and direct sunlight.",
+          "Not suitable for children under 3 (small parts)."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "15.5% 50%",
+            "origin": "50% 74%",
+            "zoom": 2.4
+          },
+          {
+            "label": "Close-up",
+            "position": "15.5% 50%",
+            "origin": "50% 74%",
+            "zoom": 3.48
+          },
+          {
+            "label": "Detail",
+            "position": "15.5% 50%",
+            "origin": "50% 74%",
+            "zoom": 4.56
+          }
+        ]
+      },
+      {
+        "id": "c-202",
+        "slug": "elephant-head-wall-hook",
+        "category": "wood",
+        "title": "Elephant Wall Hook",
+        "maker": {
+          "name": "Meera Kumari",
+          "location": "Darbhanga, Bihar",
+          "slug": "meera-kumari"
+        },
+        "material": "Carved wood",
+        "size": "5 in",
+        "price": 449,
+        "stock": 15,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "11% 50%",
+          "origin": "50% 66%",
+          "zoom": 3.6
+        },
+        "isNew": false,
+        "categoryLabel": "Wood & toys",
+        "description": "Elephant Wall Hook by Meera Kumari, from Darbhanga, Bihar. Carved from a single piece of wood and finished with lacquer by hand. Every grain and brushstroke is unique.",
+        "care": [
+          "Dust with a soft, dry cloth.",
+          "Keep away from water and direct sunlight.",
+          "Not suitable for children under 3 (small parts)."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "11% 50%",
+            "origin": "50% 66%",
+            "zoom": 3.6
+          },
+          {
+            "label": "Close-up",
+            "position": "11% 50%",
+            "origin": "50% 66%",
+            "zoom": 5.22
+          },
+          {
+            "label": "Detail",
+            "position": "11% 50%",
+            "origin": "50% 66%",
+            "zoom": 6.84
+          }
+        ]
+      },
+      {
+        "id": "c-301",
+        "slug": "carved-buddha-head",
+        "category": "brass",
+        "title": "Carved Bronze-finish Head",
+        "maker": {
+          "name": "Padma Reddy",
+          "location": "Srikalahasti, Andhra Pradesh",
+          "slug": "padma-reddy"
+        },
+        "material": "Cast metal, bronze finish",
+        "size": "7 in tall",
+        "price": 3200,
+        "stock": 1,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "69% 50%",
+          "origin": "50% 86%",
+          "zoom": 3
+        },
+        "isNew": false,
+        "categoryLabel": "Brass & metal",
+        "description": "Carved Bronze-finish Head by Padma Reddy, from Srikalahasti, Andhra Pradesh. Cast and finished by hand using techniques passed down for generations. It will slowly develop a warm patina with time.",
+        "care": [
+          "Polish with a soft cloth.",
+          "For shine, use lemon and salt, then dry fully.",
+          "Keep dry to avoid dark spots."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "69% 50%",
+            "origin": "50% 86%",
+            "zoom": 3
+          },
+          {
+            "label": "Close-up",
+            "position": "69% 50%",
+            "origin": "50% 86%",
+            "zoom": 4.35
+          },
+          {
+            "label": "Detail",
+            "position": "69% 50%",
+            "origin": "50% 86%",
+            "zoom": 5.699999999999999
+          }
+        ]
+      },
+      {
+        "id": "c-302",
+        "slug": "brass-temple-vessel",
+        "category": "brass",
+        "title": "Brass Temple Vessel",
+        "maker": {
+          "name": "Lalit Sharma",
+          "location": "Nathdwara, Rajasthan",
+          "slug": "lalit-sharma"
+        },
+        "material": "Hand-beaten brass",
+        "size": "9 in tall",
+        "price": 2650,
+        "stock": 0,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "60% 50%",
+          "origin": "50% 79%",
+          "zoom": 3
+        },
+        "isNew": false,
+        "categoryLabel": "Brass & metal",
+        "description": "Brass Temple Vessel by Lalit Sharma, from Nathdwara, Rajasthan. Cast and finished by hand using techniques passed down for generations. It will slowly develop a warm patina with time.",
+        "care": [
+          "Polish with a soft cloth.",
+          "For shine, use lemon and salt, then dry fully.",
+          "Keep dry to avoid dark spots."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "60% 50%",
+            "origin": "50% 79%",
+            "zoom": 3
+          },
+          {
+            "label": "Close-up",
+            "position": "60% 50%",
+            "origin": "50% 79%",
+            "zoom": 4.35
+          },
+          {
+            "label": "Detail",
+            "position": "60% 50%",
+            "origin": "50% 79%",
+            "zoom": 5.699999999999999
+          }
+        ]
+      },
+      {
+        "id": "c-401",
+        "slug": "temple-necklace",
+        "category": "jewellery",
+        "title": "Temple Coin Necklace",
+        "maker": {
+          "name": "Riya Das",
+          "location": "Bhubaneswar, Odisha",
+          "slug": "riya-das"
+        },
+        "material": "Gold-plated brass",
+        "size": "18 in",
+        "price": 2950,
+        "stock": 4,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "37.5% 50%",
+          "origin": "50% 58%",
+          "zoom": 3.2
+        },
+        "isNew": true,
+        "categoryLabel": "Jewellery",
+        "description": "Temple Coin Necklace by Riya Das, from Bhubaneswar, Odisha. Handmade by artisan jewellers. Each piece is checked by hand before it is packed.",
+        "care": [
+          "Keep away from perfume and water.",
+          "Store in the pouch provided.",
+          "Wipe gently after wearing."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "37.5% 50%",
+            "origin": "50% 58%",
+            "zoom": 3.2
+          },
+          {
+            "label": "Close-up",
+            "position": "37.5% 50%",
+            "origin": "50% 58%",
+            "zoom": 4.64
+          },
+          {
+            "label": "Detail",
+            "position": "37.5% 50%",
+            "origin": "50% 58%",
+            "zoom": 6.08
+          }
+        ]
+      },
+      {
+        "id": "c-402",
+        "slug": "kamarbandh-waist-belt",
+        "category": "jewellery",
+        "title": "Kamarbandh Waist Belt",
+        "maker": {
+          "name": "Riya Das",
+          "location": "Bhubaneswar, Odisha",
+          "slug": "riya-das"
+        },
+        "material": "Gold-plated brass",
+        "size": "Adjustable",
+        "price": 3400,
+        "stock": 2,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "36.5% 50%",
+          "origin": "50% 73%",
+          "zoom": 3.4
+        },
+        "isNew": false,
+        "categoryLabel": "Jewellery",
+        "description": "Kamarbandh Waist Belt by Riya Das, from Bhubaneswar, Odisha. Handmade by artisan jewellers. Each piece is checked by hand before it is packed.",
+        "care": [
+          "Keep away from perfume and water.",
+          "Store in the pouch provided.",
+          "Wipe gently after wearing."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "36.5% 50%",
+            "origin": "50% 73%",
+            "zoom": 3.4
+          },
+          {
+            "label": "Close-up",
+            "position": "36.5% 50%",
+            "origin": "50% 73%",
+            "zoom": 4.93
+          },
+          {
+            "label": "Detail",
+            "position": "36.5% 50%",
+            "origin": "50% 73%",
+            "zoom": 6.46
+          }
+        ]
+      },
+      {
+        "id": "c-403",
+        "slug": "jhumka-earrings",
+        "category": "jewellery",
+        "title": "Jhumka Earrings",
+        "maker": {
+          "name": "Ananya Iyer",
+          "location": "Chennai, Tamil Nadu",
+          "slug": "ananya-iyer"
+        },
+        "material": "Silver, gold plating",
+        "size": "2.5 in drop",
+        "price": 599,
+        "stock": 20,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "99% 50%",
+          "origin": "50% 18%",
+          "zoom": 4
+        },
+        "isNew": false,
+        "categoryLabel": "Jewellery",
+        "description": "Jhumka Earrings by Ananya Iyer, from Chennai, Tamil Nadu. Handmade by artisan jewellers. Each piece is checked by hand before it is packed.",
+        "care": [
+          "Keep away from perfume and water.",
+          "Store in the pouch provided.",
+          "Wipe gently after wearing."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "99% 50%",
+            "origin": "50% 18%",
+            "zoom": 4
+          },
+          {
+            "label": "Close-up",
+            "position": "99% 50%",
+            "origin": "50% 18%",
+            "zoom": 5.8
+          },
+          {
+            "label": "Detail",
+            "position": "99% 50%",
+            "origin": "50% 18%",
+            "zoom": 7.6
+          }
+        ]
+      },
+      {
+        "id": "c-501",
+        "slug": "kalamkari-table-throw",
+        "category": "textiles",
+        "title": "Kalamkari Table Throw",
+        "maker": {
+          "name": "Padma Reddy",
+          "location": "Srikalahasti, Andhra Pradesh",
+          "slug": "padma-reddy"
+        },
+        "material": "Cotton, vegetable dyes",
+        "size": "60 × 90 in",
+        "price": 1850,
+        "stock": 6,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "96.4% 50%",
+          "origin": "50% 94%",
+          "zoom": 2.6
+        },
+        "isNew": false,
+        "categoryLabel": "Textiles",
+        "description": "Kalamkari Table Throw by Padma Reddy, from Srikalahasti, Andhra Pradesh. Printed or dyed by hand with natural colours. Small irregularities in the pattern are the mark of handwork, not flaws.",
+        "care": [
+          "Hand wash cold, separately, the first few times.",
+          "Dry in shade to protect the colours.",
+          "Iron on the reverse side."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "96.4% 50%",
+            "origin": "50% 94%",
+            "zoom": 2.6
+          },
+          {
+            "label": "Close-up",
+            "position": "96.4% 50%",
+            "origin": "50% 94%",
+            "zoom": 3.77
+          },
+          {
+            "label": "Detail",
+            "position": "96.4% 50%",
+            "origin": "50% 94%",
+            "zoom": 4.9399999999999995
+          }
+        ]
+      },
+      {
+        "id": "c-502",
+        "slug": "block-print-stole",
+        "category": "textiles",
+        "title": "Block-print Stole",
+        "maker": {
+          "name": "Kamla Bai",
+          "location": "Kutch, Gujarat",
+          "slug": "kamla-bai"
+        },
+        "material": "Mulmul cotton",
+        "size": "28 × 80 in",
+        "price": 899,
+        "stock": 9,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "88% 50%",
+          "origin": "50% 96%",
+          "zoom": 3.4
+        },
+        "isNew": true,
+        "categoryLabel": "Textiles",
+        "description": "Block-print Stole by Kamla Bai, from Kutch, Gujarat. Printed or dyed by hand with natural colours. Small irregularities in the pattern are the mark of handwork, not flaws.",
+        "care": [
+          "Hand wash cold, separately, the first few times.",
+          "Dry in shade to protect the colours.",
+          "Iron on the reverse side."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "88% 50%",
+            "origin": "50% 96%",
+            "zoom": 3.4
+          },
+          {
+            "label": "Close-up",
+            "position": "88% 50%",
+            "origin": "50% 96%",
+            "zoom": 4.93
+          },
+          {
+            "label": "Detail",
+            "position": "88% 50%",
+            "origin": "50% 96%",
+            "zoom": 6.46
+          }
+        ]
+      },
+      {
+        "id": "c-601",
+        "slug": "painted-brush-holder",
+        "category": "decor",
+        "title": "Painted Brush Holder",
+        "maker": {
+          "name": "Sunita Devi",
+          "location": "Madhubani, Bihar",
+          "slug": "sunita-devi"
+        },
+        "material": "Terracotta, Madhubani art",
+        "size": "6 in tall",
+        "price": 349,
+        "stock": 14,
+        "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+        "crop": {
+          "position": "100% 50%",
+          "origin": "63% 79%",
+          "zoom": 3
+        },
+        "isNew": false,
+        "categoryLabel": "Home décor",
+        "description": "Painted Brush Holder by Sunita Devi, from Madhubani, Bihar. A small, handmade piece to bring a bit of craft into everyday life.",
+        "care": [
+          "Dust gently with a soft brush.",
+          "Keep away from damp walls.",
+          "Handle with care — it is handmade."
+        ],
+        "views": [
+          {
+            "label": "Product",
+            "position": "100% 50%",
+            "origin": "63% 79%",
+            "zoom": 3
+          },
+          {
+            "label": "Close-up",
+            "position": "100% 50%",
+            "origin": "63% 79%",
+            "zoom": 4.35
+          },
+          {
+            "label": "Detail",
+            "position": "100% 50%",
+            "origin": "63% 79%",
+            "zoom": 5.699999999999999
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s-004",
+        "slug": "seven-strings-one-city",
+        "kind": "Journey",
+        "title": "Seven strings, one city",
+        "excerpt": "A sitar inherited at fourteen, a gharana nearly forgotten, and the evenings that brought it back to life.",
+        "cover": "/admin-assets/original/music-BMp06Awl.jpg",
+        "artistId": "a-005",
+        "hasVideo": true,
+        "readTime": "9 min watch",
+        "publishedAt": "2026-11-18",
+        "artist": {
+          "id": "a-005",
+          "slug": "imran-qureshi",
+          "name": "Imran Qureshi",
+          "discipline": "Sitar Player",
+          "location": "Lucknow, Uttar Pradesh",
+          "portrait": "/admin-assets/original/music-BMp06Awl.jpg",
+          "artForm": "Music",
+          "region": "North",
+          "works": 60,
+          "years": 21,
+          "commissions": true,
+          "cover": "/admin-assets/original/music-BMp06Awl.jpg",
+          "work": [
+            "/admin-assets/original/music-BMp06Awl.jpg",
+            "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "/admin-assets/original/music-BMp06Awl.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-005",
+          "slug": "imran-qureshi",
+          "name": "Imran Qureshi",
+          "discipline": "Sitar Player",
+          "location": "Lucknow, Uttar Pradesh",
+          "portrait": "/admin-assets/original/music-BMp06Awl.jpg",
+          "artForm": "Music",
+          "region": "North",
+          "works": 60,
+          "years": 21,
+          "commissions": true,
+          "cover": "/admin-assets/original/music-BMp06Awl.jpg",
+          "work": [
+            "/admin-assets/original/music-BMp06Awl.jpg",
+            "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "/admin-assets/original/music-BMp06Awl.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Imran Qureshi is a sitar player from Lucknow, Uttar Pradesh, with 21 years of practice behind them. Imran learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/music-BMp06Awl.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/music-BMp06Awl.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/music-BMp06Awl.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/music-BMp06Awl.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "11",
+        "body": [
+          {
+            "type": "p",
+            "text": "Some journeys are measured in kilometres. This one is measured in years, in doubts, and in the small decisions to keep going. A sitar inherited at fourteen, a gharana nearly forgotten, and the evenings that brought it back to life."
+          },
+          {
+            "type": "p",
+            "text": "Imran Qureshi is a sitar player from Lucknow, Uttar Pradesh. Imran learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Imran says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Imran took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Imran Qureshi"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Imran would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/music-BMp06Awl.jpg",
+            "caption": "Imran Qureshi at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Imran about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Imran refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/music-BMp06Awl.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/music-BMp06Awl.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Imran works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Imran says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Imran now also teaches younger artists, and hopes that more of them can earn a living from this art without leaving home. “The tradition is not in a museum,” Imran says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-005",
+        "slug": "krishna-in-new-colours",
+        "kind": "Process",
+        "title": "Krishna in new colours",
+        "excerpt": "Acrylic, gold leaf and a thousand old miniatures — how a Jaipur painter remixes the gods.",
+        "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "artistId": "a-006",
+        "hasVideo": false,
+        "readTime": "6 min read",
+        "publishedAt": "2026-11-11",
+        "artist": {
+          "id": "a-006",
+          "slug": "aarav-mehta",
+          "name": "Aarav Mehta",
+          "discipline": "Contemporary Painter",
+          "location": "Jaipur, Rajasthan",
+          "portrait": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "artForm": "Painting",
+          "region": "West",
+          "works": 85,
+          "years": 11,
+          "commissions": true,
+          "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "work": [
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-006",
+          "slug": "aarav-mehta",
+          "name": "Aarav Mehta",
+          "discipline": "Contemporary Painter",
+          "location": "Jaipur, Rajasthan",
+          "portrait": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "artForm": "Painting",
+          "region": "West",
+          "works": 85,
+          "years": 11,
+          "commissions": true,
+          "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "work": [
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Aarav Mehta is a contemporary painter from Jaipur, Rajasthan, with 11 years of practice behind them. Aarav learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "10",
+        "body": [
+          {
+            "type": "p",
+            "text": "Most people only ever see the finished piece. This story is about everything that happens before it — the tools, the rituals and the patience. Acrylic, gold leaf and a thousand old miniatures — how a Jaipur painter remixes the gods."
+          },
+          {
+            "type": "p",
+            "text": "Aarav Mehta is a contemporary painter from Jaipur, Rajasthan. Aarav learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Aarav says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Aarav took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Aarav Mehta"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Aarav would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "caption": "Aarav Mehta at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Aarav about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Aarav refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Aarav works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Aarav says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Aarav now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Aarav says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-000",
+        "slug": "walls-that-travel",
+        "kind": "Process",
+        "title": "Walls that travel",
+        "excerpt": "Turmeric, indigo and soot — inside the courtyard studio where every pigment is ground by hand.",
+        "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "artistId": "a-001",
+        "hasVideo": true,
+        "readTime": "7 min read",
+        "publishedAt": "2026-11-04",
+        "artist": {
+          "id": "a-001",
+          "slug": "sunita-devi",
+          "name": "Sunita Devi",
+          "discipline": "Madhubani Painter",
+          "location": "Madhubani, Bihar",
+          "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "artForm": "Painting",
+          "region": "East",
+          "works": 140,
+          "years": 32,
+          "commissions": true,
+          "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "work": [
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-001",
+          "slug": "sunita-devi",
+          "name": "Sunita Devi",
+          "discipline": "Madhubani Painter",
+          "location": "Madhubani, Bihar",
+          "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "artForm": "Painting",
+          "region": "East",
+          "works": 140,
+          "years": 32,
+          "commissions": true,
+          "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "work": [
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          ],
+          "quote": "My grandmother painted on mud walls for weddings. I paint on paper so the walls can travel.",
+          "bio": "Self-taught from the age of nine, Sunita works only with pigments she grinds herself — turmeric, indigo, soot and flowers.",
+          "achievements": [
+            "State Award for Folk Art, 2019",
+            "India Art Fair, 2023"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "09",
+        "body": [
+          {
+            "type": "p",
+            "text": "Most people only ever see the finished piece. This story is about everything that happens before it — the tools, the rituals and the patience. Turmeric, indigo and soot — inside the courtyard studio where every pigment is ground by hand."
+          },
+          {
+            "type": "p",
+            "text": "Sunita Devi is a madhubani painter from Madhubani, Bihar. Sunita learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Sunita says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Sunita took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "My grandmother painted on mud walls for weddings. I paint on paper so the walls can travel.",
+            "by": "Sunita Devi"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Sunita would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "caption": "Sunita Devi at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Sunita about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Sunita refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Sunita works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Sunita says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Sunita now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Sunita says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-001",
+        "slug": "the-wheel-never-stops",
+        "kind": "Journey",
+        "title": "The wheel never stops",
+        "excerpt": "Four generations, one wheel. How a Khurja potter kept his family craft alive through the plastic years.",
+        "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "artistId": "a-002",
+        "hasVideo": false,
+        "readTime": "6 min read",
+        "publishedAt": "2026-10-28",
+        "artist": {
+          "id": "a-002",
+          "slug": "ramesh-prajapati",
+          "name": "Ramesh Prajapati",
+          "discipline": "Potter",
+          "location": "Khurja, Uttar Pradesh",
+          "portrait": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "artForm": "Pottery",
+          "region": "North",
+          "works": 320,
+          "years": 25,
+          "commissions": true,
+          "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "work": [
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-002",
+          "slug": "ramesh-prajapati",
+          "name": "Ramesh Prajapati",
+          "discipline": "Potter",
+          "location": "Khurja, Uttar Pradesh",
+          "portrait": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "artForm": "Pottery",
+          "region": "North",
+          "works": 320,
+          "years": 25,
+          "commissions": true,
+          "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "work": [
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg"
+          ],
+          "quote": "Clay remembers every mistake. That is why I trust it more than people.",
+          "bio": "Ramesh Prajapati is a potter from Khurja, Uttar Pradesh, with 25 years of practice behind them. Ramesh learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "08",
+        "body": [
+          {
+            "type": "p",
+            "text": "Some journeys are measured in kilometres. This one is measured in years, in doubts, and in the small decisions to keep going. Four generations, one wheel. How a Khurja potter kept his family craft alive through the plastic years."
+          },
+          {
+            "type": "p",
+            "text": "Ramesh Prajapati is a potter from Khurja, Uttar Pradesh. Ramesh learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Ramesh says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Ramesh took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Clay remembers every mistake. That is why I trust it more than people.",
+            "by": "Ramesh Prajapati"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Ramesh would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "caption": "Ramesh Prajapati at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Ramesh about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Ramesh refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Ramesh works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Ramesh says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Ramesh now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Ramesh says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-006",
+        "slug": "the-last-workshop-on-the-lane",
+        "kind": "Struggle",
+        "title": "The last workshop on the lane",
+        "excerpt": "Twenty painters once worked on this lane in Nathdwara. Now there is one, and he refuses to close.",
+        "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+        "artistId": "a-007",
+        "hasVideo": false,
+        "readTime": "7 min read",
+        "publishedAt": "2026-10-21",
+        "artist": {
+          "id": "a-007",
+          "slug": "lalit-sharma",
+          "name": "Lalit Sharma",
+          "discipline": "Pichwai Painter",
+          "location": "Nathdwara, Rajasthan",
+          "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "artForm": "Painting",
+          "region": "West",
+          "works": 64,
+          "years": 28,
+          "commissions": false,
+          "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "work": [
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-007",
+          "slug": "lalit-sharma",
+          "name": "Lalit Sharma",
+          "discipline": "Pichwai Painter",
+          "location": "Nathdwara, Rajasthan",
+          "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "artForm": "Painting",
+          "region": "West",
+          "works": 64,
+          "years": 28,
+          "commissions": false,
+          "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "work": [
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Lalit Sharma is a pichwai painter from Nathdwara, Rajasthan, with 28 years of practice behind them. Lalit learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "07",
+        "body": [
+          {
+            "type": "p",
+            "text": "Not every story about art is a happy one. This is a story about holding on when it would have been easier to let go. Twenty painters once worked on this lane in Nathdwara. Now there is one, and he refuses to close."
+          },
+          {
+            "type": "p",
+            "text": "Lalit Sharma is a pichwai painter from Nathdwara, Rajasthan. Lalit learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Lalit says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Lalit took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Lalit Sharma"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Lalit would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "caption": "Lalit Sharma at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Lalit about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Lalit refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Lalit works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Lalit says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Lalit now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Lalit says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-002",
+        "slug": "twelve-years-for-one-step",
+        "kind": "Interview",
+        "title": "Twelve years for one step",
+        "excerpt": "On discipline, doubt and the single adavu that took a lifetime to perfect.",
+        "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "artistId": "a-003",
+        "hasVideo": true,
+        "readTime": "8 min watch",
+        "publishedAt": "2026-10-14",
+        "artist": {
+          "id": "a-003",
+          "slug": "ananya-iyer",
+          "name": "Ananya Iyer",
+          "discipline": "Bharatanatyam Dancer",
+          "location": "Chennai, Tamil Nadu",
+          "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "artForm": "Dance",
+          "region": "South",
+          "works": 48,
+          "years": 12,
+          "commissions": false,
+          "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "work": [
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/singhing-BOXPFeJn.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-003",
+          "slug": "ananya-iyer",
+          "name": "Ananya Iyer",
+          "discipline": "Bharatanatyam Dancer",
+          "location": "Chennai, Tamil Nadu",
+          "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "artForm": "Dance",
+          "region": "South",
+          "works": 48,
+          "years": 12,
+          "commissions": false,
+          "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "work": [
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/singhing-BOXPFeJn.jpg"
+          ],
+          "quote": "The audience sees ninety seconds. My feet remember twelve years.",
+          "bio": "Ananya Iyer is a bharatanatyam dancer from Chennai, Tamil Nadu, with 12 years of practice behind them. Ananya learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "06",
+        "body": [
+          {
+            "type": "p",
+            "text": "We sat down for a long, unhurried conversation — about beginnings, about teachers, and about what the work asks in return. On discipline, doubt and the single adavu that took a lifetime to perfect."
+          },
+          {
+            "type": "p",
+            "text": "Ananya Iyer is a bharatanatyam dancer from Chennai, Tamil Nadu. Ananya learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Ananya says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Ananya took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "The audience sees ninety seconds. My feet remember twelve years.",
+            "by": "Ananya Iyer"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Ananya would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "caption": "Ananya Iyer at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Ananya about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Ananya refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Ananya works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Ananya says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Ananya now also teaches younger artists, and hopes that more of them can earn a living from this art without leaving home. “The tradition is not in a museum,” Ananya says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-007",
+        "slug": "from-mud-walls-to-white-walls",
+        "kind": "Interview",
+        "title": "From mud walls to white walls",
+        "excerpt": "Meera Kumari on her first gallery show, and why she still paints the courtyard every Diwali.",
+        "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "artistId": "a-008",
+        "hasVideo": true,
+        "readTime": "6 min watch",
+        "publishedAt": "2026-10-07",
+        "artist": {
+          "id": "a-008",
+          "slug": "meera-kumari",
+          "name": "Meera Kumari",
+          "discipline": "Folk Artist",
+          "location": "Darbhanga, Bihar",
+          "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "artForm": "Folk art",
+          "region": "East",
+          "works": 110,
+          "years": 19,
+          "commissions": true,
+          "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "work": [
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-008",
+          "slug": "meera-kumari",
+          "name": "Meera Kumari",
+          "discipline": "Folk Artist",
+          "location": "Darbhanga, Bihar",
+          "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "artForm": "Folk art",
+          "region": "East",
+          "works": 110,
+          "years": 19,
+          "commissions": true,
+          "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "work": [
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Meera Kumari is a folk artist from Darbhanga, Bihar, with 19 years of practice behind them. Meera learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "05",
+        "body": [
+          {
+            "type": "p",
+            "text": "We sat down for a long, unhurried conversation — about beginnings, about teachers, and about what the work asks in return. Meera Kumari on her first gallery show, and why she still paints the courtyard every Diwali."
+          },
+          {
+            "type": "p",
+            "text": "Meera Kumari is a folk artist from Darbhanga, Bihar. Meera learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Meera says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Meera took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Meera Kumari"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Meera would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "caption": "Meera Kumari at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Meera about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Meera refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Meera works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Meera says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Meera now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Meera says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-003",
+        "slug": "a-voice-on-park-street",
+        "kind": "Struggle",
+        "title": "A voice on Park Street",
+        "excerpt": "From singing for coins outside cafés to a sold-out show — the long road of a street vocalist.",
+        "cover": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+        "artistId": "a-004",
+        "hasVideo": true,
+        "readTime": "5 min read",
+        "publishedAt": "2026-09-30",
+        "artist": {
+          "id": "a-004",
+          "slug": "kabir-sen",
+          "name": "Kabir Sen",
+          "discipline": "Street Vocalist",
+          "location": "Kolkata, West Bengal",
+          "portrait": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "artForm": "Music",
+          "region": "East",
+          "works": 26,
+          "years": 9,
+          "commissions": true,
+          "cover": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "work": [
+            "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "/admin-assets/original/music-BMp06Awl.jpg",
+            "/admin-assets/original/singhing-BOXPFeJn.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-004",
+          "slug": "kabir-sen",
+          "name": "Kabir Sen",
+          "discipline": "Street Vocalist",
+          "location": "Kolkata, West Bengal",
+          "portrait": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "artForm": "Music",
+          "region": "East",
+          "works": 26,
+          "years": 9,
+          "commissions": true,
+          "cover": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "work": [
+            "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "/admin-assets/original/music-BMp06Awl.jpg",
+            "/admin-assets/original/singhing-BOXPFeJn.jpg"
+          ],
+          "quote": "Park Street taught me to sing louder than the traffic — and softer than a secret.",
+          "bio": "Kabir Sen is a street vocalist from Kolkata, West Bengal, with 9 years of practice behind them. Kabir learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/music-BMp06Awl.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "04",
+        "body": [
+          {
+            "type": "p",
+            "text": "Not every story about art is a happy one. This is a story about holding on when it would have been easier to let go. From singing for coins outside cafés to a sold-out show — the long road of a street vocalist."
+          },
+          {
+            "type": "p",
+            "text": "Kabir Sen is a street vocalist from Kolkata, West Bengal. Kabir learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Kabir says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Kabir took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Park Street taught me to sing louder than the traffic — and softer than a secret.",
+            "by": "Kabir Sen"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Kabir would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "caption": "Kabir Sen at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Kabir about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Kabir refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/music-BMp06Awl.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Kabir works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Kabir says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Kabir now also teaches younger artists, and hopes that more of them can earn a living from this art without leaving home. “The tradition is not in a museum,” Kabir says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-008",
+        "slug": "a-pen-made-of-bamboo",
+        "kind": "Process",
+        "title": "A pen made of bamboo",
+        "excerpt": "Kalamkari literally means pen-work. Padma Reddy shows how hers is cut, dipped and trusted.",
+        "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+        "artistId": "a-009",
+        "hasVideo": false,
+        "readTime": "5 min read",
+        "publishedAt": "2026-09-22",
+        "artist": {
+          "id": "a-009",
+          "slug": "padma-reddy",
+          "name": "Padma Reddy",
+          "discipline": "Kalamkari Artist",
+          "location": "Srikalahasti, Andhra Pradesh",
+          "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "artForm": "Folk art",
+          "region": "South",
+          "works": 72,
+          "years": 23,
+          "commissions": true,
+          "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "work": [
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-009",
+          "slug": "padma-reddy",
+          "name": "Padma Reddy",
+          "discipline": "Kalamkari Artist",
+          "location": "Srikalahasti, Andhra Pradesh",
+          "portrait": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "artForm": "Folk art",
+          "region": "South",
+          "works": 72,
+          "years": 23,
+          "commissions": true,
+          "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "work": [
+            "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Padma Reddy is a kalamkari artist from Srikalahasti, Andhra Pradesh, with 23 years of practice behind them. Padma learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "03",
+        "body": [
+          {
+            "type": "p",
+            "text": "Most people only ever see the finished piece. This story is about everything that happens before it — the tools, the rituals and the patience. Kalamkari literally means pen-work. Padma Reddy shows how hers is cut, dipped and trusted."
+          },
+          {
+            "type": "p",
+            "text": "Padma Reddy is a kalamkari artist from Srikalahasti, Andhra Pradesh. Padma learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Padma says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Padma took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Padma Reddy"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Padma would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "caption": "Padma Reddy at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Padma about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Padma refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Padma works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Padma says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Padma now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Padma says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-009",
+        "slug": "clay-and-the-desert",
+        "kind": "Journey",
+        "title": "Clay and the desert",
+        "excerpt": "After the earthquake took her kiln, Kamla Bai rebuilt it by hand — and taught her village to do the same.",
+        "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+        "artistId": "a-011",
+        "hasVideo": false,
+        "readTime": "8 min read",
+        "publishedAt": "2026-09-12",
+        "artist": {
+          "id": "a-011",
+          "slug": "kamla-bai",
+          "name": "Kamla Bai",
+          "discipline": "Potter",
+          "location": "Kutch, Gujarat",
+          "portrait": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "artForm": "Pottery",
+          "region": "West",
+          "works": 210,
+          "years": 30,
+          "commissions": true,
+          "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "work": [
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-011",
+          "slug": "kamla-bai",
+          "name": "Kamla Bai",
+          "discipline": "Potter",
+          "location": "Kutch, Gujarat",
+          "portrait": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "artForm": "Pottery",
+          "region": "West",
+          "works": 210,
+          "years": 30,
+          "commissions": true,
+          "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "work": [
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "/admin-assets/original/pottery-ScW63Jvl.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Kamla Bai is a potter from Kutch, Gujarat, with 30 years of practice behind them. Kamla learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "02",
+        "body": [
+          {
+            "type": "p",
+            "text": "Some journeys are measured in kilometres. This one is measured in years, in doubts, and in the small decisions to keep going. After the earthquake took her kiln, Kamla Bai rebuilt it by hand — and taught her village to do the same."
+          },
+          {
+            "type": "p",
+            "text": "Kamla Bai is a potter from Kutch, Gujarat. Kamla learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Kamla says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Kamla took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Kamla Bai"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Kamla would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "caption": "Kamla Bai at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Kamla about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Kamla refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Kamla works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Kamla says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Kamla now also teaches younger artists, and hopes that more of them can earn a living from this craft without leaving home. “The tradition is not in a museum,” Kamla says. “It is in whoever is doing it today.”"
+          }
+        ]
+      },
+      {
+        "id": "s-010",
+        "slug": "odissi-after-office-hours",
+        "kind": "Interview",
+        "title": "Odissi after office hours",
+        "excerpt": "A bank clerk by day and a dancer by night — Riya Das on keeping two lives in rhythm.",
+        "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+        "artistId": "a-012",
+        "hasVideo": true,
+        "readTime": "7 min watch",
+        "publishedAt": "2026-08-29",
+        "artist": {
+          "id": "a-012",
+          "slug": "riya-das",
+          "name": "Riya Das",
+          "discipline": "Odissi Dancer",
+          "location": "Bhubaneswar, Odisha",
+          "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "artForm": "Dance",
+          "region": "East",
+          "works": 31,
+          "years": 8,
+          "commissions": false,
+          "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "work": [
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/dance-DfRY2VQJ.jpg"
+          ]
+        },
+        "artistProfile": {
+          "id": "a-012",
+          "slug": "riya-das",
+          "name": "Riya Das",
+          "discipline": "Odissi Dancer",
+          "location": "Bhubaneswar, Odisha",
+          "portrait": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "artForm": "Dance",
+          "region": "East",
+          "works": 31,
+          "years": 8,
+          "commissions": false,
+          "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+          "work": [
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "/admin-assets/original/dance-DfRY2VQJ.jpg"
+          ],
+          "quote": "Every piece I make carries a little of the place I come from.",
+          "bio": "Riya Das is a odissi dancer from Bhubaneswar, Odisha, with 8 years of practice behind them. Riya learned the craft at home and now works with collectors, schools and festivals across India — always by hand, always in the traditional way.",
+          "achievements": [
+            "Featured artist, Kala Ka Kissa — 2026",
+            "Regional craft fair, first prize — 2023",
+            "Workshop leader, state art academy — 2021"
+          ],
+          "socials": {
+            "instagram": "#",
+            "youtube": "#"
+          },
+          "portfolio": [
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "50% 50%",
+              "zoom": 1
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "25% 30%",
+              "zoom": 1.3
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "65% 55%",
+              "zoom": 1.5
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "80% 80%",
+              "zoom": 1.4
+            },
+            {
+              "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+              "position": "40% 40%",
+              "zoom": 1.2
+            }
+          ]
+        },
+        "number": "01",
+        "body": [
+          {
+            "type": "p",
+            "text": "We sat down for a long, unhurried conversation — about beginnings, about teachers, and about what the work asks in return. A bank clerk by day and a dancer by night — Riya Das on keeping two lives in rhythm."
+          },
+          {
+            "type": "p",
+            "text": "Riya Das is a odissi dancer from Bhubaneswar, Odisha. Riya learned the work at home, by watching first and asking questions later. “Nobody sat me down to teach me,” Riya says. “You sit near the work long enough and one day your hands start to understand it.”"
+          },
+          {
+            "type": "h",
+            "id": "where-it-began",
+            "text": "Where it began"
+          },
+          {
+            "type": "p",
+            "text": "The early years were slow. There was little money and even less certainty that the work would ever be enough to live on. Riya took other jobs, practised at night, and kept every piece — even the ones that went wrong — as a record of what to do differently."
+          },
+          {
+            "type": "quote",
+            "text": "Every piece I make carries a little of the place I come from.",
+            "by": "Riya Das"
+          },
+          {
+            "type": "p",
+            "text": "What changed was not one big break but many small ones: a teacher who saw something early, a fair where a stranger bought the first piece, a family that slowly stopped asking when Riya would get a “real” job."
+          },
+          {
+            "type": "image",
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "caption": "Riya Das at work. Photo: Kala Ka Kissa"
+          },
+          {
+            "type": "h",
+            "id": "from-the-studio",
+            "text": "From the studio"
+          },
+          {
+            "type": "p",
+            "text": "Ask Riya about a favourite piece and the answer is always the next one. Still, a few works mark the turns in the road — the first one sold, the one that took a whole season, the one Riya refuses to part with."
+          },
+          {
+            "type": "gallery",
+            "images": [
+              {
+                "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+                "caption": "The first piece sold"
+              },
+              {
+                "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+                "caption": "A whole season of work"
+              },
+              {
+                "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+                "caption": "Not for sale"
+              }
+            ]
+          },
+          {
+            "type": "h",
+            "id": "the-work-today",
+            "text": "The work today"
+          },
+          {
+            "type": "p",
+            "text": "Today Riya works with the same care, but with more confidence about what the work is for. Each piece still takes days, sometimes weeks, and none of it is rushed. “If you hurry,” Riya says, “the work knows. And then the people who see it know too.”"
+          },
+          {
+            "type": "p",
+            "text": "Riya now also teaches younger artists, and hopes that more of them can earn a living from this art without leaving home. “The tradition is not in a museum,” Riya says. “It is in whoever is doing it today.”"
+          }
+        ]
+      }
+    ]
+  }
+}

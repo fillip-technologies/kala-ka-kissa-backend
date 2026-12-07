@@ -1,0 +1,1417 @@
+{
+  "pages": [
+    {
+      "key": "home",
+      "label": "Home Page",
+      "sections": [
+        "home-artist-opportunities",
+        "home-artist-spotlight",
+        "home-art-news",
+        "home-bazaar",
+        "home-exhibitions-events",
+        "home-four-kisse",
+        "home-marquee-strips",
+        "home-story-statement",
+        "home-street-podcasts",
+        "home-submit-work"
+      ]
+    },
+    {
+      "key": "about",
+      "label": "About Us",
+      "sections": [
+        "page-about-about-hero",
+        "about-content",
+        "page-about-founder-note",
+        "contact-content",
+        "page-about-join-kissa",
+        "page-about-mission-vision",
+        "page-about-our-story",
+        "page-about-our-values"
+      ]
+    },
+    {
+      "key": "paintings",
+      "label": "Shop Paintings",
+      "sections": [
+        "paintings-content",
+        "page-paintings-painting-detail",
+        "page-paintings-painting-story",
+        "page-paintings-painting-suggestions",
+        "page-paintings-painting-card",
+        "page-paintings-paintings-collection",
+        "page-paintings-paintings-hero"
+      ]
+    },
+    {
+      "key": "crafts",
+      "label": "Shop Crafts",
+      "sections": [
+        "page-crafts-craft-card",
+        "page-crafts-crafts-edits",
+        "crafts-content",
+        "page-crafts-crafts-hero",
+        "page-crafts-crafts-products",
+        "page-crafts-craft-detail",
+        "page-crafts-craft-suggestions"
+      ]
+    },
+    {
+      "key": "artists",
+      "label": "Artist Profiles",
+      "sections": [
+        "page-artists-artist-card",
+        "page-artists-artists-directory",
+        "page-artists-artists-hero",
+        "page-artists-artist-intro",
+        "page-artists-artist-more",
+        "page-artists-artist-portfolio"
+      ]
+    },
+    {
+      "key": "stories",
+      "label": "Stories of Artists",
+      "sections": [
+        "page-stories-story-article",
+        "page-stories-story-artist-band",
+        "page-stories-story-header",
+        "page-stories-story-more",
+        "page-stories-stories-hero",
+        "page-stories-stories-listing",
+        "page-stories-story-card"
+      ]
+    },
+    {
+      "key": "events",
+      "label": "Exhibitions & Events",
+      "sections": [
+        "page-events-events-hero",
+        "page-events-events-listing"
+      ]
+    },
+    {
+      "key": "podcasts",
+      "label": "Street Podcasts",
+      "sections": [
+        "page-podcasts-episode-card",
+        "page-podcasts-podcasts-hero",
+        "page-podcasts-podcasts-listing"
+      ]
+    },
+    {
+      "key": "opportunities",
+      "label": "Artist Opportunities",
+      "sections": [
+        "page-opportunities-apply-form",
+        "page-opportunities-opportunity-more",
+        "page-opportunities-opportunity-overview",
+        "page-opportunities-opportunities-hero",
+        "page-opportunities-opportunities-listings"
+      ]
+    },
+    {
+      "key": "submit-opportunity",
+      "label": "Submit an Opportunity",
+      "sections": [
+        "page-submit-opportunity-submit-opportunity-form",
+        "submit-opportunity-content",
+        "page-submit-opportunity-submit-opportunity-hero",
+        "page-submit-opportunity-submit-opportunity-stories"
+      ]
+    },
+    {
+      "key": "enquire",
+      "label": "Enquire",
+      "sections": [
+        "contact-content",
+        "enquire-content",
+        "page-enquire-enquire-faq",
+        "page-enquire-enquire-hero",
+        "page-enquire-enquire-hero-slideshow",
+        "page-enquire-enquiry-form"
+      ]
+    },
+    {
+      "key": "login",
+      "label": "Login",
+      "sections": [
+        "page-login-login-page"
+      ]
+    },
+    {
+      "key": "signup",
+      "label": "Signup",
+      "sections": [
+        "page-signup-signup-page"
+      ]
+    },
+    {
+      "key": "navigation",
+      "label": "Navbar & Footer",
+      "sections": [
+        "navigation",
+        "footer"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "key": "about-content",
+      "label": "About page content",
+      "content": {
+        "storyChapters": [
+          {
+            "id": "began",
+            "number": "01",
+            "label": "Why we began",
+            "title": "The work travelled. The story stayed behind.",
+            "body": "A painting reaches a living room, a song reaches a playlist — but the person who made it rarely comes along. We started Kala Ka Kissa to carry the maker with the work: their village, their teacher, their struggle, their joy.",
+            "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "alt": "An artist painting on canvas"
+          },
+          {
+            "id": "do",
+            "number": "02",
+            "label": "What we do",
+            "title": "A bazaar, a stage and a notice board in one place.",
+            "body": "We sell original paintings and handmade crafts directly from artists, publish their stories and street podcasts, and gather the exhibitions, open calls and auditions that keep them creating.",
+            "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "alt": "A potter shaping clay on the wheel"
+          },
+          {
+            "id": "for",
+            "number": "03",
+            "label": "Who it is for",
+            "title": "For every hand that makes, and every heart that listens.",
+            "body": "Painters, dancers, musicians, potters, poets, photographers, theatre artists — and everyone who wants to know the hands behind the art they love.",
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "alt": "A classical dancer mid-performance"
+          }
+        ],
+        "values": [
+          {
+            "id": "artist-first",
+            "number": "01",
+            "title": "Artist first",
+            "hindi": "कलाकार पहले",
+            "body": "Artists set their own price and keep the larger share. Every sale goes straight back to the hands that made the work.",
+            "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "center",
+            "alt": "A detailed painting of Krishna"
+          },
+          {
+            "id": "every-form",
+            "number": "02",
+            "title": "Every form counts",
+            "hindi": "हर कला अनमोल",
+            "body": "A thumri singer and an oil painter, a potter and a poet — no art is too small or too local to belong here.",
+            "image": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "center",
+            "alt": "A musician playing an instrument"
+          },
+          {
+            "id": "stories",
+            "number": "03",
+            "title": "Stories over sales",
+            "hindi": "कहानी पहले",
+            "body": "We would rather you know the maker than simply buy the piece. Every listing comes with the person behind it.",
+            "image": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "position": "70% center",
+            "alt": "A singer performing on stage"
+          },
+          {
+            "id": "rooted",
+            "number": "04",
+            "title": "Rooted, not frozen",
+            "hindi": "जड़ों से जुड़े",
+            "body": "We honour tradition without boxing it in — folk forms, street performers and brand-new voices share the same stage.",
+            "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+            "position": "88% center",
+            "alt": "A photographer and singer among Indian artists"
+          }
+        ],
+        "missionVision": [
+          {
+            "id": "mission",
+            "label": "Our Mission",
+            "hindi": "हमारा लक्ष्य",
+            "statement": "To give every Indian artist a fair stage — a place to sell their work, tell their story and find their next opportunity.",
+            "points": [
+              "Sell original art directly, at a fair price",
+              "Publish the stories behind the makers",
+              "Gather opportunities in one open board"
+            ],
+            "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "position": "center",
+            "alt": "Hands shaping a clay pot on the wheel"
+          },
+          {
+            "id": "vision",
+            "label": "Our Vision",
+            "hindi": "हमारी दृष्टि",
+            "statement": "An India where art is a living, a legacy and a conversation — and no kissa is lost because no one was listening.",
+            "points": [
+              "Artists who can live from their craft",
+              "Traditions passed on, not packed away",
+              "A public that knows the hands behind the art"
+            ],
+            "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+            "position": "44% 30%",
+            "alt": "A classical dancer and musicians in front of a rising sun"
+          }
+        ],
+        "joinPaths": [
+          {
+            "id": "artist",
+            "role": "I'm an artist",
+            "hindi": "कलाकार",
+            "text": "Sell your work, share your story and find your next stage.",
+            "cta": "Submit your work",
+            "to": "/submit?type=artist",
+            "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "position": "center",
+            "alt": "An artist painting on canvas"
+          },
+          {
+            "id": "lover",
+            "role": "I love art",
+            "hindi": "कला प्रेमी",
+            "text": "Buy originals straight from the makers — and meet the hands behind them.",
+            "cta": "Shop paintings",
+            "to": "/paintings",
+            "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "position": "center",
+            "alt": "A colourful painting of Krishna"
+          },
+          {
+            "id": "organiser",
+            "role": "I organise",
+            "hindi": "आयोजक",
+            "text": "Post an exhibition, open call or audition and reach artists across India.",
+            "cta": "Post an opportunity",
+            "to": "/opportunities/submit",
+            "image": "/admin-assets/original/music-BMp06Awl.jpg",
+            "position": "center",
+            "alt": "Musicians performing on stage"
+          }
+        ],
+        "founder": {
+          "name": "Vicky Kumar Soni",
+          "role": "Founder, Kala Ka Kissa",
+          "city": "Bihar",
+          "photo": {
+            "image": "/admin-assets/original/founder-image-2-C16vZ8bc.png",
+            "position": "50% 30%"
+          },
+          "photoAlt": "Vicky Kumar Soni, founder of Kala Ka Kissa",
+          "secondPhoto": "/admin-assets/original/founder-image-CoTQsx-T.jpeg",
+          "secondPosition": "35% 48%",
+          "secondAlt": "Vicky Kumar Soni painting a Krishna canvas at his easel",
+          "secondCaption": "at the easel ✦",
+          "photoCaption": "Vicky, Bihar",
+          "greeting": null,
+          "paragraphs": [
+            "I have been painting since childhood, and over the years, I have witnessed a reality that many artists share. we create artworks with passion, but too often, they remain unnoticed, stored away in our homes, waiting for an opportunity to be seen.",
+            "I began to believe that every artist deserves more than just a canvas. They deserve a platform to showcase their work, share their journey, gain recognition, and earn with dignity."
+          ],
+          "quote": "Behind every piece of art is a person. We just make sure you meet them.",
+          "closing": "With gratitude,"
+        },
+        "team": [
+          {
+            "id": "kabir",
+            "name": "Kabir Rathore",
+            "role": "Artist Relations",
+            "city": "Udaipur",
+            "photo": {
+              "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+              "focus": [
+                0.29,
+                0.22
+              ],
+              "zoom": 6.5
+            }
+          },
+          {
+            "id": "meera",
+            "name": "Meera Iyer",
+            "role": "Stories & Editorial",
+            "city": "Chennai",
+            "photo": {
+              "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+              "focus": [
+                0.44,
+                0.3
+              ],
+              "zoom": 6.5
+            }
+          },
+          {
+            "id": "arjun",
+            "name": "Arjun Das",
+            "role": "Street Podcasts",
+            "city": "Kolkata",
+            "photo": {
+              "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+              "focus": [
+                0.57,
+                0.16
+              ],
+              "zoom": 6.5
+            }
+          },
+          {
+            "id": "rohan",
+            "name": "Rohan Verma",
+            "role": "Photography & Film",
+            "city": "Mumbai",
+            "photo": {
+              "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+              "focus": [
+                0.86,
+                0.38
+              ],
+              "zoom": 6.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "enquire-content",
+      "label": "Enquiry cards and FAQs",
+      "content": {
+        "ENQUIRE_HERO_IMAGES": [
+          {
+            "src": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "alt": "A hand-painted Krishna artwork in rich colours"
+          },
+          {
+            "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "alt": "A potter shaping clay on the wheel"
+          },
+          {
+            "src": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "alt": "A classical dancer mid-performance"
+          }
+        ],
+        "ENQUIRE_PATHS": [
+          {
+            "topic": "Buying artwork",
+            "title": "Buy an artwork",
+            "desc": "Availability, shipping, framing or a closer look at a piece.",
+            "cta": "Ask about an artwork",
+            "image": "/admin-assets/original/painting-Dh7c5Afh.jpg"
+          },
+          {
+            "topic": "Commission a piece",
+            "title": "Commission a piece",
+            "desc": "A painting or craft made for your home, gift or space.",
+            "cta": "Start a commission",
+            "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+          },
+          {
+            "topic": "Events & workshops",
+            "title": "Events & workshops",
+            "desc": "Book a seat, host a workshop or bring an artist to your venue.",
+            "cta": "Ask about events",
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg"
+          },
+          {
+            "topic": "Collaboration",
+            "title": "Collaborate with us",
+            "desc": "Brands, galleries, schools and media — let’s make something.",
+            "cta": "Pitch a collaboration",
+            "image": "/admin-assets/original/music-BMp06Awl.jpg"
+          }
+        ],
+        "ENQUIRE_FAQ_IMAGE": {
+          "src": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+          "alt": "A singer performing with eyes closed"
+        },
+        "ENQUIRE_FAQS": [
+          {
+            "q": "How soon will I hear back?",
+            "a": "Within 1–2 working days. Commission and collaboration enquiries may take a little longer while we speak with the artist."
+          },
+          {
+            "q": "Can I see an artwork in person before buying?",
+            "a": "Yes. For many pieces we can arrange a studio visit or a live video call with the artist. Mention the artwork in your message."
+          },
+          {
+            "q": "Do you ship across India and abroad?",
+            "a": "We ship across India with insured, artwork-safe packing. International shipping is available for most pieces — we will share a quote."
+          },
+          {
+            "q": "How does a commission work?",
+            "a": "Tell us the size, style, budget and timeline. We match you with an artist, share sketches for approval, and keep you updated until delivery."
+          },
+          {
+            "q": "I am an artist — should I use this form?",
+            "a": "For general questions, yes. To submit your work or list an opportunity, use the Submit section so our team can review it properly."
+          }
+        ]
+      }
+    },
+    {
+      "key": "submit-opportunity-content",
+      "label": "Submission page display content",
+      "content": {
+        "ORBIT_ARTISTS": [
+          {
+            "label": "Painters",
+            "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "size": 118,
+            "shape": "arch"
+          },
+          {
+            "label": "Musicians",
+            "image": "/admin-assets/original/music-BMp06Awl.jpg",
+            "size": 100,
+            "shape": "circle"
+          },
+          {
+            "label": "Dancers",
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "size": 124,
+            "shape": "arch"
+          },
+          {
+            "label": "Potters",
+            "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "size": 96,
+            "shape": "circle"
+          },
+          {
+            "label": "Singers",
+            "image": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "size": 112,
+            "shape": "arch"
+          },
+          {
+            "label": "Folk artists",
+            "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "size": 100,
+            "shape": "circle"
+          },
+          {
+            "label": "Craftspeople",
+            "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "size": 116,
+            "shape": "arch"
+          },
+          {
+            "label": "Actors",
+            "image": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+            "size": 96,
+            "shape": "circle"
+          },
+          {
+            "label": "Filmmakers",
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "size": 110,
+            "shape": "arch"
+          },
+          {
+            "label": "Poets",
+            "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+            "size": 98,
+            "shape": "circle"
+          }
+        ],
+        "RECENT_APPLICANTS": [
+          {
+            "name": "Ritika",
+            "art": "Kathak dancer",
+            "city": "Lucknow",
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg"
+          },
+          {
+            "name": "Arjun",
+            "art": "Folk singer",
+            "city": "Jodhpur",
+            "image": "/admin-assets/original/music-BMp06Awl.jpg"
+          },
+          {
+            "name": "Meera",
+            "art": "Madhubani painter",
+            "city": "Darbhanga",
+            "image": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg"
+          },
+          {
+            "name": "Kabir",
+            "art": "Potter",
+            "city": "Khurja",
+            "image": "/admin-assets/original/pottery-ScW63Jvl.jpg"
+          },
+          {
+            "name": "Sana",
+            "art": "Theatre actor",
+            "city": "Delhi",
+            "image": "/admin-assets/original/singhing-BOXPFeJn.jpg"
+          }
+        ],
+        "SUCCESS_STORIES": [
+          {
+            "type": "Performance",
+            "title": "Kathak Performance Showcase",
+            "organiser": "Nritya Sangam",
+            "city": "Lucknow",
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "applications": 164,
+            "selected": 12,
+            "cities": 21,
+            "quote": "We usually hear from the same twenty dancers. This time half our lineup came from towns we had never reached before.",
+            "person": "Ira Mishra",
+            "role": "Festival director, Nritya Sangam"
+          },
+          {
+            "type": "Open Call",
+            "title": "Young Painters Open Call",
+            "organiser": "Jaipur Art Collective",
+            "city": "Jaipur",
+            "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "applications": 238,
+            "selected": 20,
+            "quote": "The applications were serious and well prepared — the review step made a real difference.",
+            "person": "Devansh Rathore",
+            "role": "Curator"
+          },
+          {
+            "type": "Collaboration",
+            "title": "Folk Music Recording Residency",
+            "organiser": "Sur Sangam Studios",
+            "city": "Goa",
+            "image": "/admin-assets/original/music-BMp06Awl.jpg",
+            "applications": 97,
+            "selected": 6,
+            "quote": "We found a Manganiyar singer and a Baul duo in the same week.",
+            "person": "Leela Fernandes",
+            "role": "Producer"
+          }
+        ],
+        "ORGANISER_STATS": [
+          {
+            "value": 1200,
+            "suffix": "+",
+            "label": "Artists applied last season"
+          },
+          {
+            "value": 86,
+            "label": "Opportunities listed"
+          },
+          {
+            "value": 24,
+            "label": "Cities & towns reached"
+          },
+          {
+            "value": 48,
+            "suffix": " hrs",
+            "label": "Average review time"
+          }
+        ]
+      }
+    },
+    {
+      "key": "paintings-content",
+      "label": "Painting shipping and care",
+      "content": {
+        "PAINTING_SHIPPING": [
+          "Ships in 3–5 working days, rolled in a tube or crated if framed.",
+          "Free insured shipping across India. International shipping on request.",
+          "7-day easy returns if the painting arrives damaged or not as described."
+        ],
+        "PAINTING_CARE": [
+          "Hang away from direct sunlight and damp walls.",
+          "Dust lightly with a soft, dry brush — never use water or cleaners.",
+          "Frame behind glass or acrylic for natural-pigment and paper works."
+        ]
+      }
+    },
+    {
+      "key": "crafts-content",
+      "label": "Craft hero, shipping and care",
+      "content": {
+        "CRAFTS_HERO_IMAGE": {
+          "src": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "alt": "A potter shaping a clay pot on the wheel"
+        },
+        "CRAFT_SHIPPING": [
+          "Ships in 2–4 working days, packed in plastic-free, padded packaging.",
+          "Free shipping across India on orders above ₹999.",
+          "7-day easy returns if the piece arrives damaged or not as described."
+        ]
+      }
+    },
+    {
+      "key": "contact-content",
+      "label": "Contact details",
+      "content": {
+        "CONTACT": {
+          "email": "hello@kalakakissa.com",
+          "phone": "+91 98765 43210",
+          "phoneHref": "+919876543210",
+          "location": "Jaipur, Rajasthan, India",
+          "hours": "Mon – Sat, 10 AM – 7 PM IST",
+          "responseTime": "We reply within 1–2 working days"
+        }
+      }
+    },
+    {
+      "key": "page-about-about-hero",
+      "label": "About Hero",
+      "content": {
+        "images": {
+          "aboutHeroImg": "/admin-assets/original/about-hero-BFpHb-ck.png"
+        },
+        "text01": "About Us",
+        "text02": "— our kissa",
+        "text03": "Every art carries",
+        "text04": "kissa",
+        "text05": "हर कलाकार का हिस्सा",
+        "text06": "Kala Ka Kissa is a home for India's makers — painters, dancers, musicians, potters, photographers and craftspeople. We bring their work, and the stories behind it, to people who want to feel art, not just own it."
+      }
+    },
+    {
+      "key": "page-about-founder-note",
+      "label": "Founder Note",
+      "content": {
+        "text01": "Chitthi",
+        "text02": "From our founder",
+        "text03": "— a letter",
+        "text04": "Why I started",
+        "text05": "this ",
+        "text06": "kissa",
+        "text07": "The people behind",
+        "text08": "— the hands that help"
+      }
+    },
+    {
+      "key": "page-about-join-kissa",
+      "label": "Join Kissa",
+      "content": {
+        "images": {
+          "aboutHero": "/admin-assets/original/about-hero-BFpHb-ck.png"
+        },
+        "text01": "Join us",
+        "text02": "— your chapter",
+        "text03": "Every artist deserves",
+        "text04": "a kissa",
+        "text05": "आपकी कहानी, हमारा मंच",
+        "text06": "Whether you make art, love it or create stages for it — there is a chapter here with your name on it.",
+        "text07": "Something else in mind? Write to us at"
+      }
+    },
+    {
+      "key": "page-about-mission-vision",
+      "label": "Mission Vision",
+      "content": {
+        "text01": "Drishti",
+        "text02": "Mission & Vision",
+        "text03": "— why we exist",
+        "text04": "What we do today,",
+        "text05": "what we ",
+        "text06": "dream",
+        "text07": "Our mission is the work we show up for every day. Our vision is the India we are building it towards."
+      }
+    },
+    {
+      "key": "page-about-our-story",
+      "label": "Our Story",
+      "content": {
+        "text01": "Kissa",
+        "text02": "Our Story",
+        "text03": "— how it began",
+        "text04": "Born from stories",
+        "text05": "left ",
+        "text06": "untold",
+        "text07": "Every artwork has two lives — the one you see, and the one it took to make it. We exist for the second one.",
+        "text08": "Chapter"
+      }
+    },
+    {
+      "key": "page-about-our-values",
+      "label": "Our Values",
+      "content": {
+        "text01": "Vishwas",
+        "text02": "What we believe",
+        "text03": "— our values",
+        "text04": "Four promises",
+        "text05": "we ",
+        "text06": "keep",
+        "text07": "The things we will not trade away — for any sale, any trend, or any shortcut. Turn a card to read the promise.",
+        "text08": "Promise ",
+        "text09": "Hover a card to turn it over",
+        "text10": "Tap a card to turn it over"
+      }
+    },
+    {
+      "key": "page-paintings-painting-detail",
+      "label": "Painting Detail",
+      "content": {
+        "text01": "Home",
+        "text02": "Paintings",
+        "text03": "by ",
+        "text04": "Inclusive of taxes · Free shipping in India",
+        "text05": "Ask the artist for something similar",
+        "text06": "Buy now",
+        "text07": "Ask a question",
+        "text08": "Details",
+        "text09": "About this painting",
+        "text10": "Certificate of authenticity · Insured delivery · 7-day returns"
+      }
+    },
+    {
+      "key": "page-paintings-painting-story",
+      "label": "Painting Story",
+      "content": {
+        "text01": "The Artist",
+        "text02": "— the kissa behind it",
+        "text03": "Made by hand,",
+        "text04": "not by ",
+        "text05": "machine",
+        "text06": " artist · ",
+        "text07": "More ",
+        "text08": " paintings",
+        "text09": "Commission "
+      }
+    },
+    {
+      "key": "page-paintings-painting-suggestions",
+      "label": "Painting Suggestions",
+      "content": {
+        "text01": "You may also like",
+        "text02": "— picked for you",
+        "text03": "More walls worth",
+        "text04": "dressing",
+        "text05": "View all paintings"
+      }
+    },
+    {
+      "key": "page-paintings-painting-card",
+      "label": "Painting Card",
+      "content": {
+        "text01": "Buy now"
+      }
+    },
+    {
+      "key": "page-paintings-paintings-collection",
+      "label": "Paintings Collection",
+      "content": {
+        "text01": "All paintings",
+        "text02": " originals",
+        "text03": "Find the one",
+        "text04": "that ",
+        "text05": "speaks",
+        "text06": "Filter by style, search an artist or a place, and sort by price. Every painting ships framed-ready with a certificate signed by the artist.",
+        "text07": "Search paintings",
+        "text08": "Sort paintings",
+        "text09": "Showing ",
+        "text10": " of ",
+        "text11": " paintings",
+        "text12": "in ",
+        "text13": "Available only",
+        "text14": "Clear filters",
+        "text15": "An empty frame.",
+        "text16": "Nothing matches yet. Try another style or a different search — or ask us to find it for you.",
+        "text17": "Clear filters"
+      }
+    },
+    {
+      "key": "page-paintings-paintings-hero",
+      "label": "Paintings Hero",
+      "content": {
+        "text01": "Shop",
+        "text02": "— original paintings",
+        "text03": "Paintings with",
+        "text04": "kissa",
+        "text05": "Original, handmade paintings — Madhubani to contemporary — straight from the artists who made them. Every piece is one of one.",
+        "text06": "Shop paintings",
+        "text07": "Commission a painting",
+        "text08": "Browse by style"
+      }
+    },
+    {
+      "key": "page-crafts-craft-card",
+      "label": "Craft Card",
+      "content": {
+        "text01": "by ",
+        "text02": "Add",
+        "text03": "Add to cart"
+      }
+    },
+    {
+      "key": "page-crafts-crafts-edits",
+      "label": "Crafts Edits",
+      "content": {
+        "text01": "Curated edits",
+        "text02": "— picked by us",
+        "text03": "Gifts that carry",
+        "text04": "kissa",
+        "text05": "Not sure where to start? These small collections make choosing — and gifting — easy. Every piece comes gift-wrapped on request.",
+        "text06": "Shop the edit"
+      }
+    },
+    {
+      "key": "page-crafts-crafts-hero",
+      "label": "Crafts Hero",
+      "content": {
+        "text01": "Shop",
+        "text02": "— handmade crafts",
+        "text03": "Made by hand,",
+        "text04": "made to ",
+        "text05": "keep",
+        "text06": "Pottery, weaves, wooden toys, brass and jewellery — made in small batches by craftspeople across India and sent straight from their workshops to your home.",
+        "text07": "Shop crafts",
+        "text08": "Meet the makers"
+      }
+    },
+    {
+      "key": "page-crafts-crafts-products",
+      "label": "Crafts Products",
+      "content": {
+        "text01": "All crafts",
+        "text02": " pieces",
+        "text03": "Something for",
+        "text04": "every ",
+        "text05": "corner",
+        "text06": "Every piece is made by hand in small batches, so no two are exactly alike. Free shipping across India on orders above ₹999.",
+        "text07": "All ",
+        "text08": "Soon",
+        "text09": "Search crafts",
+        "text10": "In stock only",
+        "text11": "Sort",
+        "text12": "Edit: ",
+        "text13": "Showing ",
+        "text14": " of ",
+        "text15": "in ",
+        "text16": "Clear filters",
+        "text17": "Nothing here yet",
+        "text18": "Try another category or price — new pieces arrive every week.",
+        "text19": "Clear filters"
+      }
+    },
+    {
+      "key": "page-crafts-craft-detail",
+      "label": "Craft Detail",
+      "content": {
+        "text01": "Home",
+        "text02": "Crafts",
+        "text03": "by",
+        "text04": "Inclusive of taxes · Free shipping above ₹999",
+        "text05": "Tell me when it's back",
+        "text06": "Quantity",
+        "text07": "Buy now",
+        "text08": "Made by",
+        "text09": "View profile →",
+        "text10": "Details",
+        "text11": "About this piece",
+        "text12": "Handmade in India · Secure payments · 7-day returns"
+      }
+    },
+    {
+      "key": "page-crafts-craft-suggestions",
+      "label": "Craft Suggestions",
+      "content": {
+        "text01": "You may also like",
+        "text02": "More from the ",
+        "text03": "workshop",
+        "text04": "All crafts"
+      }
+    },
+    {
+      "key": "page-artists-artist-card",
+      "label": "Artist Card",
+      "content": {
+        "text01": "View profile"
+      }
+    },
+    {
+      "key": "page-artists-artists-directory",
+      "label": "Artists Directory",
+      "content": {
+        "text01": "Our artists",
+        "text02": " makers",
+        "text03": "Meet the",
+        "text04": "makers",
+        "text05": "Search artists",
+        "text06": "No artists found",
+        "text07": "Show all artists"
+      }
+    },
+    {
+      "key": "page-artists-artists-hero",
+      "label": "Artists Hero",
+      "content": {
+        "text01": "Artist Profiles",
+        "text02": "— the makers",
+        "text03": "The hands",
+        "text04": "behind the ",
+        "text05": "kissa",
+        "text06": "Painters, potters, dancers and singers from across India. Meet them, follow their work and buy straight from the people who make it.",
+        "text07": "Meet the artists",
+        "text08": "Join as an artist"
+      }
+    },
+    {
+      "key": "page-artists-artist-intro",
+      "label": "Artist Intro",
+      "content": {
+        "text01": "Home",
+        "text02": "Artists",
+        "text03": "Commission ",
+        "text04": "Taking commissions"
+      }
+    },
+    {
+      "key": "page-artists-artist-more",
+      "label": "Artist More",
+      "content": {
+        "text01": "All paintings",
+        "text02": "All artists"
+      }
+    },
+    {
+      "key": "page-artists-artist-portfolio",
+      "label": "Artist Portfolio",
+      "content": {
+        "text01": "Portfolio",
+        "text02": "— selected work",
+        "text03": "From ",
+        "text04": "'s ",
+        "text05": "hands",
+        "text06": "Achievements"
+      }
+    },
+    {
+      "key": "page-stories-story-article",
+      "label": "Story Article",
+      "content": {
+        "text01": "In this story",
+        "text02": "% read",
+        "text03": "View profile "
+      }
+    },
+    {
+      "key": "page-stories-story-artist-band",
+      "label": "Story Artist Band",
+      "content": {
+        "text01": "Meet the artist",
+        "text02": "View ",
+        "text03": "'s profile",
+        "text04": "Commission a piece"
+      }
+    },
+    {
+      "key": "page-stories-story-header",
+      "label": "Story Header",
+      "content": {
+        "text01": "All stories",
+        "text02": "No. ",
+        "text03": "A KALA KA KISSA STORY · NO. "
+      }
+    },
+    {
+      "key": "page-stories-story-more",
+      "label": "Story More",
+      "content": {
+        "text01": "Next story",
+        "text02": "More ",
+        "text03": "kisse",
+        "text04": "All stories"
+      }
+    },
+    {
+      "key": "page-stories-stories-hero",
+      "label": "Stories Hero",
+      "content": {
+        "text01": "Stories of Artists",
+        "text02": "— in their words",
+        "text03": "Every work",
+        "text04": "has a ",
+        "text05": "kissa",
+        "text06": "Journeys, struggles and the slow work of making — interviews, essays and short films with the artists of Kala Ka Kissa.",
+        "text07": "Start reading",
+        "text08": "Share your story",
+        "text09": "Latest kisse"
+      }
+    },
+    {
+      "key": "page-stories-stories-listing",
+      "label": "Stories Listing",
+      "content": {
+        "text01": "All stories",
+        "text02": " kisse",
+        "text03": "Read, watch,",
+        "text04": "listen",
+        "text05": "Pick a kind of story, or search for an artist or art form.",
+        "text06": "Films only",
+        "text07": "Search stories",
+        "text08": "No stories match that.",
+        "text09": "Show all stories"
+      }
+    },
+    {
+      "key": "page-stories-story-card",
+      "label": "Story Card",
+      "content": {
+        "text01": "Film"
+      }
+    },
+    {
+      "key": "page-events-events-hero",
+      "label": "Events Hero",
+      "content": {
+        "text01": "Exhibitions & Events",
+        "text02": "— the calendar",
+        "text03": "Come see it",
+        "text04": "in ",
+        "text05": "person",
+        "text06": "Exhibitions, workshops, art fairs, competitions and evenings of music and dance — pick a date and come meet the artists.",
+        "text07": "See what's on",
+        "text08": "Host an event with us",
+        "text09": "Selected date",
+        "text10": " event",
+        "text11": " this month",
+        "text12": " Event day",
+        "text13": " Still running",
+        "text14": " Today"
+      }
+    },
+    {
+      "key": "page-events-events-listing",
+      "label": "Events Listing",
+      "content": {
+        "text01": "All events",
+        "text02": " coming up",
+        "text03": "Pick your",
+        "text04": "evening",
+        "text05": "Filter by kind of event or city, or search for a venue or artist.",
+        "text06": "City",
+        "text07": "All cities",
+        "text08": "Free only",
+        "text09": "Search events",
+        "text10": " event",
+        "text11": "No events match that.",
+        "text12": "Show all events"
+      }
+    },
+    {
+      "key": "page-podcasts-episode-card",
+      "label": "Episode Card",
+      "content": {
+        "text01": "Ep. "
+      }
+    },
+    {
+      "key": "page-podcasts-podcasts-hero",
+      "label": "Podcasts Hero",
+      "content": {
+        "text01": "Street Podcasts",
+        "text02": "— press play",
+        "text03": "Hear it from",
+        "text04": "the ",
+        "text05": "street",
+        "text06": "Long conversations with artists, recorded where they work — on street corners, in studios and backstage. Watch on YouTube or listen along.",
+        "text07": "Browse episodes",
+        "text08": "Suggest a guest",
+        "text09": "Ep. ",
+        "text10": "Now playing · Ep. ",
+        "text11": "Episodes"
+      }
+    },
+    {
+      "key": "page-podcasts-podcasts-listing",
+      "label": "Podcasts Listing",
+      "content": {
+        "text01": "All episodes",
+        "text02": " so far",
+        "text03": "Pull up a",
+        "text04": "chair",
+        "text05": "Pick a series, or search for an artist or an art form.",
+        "text06": "Sort episodes",
+        "text07": "Search episodes",
+        "text08": "No episodes match that.",
+        "text09": "Show all episodes"
+      }
+    },
+    {
+      "key": "page-opportunities-apply-form",
+      "label": "Apply Form",
+      "content": {
+        "text01": "Apply",
+        "text02": "Step into",
+        "text03": "the ",
+        "text04": "light",
+        "text05": "You're applying for ",
+        "text06": ". It takes about five minutes.",
+        "text07": "Keep these ready",
+        "text08": "Have an account?",
+        "text09": "Log in",
+        "text10": "to fill in your details faster.",
+        "text11": "Applications are closed.",
+        "text12": "This call closed on its deadline. There are more open calls below.",
+        "text13": "See open opportunities",
+        "text14": "Apply with the organiser",
+        "text15": "Open application form",
+        "text16": "Application sent",
+        "text17": "Your application for ",
+        "text18": " has been saved for review. Contact email: ",
+        "text19": ". Keep your reference handy:",
+        "text20": "Browse more opportunities",
+        "text21": "Your application",
+        "text22": "Fields marked ",
+        "text23": " are required.",
+        "text24": "Full name ",
+        "text25": "Email ",
+        "text26": "Phone ",
+        "text27": "(optional)",
+        "text28": "City ",
+        "text29": "Your art form",
+        "text30": "Link to your work ",
+        "text31": "Work sample ",
+        "text32": "(optional · PDF, image or audio)",
+        "text33": "Browse",
+        "text34": "Why you? ",
+        "text35": "I agree to share these details with ",
+        "text36": " for this application.",
+        "text37": "Free to apply · We never sell your data"
+      }
+    },
+    {
+      "key": "page-opportunities-opportunity-more",
+      "label": "Opportunity More",
+      "content": {
+        "text01": "More opportunities",
+        "text02": "Other stages, ",
+        "text03": "open now",
+        "text04": "All opportunities"
+      }
+    },
+    {
+      "key": "page-opportunities-opportunity-overview",
+      "label": "Opportunity Overview",
+      "content": {
+        "text01": "Home",
+        "text02": "Opportunities",
+        "text03": "by ",
+        "text04": "Apply now",
+        "text05": "This call has closed. Browse other open calls below.",
+        "text06": "Apply now",
+        "text07": "Free to apply · Checked by Kala Ka Kissa"
+      }
+    },
+    {
+      "key": "page-opportunities-opportunities-hero",
+      "label": "Opportunities Hero",
+      "content": {
+        "text01": "Now casting",
+        "text02": "Your next stage",
+        "text03": "is ",
+        "text04": "calling",
+        "text05": "Auditions, open calls, residencies and competitions for every kind of artist — ",
+        "text06": " open right now, all free to apply.",
+        "text07": "Take the stage",
+        "text08": "Post an opportunity"
+      }
+    },
+    {
+      "key": "page-opportunities-opportunities-listings",
+      "label": "Opportunities Listings",
+      "content": {
+        "text01": "All opportunities",
+        "text02": " open",
+        "text03": "Find your",
+        "text04": "next ",
+        "text05": "role",
+        "text06": "Every listing is checked by our team before it goes live. Filter by your art form, the kind of call and how soon it closes.",
+        "text07": "Search opportunities",
+        "text08": "All types",
+        "text09": "Any format",
+        "text10": "Show closed",
+        "text11": "Closing soonest",
+        "text12": "Latest deadline",
+        "text13": "Showing ",
+        "text14": "Clear filters",
+        "text15": "No calls match right now",
+        "text16": "New opportunities are added every week — try another art form or a wider deadline.",
+        "text17": "Clear filters"
+      }
+    },
+    {
+      "key": "page-submit-opportunity-submit-opportunity-form",
+      "label": "Submit Opportunity Form",
+      "content": {
+        "text01": "Your listing",
+        "text02": "— about five minutes",
+        "text03": "Tell us about",
+        "text04": "your ",
+        "text05": "call",
+        "text06": "Preview · ",
+        "text07": "Sent for review",
+        "text08": "Thank you! Our team will check ",
+        "text09": " within 48 hours and write to",
+        "text10": " once it's live.",
+        "text11": "See live opportunities",
+        "text12": "List another opportunity",
+        "text13": "Application link",
+        "text14": "JPG or PNG · landscape works best",
+        "text15": "City",
+        "text16": "How artists will see it",
+        "text17": "Review & send",
+        "text18": "Check the preview — this is exactly what artists will see. Our team reviews every listing within 48 hours before it goes live.",
+        "text19": "The details are correct, it's free for artists to apply, and Kala Ka Kissa may review and edit the listing before publishing.",
+        "text20": " — they're marked in red above.",
+        "text21": "Log in",
+        "text22": "to track its status."
+      }
+    },
+    {
+      "key": "page-submit-opportunity-submit-opportunity-hero",
+      "label": "Submit Opportunity Hero",
+      "content": {
+        "text01": "For organisers",
+        "text02": "Put your call",
+        "text03": "before every ",
+        "text04": "artist",
+        "text05": "Exhibitions, auditions, workshops, open calls — list yours for free and it reaches painters, dancers, musicians and makers across India.",
+        "text06": "Start your listing",
+        "text07": "See live opportunities",
+        "text08": " from ",
+        "text09": "just applied to an open call"
+      }
+    },
+    {
+      "key": "page-submit-opportunity-submit-opportunity-stories",
+      "label": "Submit Opportunity Stories",
+      "content": {
+        "text01": "From organisers",
+        "text02": "— in their words",
+        "text03": "Calls that found",
+        "text04": "their ",
+        "text05": "artists",
+        "text06": "Galleries, festivals and studios have used Kala Ka Kissa to reach artists far beyond their usual circles. Here's how it went.",
+        "text07": "Fully cast",
+        "text08": "by "
+      }
+    },
+    {
+      "key": "page-enquire-enquire-faq",
+      "label": "Enquire Faq",
+      "content": {
+        "text01": "FAQ",
+        "text02": "— before you write",
+        "text03": "Good to",
+        "text04": "know",
+        "text05": "Still curious?"
+      }
+    },
+    {
+      "key": "page-enquire-enquire-hero",
+      "label": "Enquire Hero",
+      "content": {
+        "text01": "Enquire",
+        "text02": "— let's talk",
+        "text03": "Every kissa",
+        "text04": "starts with a ",
+        "text05": "hello",
+        "text06": "Want to buy a painting, commission a piece, host a workshop or work with us? Pick what you need below, or write to us directly — a real person from our team will reply.",
+        "text07": "Write to us",
+        "text08": "What can we ",
+        "text09": "help",
+        "text10": " with",
+        "text11": "Pick one to begin",
+        "text12": "Start enquiry"
+      }
+    },
+    {
+      "key": "page-enquire-enquire-hero-slideshow",
+      "label": "Enquire Hero Slideshow",
+      "content": {
+        "text01": "Enquire",
+        "text02": "— let's talk",
+        "text03": "Let's talk about",
+        "text04": "your ",
+        "text05": "kissa",
+        "text06": "Buying, commissioning, hosting or collaborating — choose what brings you here and a real person from our team will write back.",
+        "text07": "What brings you here?",
+        "text08": "Enquiry · No. 0",
+        "text09": "REPLY IN 1–2 DAYS • REPLY IN 1–2 DAYS •",
+        "text10": "नमस्ते"
+      }
+    },
+    {
+      "key": "page-enquire-enquiry-form",
+      "label": "Enquiry Form",
+      "content": {
+        "text01": "Write to us",
+        "text02": "— the form",
+        "text03": "Tell us your",
+        "text04": "kissa",
+        "text05": "Buying a painting, commissioning a piece, hosting a workshop or partnering with us — tell us a little, and the right person from our team will get back to you.",
+        "text06": "Thank you, ",
+        "text07": "Your enquiry about ",
+        "text08": " has reached us. We'll reply to ",
+        "text09": " within 1–2 working days.",
+        "text10": "Send another enquiry",
+        "text11": "Send an enquiry",
+        "text12": "Fields marked ",
+        "text13": " are required.",
+        "text14": "Full name ",
+        "text15": "Email ",
+        "text16": "Phone ",
+        "text17": "(optional)",
+        "text18": "I am a ",
+        "text19": "Select one",
+        "text20": "Enquiry about ",
+        "text21": "Your message ",
+        "text22": "I agree that Kala Ka Kissa may use these details to respond to my enquiry.",
+        "text23": "Your details stay private. We never share them.",
+        "text24": "Sending…",
+        "text25": "Send enquiry"
+      }
+    },
+    {
+      "key": "page-login-login-page",
+      "label": "Login Page",
+      "content": {
+        "images": {
+          "paintingImg": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+          "krishnaImg": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+          "danceImg": "/admin-assets/original/dance-DfRY2VQJ.jpg"
+        },
+        "text01": "Forgot password?",
+        "text02": "Keep me logged in",
+        "text03": "New to Kala Ka Kissa?",
+        "text04": "Create an account",
+        "text05": "Reset your password",
+        "text06": "Enter your email and we'll send you a link to set a new one.",
+        "text07": "← Back to log in",
+        "text08": "Check your inbox",
+        "text09": "If an account exists for ",
+        "text10": ", you'll get an email with a link to reset your password in a few minutes.",
+        "text11": "← Back to log in"
+      }
+    },
+    {
+      "key": "page-signup-signup-page",
+      "label": "Signup Page",
+      "content": {
+        "images": {
+          "potteryImg": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+          "musicImg": "/admin-assets/original/music-BMp06Awl.jpg",
+          "singingImg": "/admin-assets/original/singhing-BOXPFeJn.jpg"
+        },
+        "text01": "Go to login",
+        "text02": "I'm joining as",
+        "text03": "I agree to the ",
+        "text04": "Terms",
+        "text05": " and",
+        "text06": "Privacy Policy",
+        "text07": "Log in",
+        "text08": "Already have an account?",
+        "text09": "Log in"
+      }
+    }
+  ]
+}

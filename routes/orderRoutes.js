@@ -1,0 +1,13 @@
+import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
+import rateLimit from 'express-rate-limit';
+import { Router } from 'express';
+import { protect } from '../middleware/auth.js';
+import orderController from '../controllers/orderController.js';
+const router = Router();
+const controller = orderController();
+router.post(PUBLIC_ENDPOINTS.CHECKOUT_QUOTE, rateLimit({ windowMs: 60000, limit: 60 }), controller.quote);
+router.post(PUBLIC_ENDPOINTS.ORDERS, protect('user'), controller.placeOrder);
+router.get(PUBLIC_ENDPOINTS.ORDERS, protect('user'), controller.index);
+router.get(PUBLIC_ENDPOINTS.ORDERS_BY_ID, protect('user'), controller.show);
+router.post(PUBLIC_ENDPOINTS.ORDERS_BY_ID_CANCEL, protect('user'), controller.cancel);
+export default router;

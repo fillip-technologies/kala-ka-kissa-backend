@@ -1,0 +1,15 @@
+import { ADMIN_ENDPOINTS } from '../shared/apiEndpoints.js';
+import { Router } from 'express';
+import { requireSuperadmin } from '../utils/ownership.js';
+import { imageUpload } from '../middleware/siteUpload.js';
+import homeCraftController from '../controllers/homeCraftController.js';
+const router = Router();
+const controller = homeCraftController();
+router.get(ADMIN_ENDPOINTS.CONTENT_CRAFTS, requireSuperadmin, controller.index);
+router.get(ADMIN_ENDPOINTS.CONTENT_CRAFTS_EDIT_NEW, requireSuperadmin, controller.create);
+router.post(ADMIN_ENDPOINTS.CONTENT_CRAFTS_EDIT_NEW, requireSuperadmin, imageUpload, controller.store);
+router.get(ADMIN_ENDPOINTS.CONTENT_CRAFTS_EDIT_BY_ID, requireSuperadmin, controller.edit);
+router.post(ADMIN_ENDPOINTS.CONTENT_CRAFTS_EDIT_BY_ID, requireSuperadmin, imageUpload, controller.update);
+router.post(ADMIN_ENDPOINTS.CONTENT_CRAFTS_BY_ID_TOGGLE, requireSuperadmin, controller.toggle);
+router.post(ADMIN_ENDPOINTS.CONTENT_CRAFTS_BY_ID_DELETE, requireSuperadmin, controller.destroy);
+export default router;

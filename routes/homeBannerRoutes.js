@@ -1,0 +1,15 @@
+import { ADMIN_ENDPOINTS } from '../shared/apiEndpoints.js';
+import { Router } from 'express';
+import { requireSuperadmin } from '../utils/ownership.js';
+import { imageUpload } from '../middleware/siteUpload.js';
+import homeBannerController from '../controllers/homeBannerController.js';
+const router = Router();
+const controller = homeBannerController();
+router.get(ADMIN_ENDPOINTS.CONTENT_BANNERS, requireSuperadmin, controller.index);
+router.get(ADMIN_ENDPOINTS.CONTENT_BANNERS_EDIT_NEW, requireSuperadmin, controller.create);
+router.post(ADMIN_ENDPOINTS.CONTENT_BANNERS_EDIT_NEW, requireSuperadmin, imageUpload, controller.store);
+router.get(ADMIN_ENDPOINTS.CONTENT_BANNERS_EDIT_BY_ID, requireSuperadmin, controller.edit);
+router.post(ADMIN_ENDPOINTS.CONTENT_BANNERS_EDIT_BY_ID, requireSuperadmin, imageUpload, controller.update);
+router.post(ADMIN_ENDPOINTS.CONTENT_BANNERS_BY_ID_TOGGLE, requireSuperadmin, controller.toggle);
+router.post(ADMIN_ENDPOINTS.CONTENT_BANNERS_BY_ID_DELETE, requireSuperadmin, controller.destroy);
+export default router;

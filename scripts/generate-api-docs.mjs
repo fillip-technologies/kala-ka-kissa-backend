@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { PUBLIC_ENDPOINTS, ADMIN_ENDPOINTS, CALLBACK_ENDPOINTS, apiPaths } from '../shared/apiEndpoints.js';
+const registry = JSON.parse(fs.readFileSync(new URL('../shared/route-inventory.json', import.meta.url), 'utf8'));
+const lookup = { PUBLIC_ENDPOINTS, ADMIN_ENDPOINTS, CALLBACK_ENDPOINTS };
+const prefix = { PUBLIC_ENDPOINTS: apiPaths.public, ADMIN_ENDPOINTS: apiPaths.admin, CALLBACK_ENDPOINTS: apiPaths.paymentCallback };
+let text = '# API endpoints\n\nGenerated from `shared/apiEndpoints.js`. Edit constants there; run `npm run docs:api` to refresh this list.\n\n';
+text += '| Method | Endpoint | Constant | Route file |\n| --- | --- | --- | --- |\n';
+for (const row of registry) text += `| ${row.method} | \`${prefix[row.namespace]}${lookup[row.namespace][row.key]}\` | \`${row.namespace}.${row.key}\` | routes/${row.file} |\n`;
+fs.writeFileSync(new URL('../API_ENDPOINTS.md', import.meta.url), text);
+console.log('Generated', registry.length, 'method/URL mappings from the shared contract.');

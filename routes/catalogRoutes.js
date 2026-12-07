@@ -1,0 +1,14 @@
+import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
+import { Router } from 'express';
+import catalogController from '../controllers/catalogController.js';
+const router = Router();
+const controller = catalogController();
+router.get(PUBLIC_ENDPOINTS.PAINTINGS, controller.paintings);
+router.get(PUBLIC_ENDPOINTS.PAINTINGS_BY_SLUG, controller.paintingDetail);
+router.get(PUBLIC_ENDPOINTS.CRAFTS, controller.crafts);
+router.get(PUBLIC_ENDPOINTS.CRAFTS_BY_SLUG, controller.craftDetail);
+router.get(PUBLIC_ENDPOINTS.ARTISTS, controller.artists);
+router.get(PUBLIC_ENDPOINTS.ARTISTS_BY_SLUG, controller.artistDetail);
+router.get(PUBLIC_ENDPOINTS.STORIES, controller.stories);
+router.get(PUBLIC_ENDPOINTS.STORIES_BY_SLUG, controller.storyDetail);
+export default router;

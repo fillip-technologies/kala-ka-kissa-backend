@@ -1,0 +1,25 @@
+import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
+// Registry only: /api prefix is added by server.js.
+import { Router } from 'express';
+import authRoutes from './authRoutes.js';
+import catalogRoutes from './catalogRoutes.js';
+import publicRoutes from './publicRoutes.js';
+import enquiryRoutes from './enquiryRoutes.js';
+import submissionRoutes from './submissionRoutes.js';
+import applicationRoutes from './applicationRoutes.js';
+import orderRoutes from './orderRoutes.js';
+import paymentRoutes from './paymentRoutes.js';
+import deliveryRoutes from './deliveryRoutes.js';
+import commerceAdminController from '../controllers/commerceAdminController.js';
+const router = Router();
+router.get(PUBLIC_ENDPOINTS.PAYMENT_GATEWAYS, commerceAdminController().gateways);
+router.use(orderRoutes);
+router.use(paymentRoutes);
+router.use(deliveryRoutes);
+router.use(authRoutes);
+router.use(catalogRoutes);
+router.use(publicRoutes);
+router.use(enquiryRoutes);
+router.use(submissionRoutes);
+router.use(applicationRoutes);
+export default router;

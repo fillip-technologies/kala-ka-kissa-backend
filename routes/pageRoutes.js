@@ -1,0 +1,14 @@
+import { ADMIN_ENDPOINTS } from '../shared/apiEndpoints.js';
+import { Router } from 'express';
+import { requireSuperadmin } from '../utils/ownership.js';
+import { imageUpload } from '../middleware/siteUpload.js';
+import pageController from '../controllers/pageController.js';
+const router = Router();
+const controller = pageController();
+router.get(ADMIN_ENDPOINTS.PAGES, requireSuperadmin, controller.index);
+router.get(ADMIN_ENDPOINTS.PAGES_BY_PAGE, requireSuperadmin, controller.show);
+router.post(ADMIN_ENDPOINTS.PAGES_BY_PAGE_SECTIONS_BY_KEY, requireSuperadmin, controller.update);
+router.post(ADMIN_ENDPOINTS.PAGES_BY_PAGE_IMAGE, requireSuperadmin, imageUpload, controller.upload);
+router.get(ADMIN_ENDPOINTS.SITE_SECTIONS, requireSuperadmin, controller.sections);
+router.post(ADMIN_ENDPOINTS.SITE_SECTIONS_BY_KEY, requireSuperadmin, controller.updateSection);
+export default router;

@@ -1,0 +1,1251 @@
+{
+  "events": [
+    {
+      "id": "e-001",
+      "slug": "colours-of-mithila",
+      "type": "exhibition",
+      "title": "Colours of Mithila",
+      "description": "Forty original Madhubani works by eleven women artists, shown together for the first time.",
+      "startDate": "2026-11-21",
+      "endDate": "2026-12-06",
+      "time": "11 AM – 7 PM",
+      "venue": "Bikaner House",
+      "city": "New Delhi",
+      "price": "Free entry",
+      "status": "Opening soon",
+      "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+      "cta": "register"
+    },
+    {
+      "id": "e-002",
+      "slug": "clay-and-wheel-weekend",
+      "type": "workshop",
+      "title": "Clay & Wheel — Weekend Workshop",
+      "description": "Two days at the wheel with a fourth-generation potter. All materials and firing included.",
+      "startDate": "2026-11-27",
+      "endDate": "2026-11-28",
+      "time": "10 AM – 4 PM",
+      "venue": "Kala Ka Kissa Studio",
+      "city": "Jaipur",
+      "price": "₹2,500",
+      "status": "Only 6 seats left",
+      "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+      "cta": "register"
+    },
+    {
+      "id": "e-003",
+      "slug": "nritya-utsav",
+      "type": "cultural",
+      "title": "Nritya Utsav — An Evening of Dance",
+      "description": "Bharatanatyam, Kathak and Odissi under the open sky, followed by a conversation with the dancers.",
+      "startDate": "2026-12-06",
+      "endDate": null,
+      "time": "6:30 PM onwards",
+      "venue": "Kalakshetra Amphitheatre",
+      "city": "Chennai",
+      "price": "₹500",
+      "status": null,
+      "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+      "cta": "register"
+    },
+    {
+      "id": "e-004",
+      "slug": "indie-art-fair-2026",
+      "type": "fair",
+      "title": "Indie Art Fair 2026",
+      "description": "Sixty independent artists and craft collectives — paintings, prints, textiles and ceramics.",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-14",
+      "time": "10 AM – 9 PM",
+      "venue": "Jawahar Kala Kendra",
+      "city": "Jaipur",
+      "price": "₹200",
+      "status": null,
+      "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+      "cta": "enquire"
+    },
+    {
+      "id": "e-005",
+      "slug": "voices-of-the-street",
+      "type": "competition",
+      "title": "Voices of the Street — Open Mic",
+      "description": "An open singing competition for street and independent vocalists. Winners record with us.",
+      "startDate": "2026-12-19",
+      "endDate": null,
+      "time": "4 PM – 9 PM",
+      "venue": "Park Street Social",
+      "city": "Kolkata",
+      "price": "Free to enter",
+      "status": "Entries close 10 Dec",
+      "cover": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+      "cta": "register"
+    },
+    {
+      "id": "e-006",
+      "slug": "strings-and-stories",
+      "type": "cultural",
+      "title": "Strings & Stories",
+      "description": "A sitar and sarangi baithak in an old haveli courtyard, with tales from the instrument makers.",
+      "startDate": "2027-01-09",
+      "endDate": null,
+      "time": "7 PM",
+      "venue": "Haveli Dharampura",
+      "city": "Old Delhi",
+      "price": "₹800",
+      "status": null,
+      "cover": "/admin-assets/original/music-BMp06Awl.jpg",
+      "cta": "enquire"
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "ep-012",
+      "number": 12,
+      "title": "Singing louder than the traffic",
+      "category": "street",
+      "description": "We follow a street vocalist through one long night on Park Street — the regulars, the coins, the one song that always stops people walking.",
+      "guest": {
+        "name": "Kabir Sen",
+        "discipline": "Street Vocalist"
+      },
+      "duration": "24 min",
+      "publishedAt": "2026-11-08",
+      "thumbnail": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-011",
+      "number": 11,
+      "title": "Twelve years for one step",
+      "category": "interview",
+      "description": "A Bharatanatyam dancer on discipline, doubt and the single adavu that took a lifetime to perfect.",
+      "guest": {
+        "name": "Ananya Iyer",
+        "discipline": "Bharatanatyam Dancer"
+      },
+      "duration": "31 min",
+      "publishedAt": "2026-10-25",
+      "thumbnail": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-010",
+      "number": 10,
+      "title": "Wood, brass & strings",
+      "category": "studio",
+      "description": "Inside an instrument maker’s workshop in Varanasi, where a sitar takes four months and a lifetime of listening.",
+      "guest": {
+        "name": "Ustad Rafiq",
+        "discipline": "Instrument Maker"
+      },
+      "duration": "19 min",
+      "publishedAt": "2026-10-11",
+      "thumbnail": "/admin-assets/original/music-BMp06Awl.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-009",
+      "number": 9,
+      "title": "The wheel never stops",
+      "category": "studio",
+      "description": "Four generations, one wheel — a Khurja potter on keeping a family craft alive through the plastic years.",
+      "guest": {
+        "name": "Ramesh Prajapati",
+        "discipline": "Potter"
+      },
+      "duration": "22 min",
+      "publishedAt": "2026-09-27",
+      "thumbnail": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-008",
+      "number": 8,
+      "title": "Walls that travel",
+      "category": "interview",
+      "description": "Turmeric, indigo and soot — a Madhubani painter on grinding every pigment by hand.",
+      "guest": {
+        "name": "Sunita Devi",
+        "discipline": "Madhubani Painter"
+      },
+      "duration": "27 min",
+      "publishedAt": "2026-09-13",
+      "thumbnail": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-007",
+      "number": 7,
+      "title": "Gods in neon colours",
+      "category": "interview",
+      "description": "A Jaipur painter on remixing old miniatures with acrylic and gold leaf — and the critics who hated it.",
+      "guest": {
+        "name": "Aarav Mehta",
+        "discipline": "Contemporary Painter"
+      },
+      "duration": "26 min",
+      "publishedAt": "2026-08-30",
+      "thumbnail": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-006",
+      "number": 6,
+      "title": "Ghungroos at the bus stand",
+      "category": "street",
+      "description": "Folk dancers who perform at bus stands and railway platforms on the way to every wedding season.",
+      "guest": {
+        "name": "Riya Das",
+        "discipline": "Odissi Dancer"
+      },
+      "duration": "18 min",
+      "publishedAt": "2026-08-16",
+      "thumbnail": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+      "youtubeId": ""
+    },
+    {
+      "id": "ep-005",
+      "number": 5,
+      "title": "A sitar in the old city",
+      "category": "studio",
+      "description": "An evening baithak in a Lucknow courtyard — ragas, tea and stories of a gharana that nearly went quiet.",
+      "guest": {
+        "name": "Imran Qureshi",
+        "discipline": "Sitar Player"
+      },
+      "duration": "34 min",
+      "publishedAt": "2026-08-02",
+      "thumbnail": "/admin-assets/original/music-BMp06Awl.jpg",
+      "youtubeId": ""
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "o-001",
+      "slug": "young-painters-open-call-2026",
+      "type": "open-call",
+      "title": "Young Painters Open Call 2026",
+      "organiser": "Kala Ka Kissa × Jaipur Art Collective",
+      "disciplines": [
+        "visual"
+      ],
+      "description": "Twenty selected painters will show their work at a group exhibition in Jaipur this winter.",
+      "eligibility": "Painters aged 18–30, any medium",
+      "reward": "Exhibition + ₹15,000 grant",
+      "location": "Jaipur",
+      "mode": "On-site",
+      "deadline": "2026-11-18",
+      "about": "Twenty selected painters will show their work at a group exhibition in Jaipur this winter. Organised by Kala Ka Kissa × Jaipur Art Collective, this open call is on-site and based in Jaipur. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "Exhibition + ₹15,000 grant",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Painters aged 18–30, any medium",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below.",
+        "Share a portfolio link with 5–10 recent works.",
+        "The jury reviews every entry and writes to selected artists."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    },
+    {
+      "id": "o-002",
+      "slug": "street-theatre-auditions",
+      "type": "audition",
+      "title": "Auditions — Nukkad Natak Ensemble",
+      "organiser": "Rangmanch Collective",
+      "disciplines": [
+        "theatre"
+      ],
+      "description": "Casting six actors for a travelling street-theatre production touring twelve cities.",
+      "eligibility": "Actors 20+, Hindi fluency",
+      "reward": "Paid — ₹30,000 / month",
+      "location": "Delhi NCR",
+      "mode": "On-site",
+      "deadline": "2026-11-25",
+      "about": "Casting six actors for a travelling street-theatre production touring twelve cities. Organised by Rangmanch Collective, this audition is on-site and based in Delhi NCR. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "Paid — ₹30,000 / month",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Actors 20+, Hindi fluency",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below with a short note about your training.",
+        "Add a link to a 1–2 minute performance video.",
+        "Shortlisted artists are called for a live audition."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    },
+    {
+      "id": "o-003",
+      "slug": "folk-music-recording-residency",
+      "type": "collaboration",
+      "title": "Folk Music Recording Residency",
+      "organiser": "Sur Sangam Studios",
+      "disciplines": [
+        "music"
+      ],
+      "description": "A two-week residency to record, mix and release an EP with a professional producer.",
+      "eligibility": "Folk & independent musicians",
+      "reward": "Fully funded residency",
+      "location": "Goa",
+      "mode": "On-site",
+      "deadline": "2026-12-02",
+      "about": "A two-week residency to record, mix and release an EP with a professional producer. Organised by Sur Sangam Studios, this collaboration is on-site and based in Goa. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "Fully funded residency",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Folk & independent musicians",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below and tell us about your practice.",
+        "Share links to past work.",
+        "Shortlisted artists have a short call with the organisers."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    },
+    {
+      "id": "o-004",
+      "slug": "poetry-in-the-margins",
+      "type": "competition",
+      "title": "Poetry in the Margins",
+      "organiser": "Likhit Literary Trust",
+      "disciplines": [
+        "writing"
+      ],
+      "description": "Unpublished poems in Hindi, Urdu or English on the theme of home. Winners published in print.",
+      "eligibility": "Open to all, up to 3 poems",
+      "reward": "₹50,000 prize pool",
+      "location": "Anywhere",
+      "mode": "Remote",
+      "deadline": "2026-12-10",
+      "about": "Unpublished poems in Hindi, Urdu or English on the theme of home. Winners published in print. Organised by Likhit Literary Trust, this competition is remote and based in Anywhere. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "₹50,000 prize pool",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Open to all, up to 3 poems",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below.",
+        "Attach or link your entry.",
+        "Winners are announced on Kala Ka Kissa and by email."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    },
+    {
+      "id": "o-005",
+      "slug": "documentary-shorts-fellowship",
+      "type": "open-call",
+      "title": "Documentary Shorts Fellowship",
+      "organiser": "Frame by Frame Foundation",
+      "disciplines": [
+        "film"
+      ],
+      "description": "Make a 10-minute documentary on a living craft tradition, with mentorship throughout.",
+      "eligibility": "Filmmakers & photographers",
+      "reward": "₹1,00,000 production grant",
+      "location": "Anywhere in India",
+      "mode": "Hybrid",
+      "deadline": "2026-12-20",
+      "about": "Make a 10-minute documentary on a living craft tradition, with mentorship throughout. Organised by Frame by Frame Foundation, this open call is hybrid and based in Anywhere in India. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "₹1,00,000 production grant",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Filmmakers & photographers",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below.",
+        "Share a portfolio link with 5–10 recent works.",
+        "The jury reviews every entry and writes to selected artists."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    },
+    {
+      "id": "o-006",
+      "slug": "kathak-performance-showcase",
+      "type": "performance",
+      "title": "Kathak Performance Showcase",
+      "organiser": "Nritya Sangam",
+      "disciplines": [
+        "dance"
+      ],
+      "description": "Solo and duet slots at a classical dance festival, performed before a live jury.",
+      "eligibility": "Trained Kathak dancers, 16+",
+      "reward": "Paid performance + travel",
+      "location": "Lucknow",
+      "mode": "On-site",
+      "deadline": "2027-01-15",
+      "about": "Solo and duet slots at a classical dance festival, performed before a live jury. Organised by Nritya Sangam, this performance is on-site and based in Lucknow. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "Paid performance + travel",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Trained Kathak dancers, 16+",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below.",
+        "Share a recent performance video.",
+        "Selected artists are confirmed with dates and travel details."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    },
+    {
+      "id": "o-007",
+      "slug": "artisan-craft-collaboration",
+      "type": "collaboration",
+      "title": "Artisan × Designer Collaboration",
+      "organiser": "Haath Se Studio",
+      "disciplines": [
+        "craft"
+      ],
+      "description": "Potters and weavers paired with designers to co-create a limited home collection.",
+      "eligibility": "Practising craft artisans",
+      "reward": "Royalty on every sale",
+      "location": "Ahmedabad",
+      "mode": "Hybrid",
+      "deadline": "2026-12-28",
+      "about": "Potters and weavers paired with designers to co-create a limited home collection. Organised by Haath Se Studio, this collaboration is hybrid and based in Ahmedabad. It has been checked by the Kala Ka Kissa team.",
+      "whatYouGet": [
+        "Royalty on every sale",
+        "A profile feature on Kala Ka Kissa",
+        "Feedback from the jury or organisers"
+      ],
+      "whoCanApply": [
+        "Practising craft artisans",
+        "Artists based in India or of Indian origin",
+        "No application fee"
+      ],
+      "steps": [
+        "Fill in the form below and tell us about your practice.",
+        "Share links to past work.",
+        "Shortlisted artists have a short call with the organisers."
+      ],
+      "keepReady": [
+        "A short bio (2–3 lines)",
+        "A link to your portfolio, reel or social profile",
+        "One line on why this call fits you"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "n-001",
+      "slug": "madhubani-artists-national-gallery-2027",
+      "category": "exhibition",
+      "title": "Madhubani artists to headline a national gallery show in 2027",
+      "excerpt": "For the first time, a full wing will be dedicated to women folk painters from Mithila — with forty works travelling from village studios to the capital.",
+      "cover": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+      "publishedAt": "2026-11-12",
+      "readTime": "4 min read"
+    },
+    {
+      "id": "n-002",
+      "slug": "new-grant-for-folk-musicians",
+      "category": "announcement",
+      "title": "A new ₹2 crore fund opens for folk and street musicians",
+      "excerpt": "Independent musicians can apply for recording and touring support from January.",
+      "cover": "/admin-assets/original/music-BMp06Awl.jpg",
+      "publishedAt": "2026-11-10",
+      "readTime": "3 min read"
+    },
+    {
+      "id": "n-003",
+      "slug": "gi-tag-for-khurja-pottery",
+      "category": "craft",
+      "title": "Khurja pottery moves a step closer to a GI tag",
+      "excerpt": "The application could protect the town’s glazed ceramics from mass-made copies.",
+      "cover": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+      "publishedAt": "2026-11-07",
+      "readTime": "5 min read"
+    },
+    {
+      "id": "n-004",
+      "slug": "digital-art-sales-rise",
+      "category": "industry",
+      "title": "Online sales of Indian folk art rose 38% this year",
+      "excerpt": "Collectors are buying directly from artists — and paying more for provenance.",
+      "cover": "/admin-assets/original/krishna-art-painting-F2OkLrkW.jpg",
+      "publishedAt": "2026-11-03",
+      "readTime": "6 min read"
+    },
+    {
+      "id": "n-005",
+      "slug": "young-dancers-award",
+      "category": "awards",
+      "title": "Three young classical dancers win the Yuva Kala Samman",
+      "excerpt": "This year’s winners come from Kathak, Odissi and Bharatanatyam.",
+      "cover": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+      "publishedAt": "2026-10-29",
+      "readTime": "3 min read"
+    },
+    {
+      "id": "n-006",
+      "slug": "street-performance-permits",
+      "category": "policy",
+      "title": "Kolkata simplifies permits for street performers",
+      "excerpt": "Musicians and actors can now register online for designated public spots.",
+      "cover": "/admin-assets/original/singhing-BOXPFeJn.jpg",
+      "publishedAt": "2026-10-24",
+      "readTime": "4 min read"
+    }
+  ],
+  "sections": [
+    {
+      "key": "home-artist-opportunities",
+      "label": "Artist Opportunities",
+      "content": {
+        "text01": "Open call",
+        "text02": "Artist Opportunities",
+        "text03": "Your next",
+        "text04": "stage is",
+        "text05": "waiting",
+        "text06": "Open calls, auditions, competitions and collaborations — for every kind of artist.",
+        "text07": "View all opportunities",
+        "text08": "Swipe →",
+        "text09": "by ",
+        "text10": "Reward",
+        "text11": "Deadline",
+        "text12": "Apply now ",
+        "text13": "by ",
+        "text14": "Apply now "
+      }
+    },
+    {
+      "key": "home-artist-spotlight",
+      "label": "Artist Spotlight",
+      "content": {
+        "text01": "Stories of Artists",
+        "text02": " voices",
+        "text03": "Behind every work,",
+        "text04": "life",
+        "text05": "Interviews, journeys and the quiet struggles behind the art — told by the artists themselves.",
+        "text06": "All stories",
+        "text07": "Artist of the month",
+        "text08": "View profile",
+        "text09": "ARTIST OF THE MONTH · KALA KA KISSA ·"
+      }
+    },
+    {
+      "key": "home-art-news",
+      "label": "Art News",
+      "content": {
+        "text01": "Art News",
+        "text02": "— the kala chronicle",
+        "text03": "What's moving",
+        "text04": "the ",
+        "text05": "art world",
+        "text06": "Announcements, exhibitions and the developments shaping Indian art and craft.",
+        "text07": "All news",
+        "text08": "Latest",
+        "text09": "Lead story",
+        "text10": "Read the full story",
+        "text11": "Latest ",
+        "text12": "headlines"
+      }
+    },
+    {
+      "key": "home-bazaar",
+      "label": "Bazaar",
+      "content": {
+        "text01": "Bazaar",
+        "text02": "The Bazaar",
+        "text03": "— Shop originals",
+        "text04": "Art that finds",
+        "text05": "home",
+        "text06": "Original paintings and handmade crafts, bought directly from the hands that made them.",
+        "text07": "Soon",
+        "text08": "View the full collection",
+        "text09": "Prints",
+        "text10": "Museum-quality prints of our artists' work are on their way — so every home can hold a kissa.",
+        "text11": "Notify me when it launches"
+      }
+    },
+    {
+      "key": "home-exhibitions-events",
+      "label": "Exhibitions Events",
+      "content": {
+        "text01": "Exhibitions & Events",
+        "text02": "— what's on",
+        "text03": "Every kissa is better",
+        "text04": "told ",
+        "text05": "in person",
+        "text06": "Exhibitions, workshops, art fairs and performances — where the kisse leave the screen.",
+        "text07": "Full calendar",
+        "text08": "Next up",
+        "text09": "Also ",
+        "text10": "coming up"
+      }
+    },
+    {
+      "key": "home-four-kisse",
+      "label": "Four Kisse",
+      "content": {
+        "text01": "The Crafts",
+        "text02": "kisse,",
+        "text03": "one ",
+        "text04": "soul",
+        "text05": "Walk through the studios, stages and courtyards where every art form is born.",
+        "text06": "Scroll to explore",
+        "text07": "Swipe to explore"
+      }
+    },
+    {
+      "key": "home-hero",
+      "label": "Hero",
+      "content": {}
+    },
+    {
+      "key": "home-marquee-strips",
+      "label": "Marquee Strips",
+      "content": {
+        "englishCrafts": [
+          {
+            "text": "Photography",
+            "italic": true
+          },
+          {
+            "text": "Craft",
+            "italic": false
+          },
+          {
+            "text": "Painting",
+            "italic": true
+          },
+          {
+            "text": "Dance",
+            "italic": false
+          },
+          {
+            "text": "Music",
+            "italic": true
+          },
+          {
+            "text": "Pottery",
+            "italic": false
+          },
+          {
+            "text": "Sculpture",
+            "italic": true
+          },
+          {
+            "text": "Theatre",
+            "italic": false
+          },
+          {
+            "text": "Cinema",
+            "italic": true
+          },
+          {
+            "text": "Literature",
+            "italic": false
+          }
+        ],
+        "hindiCrafts": [
+          {
+            "text": "संगीत",
+            "italic": false
+          },
+          {
+            "text": "मृद्भांड",
+            "italic": false
+          },
+          {
+            "text": "रंगमंच",
+            "italic": false
+          },
+          {
+            "text": "सिनेमा",
+            "italic": true
+          },
+          {
+            "text": "कविता",
+            "italic": false
+          },
+          {
+            "text": "छायाचित्र",
+            "italic": true
+          },
+          {
+            "text": "नृत्य",
+            "italic": false
+          },
+          {
+            "text": "चित्रकला",
+            "italic": true
+          },
+          {
+            "text": "शिल्पकला",
+            "italic": false
+          },
+          {
+            "text": "हस्तशिल्प",
+            "italic": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "home-story-statement",
+      "label": "Story Statement",
+      "content": {
+        "statementWords": [
+          {
+            "text": "Kala",
+            "space": true
+          },
+          {
+            "text": "is",
+            "space": true
+          },
+          {
+            "text": "not",
+            "space": true
+          },
+          {
+            "text": "what",
+            "space": true
+          },
+          {
+            "text": "we",
+            "space": true
+          },
+          {
+            "text": "make.",
+            "space": true
+          },
+          {
+            "text": "It",
+            "space": true
+          },
+          {
+            "text": "is",
+            "space": true
+          },
+          {
+            "text": "who",
+            "space": true
+          },
+          {
+            "text": "we",
+            "space": true
+          },
+          {
+            "text": "are",
+            "space": true
+          },
+          {
+            "text": "—",
+            "space": true
+          },
+          {
+            "text": "the",
+            "space": true
+          },
+          {
+            "text": "story",
+            "space": true
+          },
+          {
+            "text": "every",
+            "space": true
+          },
+          {
+            "text": "artist",
+            "space": true
+          },
+          {
+            "text": "leaves",
+            "space": true
+          },
+          {
+            "text": "behind",
+            "space": true
+          },
+          {
+            "text": "for",
+            "space": true
+          },
+          {
+            "text": "the",
+            "space": true
+          },
+          {
+            "text": "world",
+            "space": true
+          },
+          {
+            "text": "to",
+            "space": true
+          },
+          {
+            "text": "feel.",
+            "space": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "home-street-podcasts",
+      "label": "Street Podcasts",
+      "content": {
+        "text01": "On air",
+        "text02": "Street Podcasts",
+        "text03": "Stories, straight",
+        "text04": "from the ",
+        "text05": "street",
+        "text06": "Unscripted conversations with artists — on stages, in studios and on the pavement.",
+        "text07": "All episodes",
+        "text08": "Up ",
+        "text09": "next",
+        "text10": " episode",
+        "text11": "More episodes in this category are on their way.",
+        "text12": "New episode every fortnight",
+        "text13": "Subscribe on YouTube",
+        "subscribeUrl": "https://www.youtube.com/"
+      }
+    },
+    {
+      "key": "home-submit-work",
+      "label": "Submit Work",
+      "content": {
+        "text01": "Submit Your Work",
+        "text02": "— join the kissa",
+        "text03": "Have a kissa",
+        "text04": "worth ",
+        "text05": "sharing",
+        "text06": "Whether you make the art or make space for it — this is where your work begins its journey.",
+        "text07": "How it ",
+        "text08": "works",
+        "text09": "Step ",
+        "PANELS": [
+          {
+            "key": "artist",
+            "eyebrow": "For artists",
+            "title": [
+              "Submit your",
+              "work"
+            ],
+            "text": "Paintings, crafts, performances, films, poems — share what you make and let it find its people.",
+            "points": [
+              "Artwork",
+              "Your story",
+              "Portfolio"
+            ],
+            "image": "/admin-assets/original/painting-Dh7c5Afh.jpg",
+            "cta": "Submit your work",
+            "to": "/enquire?topic=Collaboration#enquiry-form",
+            "tint": "#FFFDF9",
+            "button": "bg-[#221C19] hover:bg-[#904528]"
+          },
+          {
+            "key": "organiser",
+            "eyebrow": "For organisers",
+            "title": [
+              "Post an",
+              "opportunity"
+            ],
+            "text": "Exhibitions, workshops, auditions and open calls — put them in front of artists across every discipline.",
+            "points": [
+              "Events",
+              "Open calls",
+              "Auditions",
+              "Competitions"
+            ],
+            "image": "/admin-assets/original/dance-DfRY2VQJ.jpg",
+            "cta": "Post a listing",
+            "to": "/opportunities/submit",
+            "tint": "#F7ECE0",
+            "button": "bg-[#904528] hover:bg-[#7b381e]"
+          }
+        ],
+        "STEPS": [
+          {
+            "title": "Submit",
+            "text": "Fill a short form with your work, event or opportunity."
+          },
+          {
+            "title": "Review",
+            "text": "Our team reviews every submission before it is published."
+          },
+          {
+            "title": "Go live",
+            "text": "Once approved, it goes live — track its status any time."
+          }
+        ]
+      }
+    },
+    {
+      "key": "painting-frames",
+      "label": "Painting hero frame layout",
+      "content": {
+        "frames": [
+          {
+            "pos": {
+              "left": "3%",
+              "top": "8%"
+            },
+            "w": 15,
+            "ratio": "4 / 5",
+            "rot": -2.5,
+            "frame": "wood",
+            "depth": 1.2,
+            "light": true
+          },
+          {
+            "pos": {
+              "left": "18%",
+              "top": "34%"
+            },
+            "w": 9,
+            "ratio": "1 / 1",
+            "rot": 2,
+            "frame": "gold",
+            "depth": 0.6,
+            "xlOnly": true
+          },
+          {
+            "pos": {
+              "left": "5%",
+              "top": "62%"
+            },
+            "w": 18,
+            "ratio": "5 / 4",
+            "rot": 1.2,
+            "frame": "black",
+            "depth": 0.9
+          },
+          {
+            "pos": {
+              "right": "4%",
+              "top": "7%"
+            },
+            "w": 17,
+            "ratio": "5 / 4",
+            "rot": 2,
+            "frame": "gold",
+            "depth": 1.1,
+            "light": true
+          },
+          {
+            "pos": {
+              "right": "18%",
+              "top": "44%"
+            },
+            "w": 8.5,
+            "ratio": "3 / 4",
+            "rot": -2,
+            "frame": "black",
+            "depth": 0.5,
+            "xlOnly": true
+          },
+          {
+            "pos": {
+              "right": "3%",
+              "top": "56%"
+            },
+            "w": 15,
+            "ratio": "3 / 4",
+            "rot": -1.5,
+            "frame": "wood",
+            "depth": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "craft-edits",
+      "label": "Craft collections",
+      "content": {
+        "items": [
+          {
+            "key": "festive",
+            "title": "Festive & puja",
+            "blurb": "Diyas, kalash and brass for the season of lights.",
+            "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+            "crop": {
+              "position": "58% 50%",
+              "origin": "50% 84%",
+              "zoom": 1.9
+            },
+            "count": 5,
+            "from": 299,
+            "categories": [],
+            "maxPrice": 0
+          },
+          {
+            "key": "under-999",
+            "title": "Gifts under ₹999",
+            "blurb": "Small handmade things that say a lot.",
+            "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+            "crop": {
+              "position": "100% 50%",
+              "origin": "63% 79%",
+              "zoom": 2.6
+            },
+            "count": 6,
+            "from": 299,
+            "categories": [],
+            "maxPrice": 999
+          },
+          {
+            "key": "home",
+            "title": "For the home",
+            "blurb": "Pots, throws and pieces that make a house feel lived in.",
+            "image": "/admin-assets/original/pottery-ScW63Jvl.jpg",
+            "crop": {
+              "position": "50% 50%",
+              "origin": "50% 50%",
+              "zoom": 1
+            },
+            "count": 7,
+            "from": 299,
+            "categories": [
+              "pottery",
+              "textiles",
+              "decor"
+            ],
+            "maxPrice": 0
+          },
+          {
+            "key": "wear",
+            "title": "Wear the craft",
+            "blurb": "Temple jewellery and hand-printed stoles.",
+            "image": "/admin-assets/original/about-hero-BFpHb-ck.png",
+            "crop": {
+              "position": "37% 50%",
+              "origin": "50% 55%",
+              "zoom": 1.8
+            },
+            "count": 4,
+            "from": 599,
+            "categories": [
+              "jewellery"
+            ],
+            "maxPrice": 0
+          }
+        ]
+      }
+    },
+    {
+      "key": "navigation",
+      "label": "Navbar menus and enquiry button",
+      "content": {
+        "items": [
+          {
+            "type": "link",
+            "label": "About Us",
+            "to": "/about"
+          },
+          {
+            "type": "menu",
+            "label": "Explore",
+            "items": [
+              {
+                "label": "Shop Paintings",
+                "desc": "Original handmade paintings",
+                "to": "/paintings",
+                "icon": "palette"
+              },
+              {
+                "label": "Shop Crafts",
+                "desc": "Handmade crafts and art products",
+                "to": "/crafts",
+                "icon": "bag"
+              },
+              {
+                "label": "Artist Profiles",
+                "desc": "Meet the makers behind the work",
+                "to": "/artists",
+                "icon": "user"
+              }
+            ]
+          },
+          {
+            "type": "menu",
+            "label": "Discover",
+            "items": [
+              {
+                "label": "Stories of Artists",
+                "desc": "Journeys, struggles & creative process",
+                "to": "/stories",
+                "icon": "book"
+              },
+              {
+                "label": "Exhibitions & Events",
+                "desc": "Shows, workshops & art fairs",
+                "to": "/events",
+                "icon": "calendar"
+              },
+              {
+                "label": "Street Podcasts",
+                "desc": "Conversations from the street",
+                "to": "/podcasts",
+                "icon": "mic"
+              }
+            ]
+          },
+          {
+            "type": "menu",
+            "label": "Opportunities",
+            "items": [
+              {
+                "label": "Artist Opportunities",
+                "desc": "Open calls, auditions & competitions",
+                "to": "/opportunities",
+                "icon": "star"
+              },
+              {
+                "label": "Submit an Opportunity",
+                "desc": "List an event or open call",
+                "to": "/opportunities/submit",
+                "icon": "plus"
+              }
+            ]
+          }
+        ],
+        "cta": {
+          "label": "Enquire",
+          "to": "/enquire"
+        }
+      }
+    },
+    {
+      "key": "footer",
+      "label": "Footer",
+      "content": {
+        "columns": [
+          {
+            "title": "Explore",
+            "links": [
+              {
+                "label": "Shop Paintings",
+                "to": "/paintings"
+              },
+              {
+                "label": "Shop Crafts",
+                "to": "/crafts"
+              },
+              {
+                "label": "Stories of Artists",
+                "to": "/stories"
+              },
+              {
+                "label": "Street Podcasts",
+                "to": "/podcasts"
+              }
+            ]
+          },
+          {
+            "title": "Community",
+            "links": [
+              {
+                "label": "Exhibitions & Events",
+                "to": "/events"
+              },
+              {
+                "label": "Artist Opportunities",
+                "to": "/opportunities"
+              },
+              {
+                "label": "Artists",
+                "to": "/artists"
+              }
+            ]
+          },
+          {
+            "title": "Kala Ka Kissa",
+            "links": [
+              {
+                "label": "About us",
+                "to": "/about"
+              },
+              {
+                "label": "Log in / Sign up",
+                "to": "/login"
+              },
+              {
+                "label": "Contact",
+                "to": "/enquire"
+              }
+            ]
+          }
+        ],
+        "socials": [
+          {
+            "label": "Instagram",
+            "href": "#"
+          },
+          {
+            "label": "YouTube",
+            "href": "#"
+          },
+          {
+            "label": "Facebook",
+            "href": "#"
+          },
+          {
+            "label": "X",
+            "href": "#"
+          }
+        ],
+        "wordmark": "Kala Ka Kissa",
+        "description": "A home for India's artists — their work, their stories and the stages waiting for them.",
+        "copyright": "Kala Ka Kissa. All rights reserved.",
+        "credit": "Fillip Technologies"
+      }
+    }
+  ]
+}

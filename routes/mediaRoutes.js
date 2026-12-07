@@ -1,0 +1,10 @@
+import { ADMIN_ENDPOINTS } from '../shared/apiEndpoints.js';
+import { Router } from 'express';
+import { requireSuperadmin } from '../utils/ownership.js';
+import { imageUpload } from '../middleware/siteUpload.js';
+import mediaController from '../controllers/mediaController.js';
+const router = Router();
+const controller = mediaController();
+router.get(ADMIN_ENDPOINTS.MEDIA, requireSuperadmin, controller.index);
+router.post(ADMIN_ENDPOINTS.MEDIA, requireSuperadmin, imageUpload, controller.store);
+export default router;

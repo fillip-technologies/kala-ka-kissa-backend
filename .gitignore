@@ -1,0 +1,25 @@
+# Local dependencies and generated output
+node_modules/
+dist/
+outputs/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Credentials: only the placeholder template belongs in Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Customer/vendor uploads and private attachments are runtime data
+uploads/*
+!uploads/.gitkeep
+private-uploads/
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

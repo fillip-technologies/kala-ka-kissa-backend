@@ -1,0 +1,568 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  buyer
+  artist
+  organiser
+}
+enum Status {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PaymentStatus {
+  SUCCESS
+  FAILED
+  PENDING
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  PROCESSING
+  PARTIALLY_SHIPPED
+  SHIPPED
+  PARTIALLY_DELIVERED
+  DELIVERED
+  CANCELLED
+  RETURNED
+  EXPIRED
+  PAYMENT_REVIEW
+}
+
+
+model Admin {
+  id Int @id @default(autoincrement())
+  username String @unique
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+}
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  role Role
+  status Status @default(PENDING)
+  version Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  addresses UserAddress[]
+  orders Order[]
+  @@index([status, id])
+}
+
+// homepage banner
+model Banner {
+  id Int @id @default(autoincrement())
+  tagline String
+  title String
+  accent String
+  subtitle String
+  image String
+  active Boolean @default(true)       // active = 1, deactive = 0
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  @@index([active, sortOrder])
+}
+
+// craft banner homepage
+model Craft {
+  id Int @id @default(autoincrement())
+  category String
+  title String
+  subtitle String
+  image String
+  active Boolean @default(true)       // active = 1, deactive = 0
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  @@index([active, sortOrder])
+}
+
+
+
+model ArtistProfile {
+    id                Int      @id @default(autoincrement())
+    vender_id         Int?
+    artist_name       String
+    state_name        String
+    district_name     String
+    artist_quotes     String
+    artist_sub_quotes String
+    work_experience   String
+    work_country      String
+    work_type         String
+    status            Boolean  @default(true)
+    details_status    Boolean  @default(true)
+
+    portrait          String?
+    cover             String?
+    bio               String?  @db.Text
+    artForm           String?
+    region            String?
+    works             Int?      @default(0)
+    years             Int?      @default(0)
+    commissions       Boolean  @default(false)
+    achievements      Json?
+    socials           Json?
+    portfolio         Json?
+
+    craft_products    CraftProduct[]
+    art_products      ArtProduct[]
+    artist_stories    ArtistStory[]
+}
+
+
+
+
+// art product section and categories
+model ArtCategory {
+    id Int @id @default(autoincrement())
+    vender_id Int?              // 1 = superadmin, rest are dynamic vender ids
+    category_name String
+    status Boolean @default(true)       // active = 1, deactive = 0
+    createdAt DateTime @default(now())
+    art_products      ArtProduct[] // One category has many products
+    @@index([id])
+}
+
+model ArtProduct {
+    id Int @id @default(autoincrement())
+    vender_id Int?              // 1 = superadmin, rest are dynamic vender ids
+    product_name String
+
+    // Relation to CraftCategory
+    art_category_id            Int
+    art_category               ArtCategory  @relation(fields: [art_category_id], references: [id])
+
+     // Optional Relation to ArtistProfile (replaces or links with made_by)
+    artist_id              Int?
+    artist                 ArtistProfile? @relation(fields: [artist_id], references: [id])
+  
+    style String
+    size String
+    year  String
+    framming String
+    authenticity String
+    about String @db.Text
+    image_one String
+    image_two String
+    image_three String
+    stock Int
+    reserved_stock Int @default(0)
+    sku String
+    price        Decimal  @db.Decimal(8, 2)
+    status Boolean @default(true)       // active = 1, deactive = 0
+    featured Boolean @default(false)
+    createdAt DateTime @default(now())
+    additional_information Json
+    @@index([id])
+}
+
+// end of art product section and art categories
+
+
+// craft product section and categories
+model CraftCategory {
+  id            Int            @id @default(autoincrement())
+  vender_id     Int?           // 1 = superadmin, rest are dynamic vender ids
+  category_name String
+  status        Boolean        @default(true) // active = 1, deactive = 0
+  createdAt     DateTime       @default(now())
+
+  products      CraftProduct[] // One category has many products
+}
+
+model CraftProduct {
+  id                     Int            @id @default(autoincrement())
+  vender_id              Int?           // 1 = superadmin, rest are dynamic vender ids
+  product_name           String
+
+  // Relation to CraftCategory
+  category_id            Int
+  category               CraftCategory  @relation(fields: [category_id], references: [id])
+
+
+  // Optional Relation to ArtistProfile (replaces or links with made_by)
+  artist_id              Int?
+  artist                 ArtistProfile? @relation(fields: [artist_id], references: [id])
+  
+  Material               String
+  Size                   String
+  made_in                String
+  made_by                String
+  about                  String @db.Text
+
+  image_one              String
+  image_two              String
+  image_three            String
+  stock                  Int
+  reserved_stock         Int            @default(0)
+  sku                    String
+  price                  Decimal        @db.Decimal(8, 2)
+  status                 Boolean        @default(true) // active = 1, deactive = 0
+
+  additional_information Json
+
+  createdAt              DateTime       @default(now())
+
+  @@index([category_id])
+  @@index([artist_id])
+}
+
+// end of craft product section and categories
+
+model ArtistStory{
+    vender_id Int?
+    status Boolean @default(false)
+    kind String @default("Journey")
+    excerpt String? @db.Text
+    readTime String?
+    hasVideo Boolean @default(false)
+    youtubeId String @default("")
+    body Json?
+    id                     Int            @id @default(autoincrement())
+    
+      // Optional Relation to ArtistProfile (replaces or links with made_by)
+    artist_id              Int?
+    artist                 ArtistProfile? @relation(fields: [artist_id], references: [id])
+  
+    art_form        String  
+    from_date       String
+    film_name       String
+    published_name  String
+    story_title     String
+    story           String @db.Text
+    image_one       String
+    image_two       String
+    image_three     String
+    image_four      String
+    createdAt              DateTime       @default(now())
+    @@index([id])
+
+
+}
+
+// Each homepage section stores editable copy and structured display content.
+// Existing banners and craft cards continue using Banner and Craft above.
+model SiteSection {
+  key String @id @db.VarChar(100)
+  label String
+  content Json
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id Int @id @default(autoincrement())
+  slug String @unique
+  title String
+  type String
+  description String @db.Text
+  startDate String @db.VarChar(10)
+  endDate String? @db.VarChar(10)
+  time String
+  venue String
+  city String
+  price String
+  status String @default("")
+  cover String
+  cta String @default("enquire")
+  registerUrl String @default("") @db.VarChar(1000)
+  active Boolean @default(false)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  @@index([active, sortOrder])
+}
+
+model Podcast {
+  id Int @id @default(autoincrement())
+  slug String @unique
+  title String
+  number Int
+  category String
+  description String @db.Text
+  guestName String
+  guestDiscipline String
+  duration String
+  publishedAt String @db.VarChar(10)
+  thumbnail String
+  youtubeId String @default("")
+  active Boolean @default(false)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  @@index([active, sortOrder])
+}
+
+model Opportunity {
+  id Int @id @default(autoincrement())
+  slug String @unique
+  title String
+  type String
+  disciplines Json
+  description String @db.Text
+  organiser String
+  eligibility String @db.Text
+  reward String @default("")
+  deadline String @db.VarChar(10)
+  mode String
+  location String
+  dates String @default("")
+  cover String
+  about String @db.Text
+  whatYouGet Json
+  whoCanApply Json
+  steps Json
+  keepReady Json
+  applyVia String @default("kkk")
+  applyLink String @default("") @db.VarChar(1000)
+  active Boolean @default(false)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  applications OpportunityApplication[]
+  @@index([active, sortOrder])
+}
+
+model NewsArticle {
+  id Int @id @default(autoincrement())
+  slug String @unique
+  title String
+  category String
+  excerpt String @db.Text
+  body String @db.Text
+  cover String
+  publishedAt String @db.VarChar(10)
+  readTime String
+  active Boolean @default(false)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  @@index([active, sortOrder])
+}
+
+model Enquiry {
+  id Int @id @default(autoincrement())
+  reference String @unique
+  name String
+  email String
+  phone String @default("")
+  role String
+  topic String
+  message String @db.Text
+  consent Boolean
+  status String @default("NEW")
+  createdAt DateTime @default(now())
+  @@index([status, id])
+}
+
+model OpportunitySubmission {
+  id Int @id @default(autoincrement())
+  reference String @unique
+  payload Json
+  status Status @default(PENDING)
+  createdAt DateTime @default(now())
+  @@index([status, id])
+}
+
+model OpportunityApplication {
+  id Int @id @default(autoincrement())
+  reference String @unique
+  opportunityId Int
+  opportunity Opportunity @relation(fields:[opportunityId], references:[id], onDelete:Restrict)
+  name String
+  email String
+  phone String @default("")
+  city String
+  discipline String
+  portfolio String @db.VarChar(1000)
+  sample String @default("")
+  note String @db.Text
+  consent Boolean
+  status Status @default(PENDING)
+  createdAt DateTime @default(now())
+  @@index([status, id])
+}
+
+
+enum AddressType {
+  HOME
+  OFFICE
+  OTHER
+}
+
+model UserAddress {
+  id              Int @id @default(autoincrement())
+  // Customer relation
+  user_id         Int
+  user            User @relation(fields: [user_id], references: [id])
+  // Address information
+  full_name       String
+  mobile          String
+  address_line1   String
+  address_line2   String?
+  address_type    AddressType @default(HOME)
+  landmark        String?
+  city            String
+  state           String
+  pincode         String
+  country         String @default("India")
+  // Default address
+  is_default      Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  // Separate reverse links because an order can use this address in two roles.
+  shipping_orders Order[] @relation("OrderShippingAddress")
+  billing_orders  Order[] @relation("OrderBillingAddress")
+  @@index([user_id, is_default])
+}
+
+model Order {
+  id              Int @id @default(autoincrement())
+
+  user_id         Int
+  user            User @relation(fields: [user_id], references: [id])
+  payment_status  PaymentStatus @default(PENDING)
+  request_key     String? @unique @db.VarChar(100)
+  request_hash    String? @db.VarChar(64)
+  inventory_state String @default("NONE") @db.VarChar(20)
+  expires_at      DateTime?
+  address_snapshot Json?
+  pricing_snapshot Json?
+  commission_amount Decimal @default(0) @db.Decimal(12, 2)
+  commission_gst Decimal @default(0) @db.Decimal(12, 2)
+  vendor_amount Decimal @default(0) @db.Decimal(12, 2)
+
+  order_id        String @unique
+  order_date      DateTime @default(now())
+  order_status    OrderStatus @default(PENDING_PAYMENT)
+
+  payment_id      String? @unique
+  payment_date    DateTime?
+  paymnet_method  String?   // e.g. "razorpay", "paypal", "stripe", "cod" etc.  
+
+   // Amount details
+  subtotal              Decimal @db.Decimal(12, 2)
+  discount              Decimal @default(0) @db.Decimal(12, 2)
+
+  sgst                  Decimal @default(0) @db.Decimal(12, 2)
+  cgst                  Decimal @default(0) @db.Decimal(12, 2)
+
+  shipping_charge       Decimal @default(0) @db.Decimal(12, 2)
+  total_amount          Decimal @db.Decimal(12, 2)
+ 
+  shipping_address_id   Int?
+  shipping_address  UserAddress? @relation("OrderShippingAddress", fields: [shipping_address_id], references: [id])
+  
+  billing_address_id Int?
+  billing_address UserAddress? @relation("OrderBillingAddress", fields: [billing_address_id], references: [id])
+  
+  support_tickets   SupportTicket[]
+  items OrderItem[]
+  payments PaymentAttempt[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  @@index([user_id, order_status])
+  @@index([payment_status, order_date])
+  @@index([inventory_state, expires_at])
+}
+
+// Four new commerce tables: item snapshots, payment attempts, one audit/ledger,
+// and one settings row. Existing Order/UserAddress are reused.
+model OrderItem {
+  id Int @id @default(autoincrement())
+  order_id Int
+  order Order @relation(fields:[order_id], references:[id], onDelete:Restrict)
+  vendor_id Int
+  product_type String @db.VarChar(10)
+  product_id Int
+  title String
+  sku String
+  image String
+  quantity Int
+  entered_price Decimal @db.Decimal(12, 2)
+  selling_price Decimal @db.Decimal(12, 2)
+  commission Decimal @db.Decimal(12, 2)
+  commission_gst Decimal @db.Decimal(12, 2)
+  vendor_payable Decimal @db.Decimal(12, 2)
+  pricing Json
+  status String @default("PENDING_PAYMENT") @db.VarChar(30)
+  tracking Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([vendor_id, createdAt])
+  @@index([order_id, vendor_id])
+}
+
+model PaymentAttempt {
+  id Int @id @default(autoincrement())
+  order_id Int
+  order Order @relation(fields:[order_id], references:[id], onDelete:Restrict)
+  reference String @unique @db.VarChar(100)
+  gateway String @db.VarChar(20)
+  environment String @db.VarChar(12)
+  status String @default("CREATING") @db.VarChar(25)
+  amount Decimal @db.Decimal(12, 2)
+  currency String @default("INR") @db.VarChar(3)
+  provider_order_id String? @db.VarChar(150)
+  provider_payment_id String? @db.VarChar(150)
+  payment_method String? @db.VarChar(80)
+  bank_reference String? @db.VarChar(150)
+  credentials_snapshot String? @db.LongText
+  checkout Json?
+  last_response Json?
+  last_error String? @db.VarChar(1000)
+  verified_at DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([gateway, environment, provider_payment_id])
+  @@index([order_id, status])
+  @@index([status, updatedAt])
+}
+
+model CommerceEntry {
+  id Int @id @default(autoincrement())
+  event_key String? @unique @db.VarChar(150)
+  kind String @db.VarChar(40)
+  account_id Int?
+  actor_id Int?
+  order_id Int?
+  payment_id Int?
+  product_type String? @db.VarChar(10)
+  product_id Int?
+  quantity Int @default(0)
+  amount Decimal @default(0) @db.Decimal(12, 2)
+  reference String? @db.VarChar(150)
+  details Json
+  createdAt DateTime @default(now())
+  @@index([account_id, kind, createdAt])
+  @@index([order_id, createdAt])
+  @@index([product_type, product_id, createdAt])
+}
+
+model CommerceSettings {
+  id Int @id
+  pricing Json
+  delivery Json
+  gateways Json
+  updated_by Int?
+  updatedAt DateTime @updatedAt
+}
+
+model SupportTicket {
+  id                      Int @id @default(autoincrement())
+  order_id                Int
+  order                   Order @relation(fields: [order_id], references: [id])
+  subject                 String
+  message                 String @db.Text
+  screenshot              String? @db.VarChar(1000)
+  ticket_status           Status @default(PENDING)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+  @@index([order_id, ticket_status])
+}
