@@ -29,11 +29,21 @@ export default function enquiryController() {
     async index(req, res, next) {
       try {
         const page = check.integer(req.query.page || 1, 'page', 1, 100000);
-        const [rows, total] = await Promise.all([model.listForAdmin(page), model.countForAdmin()]);
+        const status = req.query.status
+          ? check.choice(req.query.status, 'status', ['NEW', 'READ', 'RESOLVED'])
+          : '';
+        const q = String(req.query.q || '').trim().slice(0, 100);
+        const filters = { status, q };
+        const [rows, total, counts] = await Promise.all([
+          model.listForAdmin(page, 10, filters),
+          model.countForAdmin(filters),
+          model.statusCounts(filters)
+        ]);
         return res.json({
           rows,
           total,
-          page
+          page,
+          counts
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.

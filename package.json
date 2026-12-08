@@ -4,9 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n API,ADMIN \"npm:dev:api\" \"npm:dev:admin\"",
-    "dev:api": "nodemon --ext js,ejs --watch config --watch routes --watch controllers --watch models --watch payments --watch middleware --watch shared server.js",
-    "dev:admin": "vite --config vite.config.js",
+    "dev": "nodemon --ext js,ejs --watch config --watch routes --watch controllers --watch models --watch payments --watch middleware --watch shared server.js",
     "start": "node server.js",
     "build": "vite build --config vite.config.js",
     "lint": "eslint .",
@@ -54,7 +52,6 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^6.1.2",
-    "concurrently": "^9.1.2",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",

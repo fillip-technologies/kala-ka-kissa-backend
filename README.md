@@ -13,7 +13,7 @@ npm run db:generate
 npm run dev
 ```
 
-`npm run dev` runs API and admin dev UI together. Existing local `.env` is already preserved. On a fresh checkout only, copy `.env.example` to `.env` and set local MySQL credentials, JWT_SECRET and COMMERCE_SECRET_KEY. Create an empty local database before first migration. Fresh DB setup:
+`npm run dev` runs only the backend API. Existing local `.env` is already preserved. On a fresh checkout only, copy `.env.example` to `.env` and set local MySQL credentials, JWT_SECRET and COMMERCE_SECRET_KEY. Create an empty local database before first migration. Fresh DB setup:
 
 ```powershell
 npm run db:deploy
@@ -24,8 +24,8 @@ Existing company database: backup/review migrations before deploying; no reset r
 
 | App | Default URL | Command |
 | --- | --- | --- |
-| API | http://localhost:3000/api | npm run dev:api |
-| Admin with hot reload | http://localhost:5174/admin/login | npm run dev:admin |
+| API | http://localhost:3000/api | npm run dev |
+| Admin with hot reload (needs API running) | http://localhost:5174/admin/login | npx vite |
 | Built admin served by Express | http://localhost:3000/admin/login | npm run build, then npm start |
 | Separate public website | http://localhost:5173 | npm run dev in frontend folder |
 

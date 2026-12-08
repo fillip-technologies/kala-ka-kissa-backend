@@ -3,10 +3,10 @@
 UPDATE `User` SET `status` = 'APPROVED', `version` = `version` + 1 WHERE `role` = 'buyer' AND `status` = 'PENDING';
 
 -- AlterTable
-ALTER TABLE `artproduct` ADD COLUMN `reserved_stock` INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE `ArtProduct` ADD COLUMN `reserved_stock` INTEGER NOT NULL DEFAULT 0;
 
 -- AlterTable
-ALTER TABLE `craftproduct` ADD COLUMN `reserved_stock` INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE `CraftProduct` ADD COLUMN `reserved_stock` INTEGER NOT NULL DEFAULT 0;
 
 -- CreateTable
 CREATE TABLE `UserAddress` (

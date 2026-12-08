@@ -34,6 +34,7 @@ export async function seedPublicContent() {
         if (field.name === 'endDate' && !value) value = null;
         if (field.name === 'cover' && !value) value = '/admin-assets/defaults/painting.jpg';
         if (field.name === 'dates' && !value) value = '';
+        if (field.name === 'status' && !value) value = '';
         data[field.name] = value === null ? null : value ?? '';
       }
       await model.create({
