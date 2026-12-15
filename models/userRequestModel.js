@@ -1,7 +1,9 @@
 import { db } from '../config/db.js';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { requestInput } from '../utils/requestValidation.js';
 import { reportRange } from '../utils/commerceDates.js';
+import creatorWorkflowModel from './creatorWorkflowModel.js';
+import { nextSequence } from '../utils/sequence.js';
 
 const problem = (status, message) => Object.assign(new Error(message), { status });
 const userSelect = { id: true, name: true, email: true, role: true };
@@ -119,6 +121,8 @@ async function publishApprovedSale(tx, row, actorId) {
     sourceRequestId: row.id,
     sourceReference: row.reference,
     ownerUserId: row.userId,
+    contactPhone: row.payload?.contactPhone || '',
+    dimensions: row.payload?.size || '',
     condition:
       row.payload?.condition ||
       (row.typeSnapshot?.kind === 'SECOND_HAND' ? 'USED_GOOD' : 'NEW'),
@@ -194,7 +198,7 @@ async function publishApprovedSale(tx, row, actorId) {
 export default function userRequestModel() {
   return {
     async options() {
-      const [painting, craft, artists] = await Promise.all([
+      const [painting, craft, artists, vendorState] = await Promise.all([
         db.artCategory.findMany({
           where: { status: true },
           select: { id: true, category_name: true },
@@ -217,8 +221,13 @@ export default function userRequestModel() {
           },
           orderBy: { artist_name: 'asc' },
         }),
+        creatorWorkflowModel().getVendorState(),
       ]);
-      return { categories: { painting, craft }, artists };
+      const pendingIds = new Set((vendorState?.artistProfiles || []).map(Number));
+      return {
+        categories: { painting, craft },
+        artists: artists.filter((artist) => !pendingIds.has(artist.id)),
+      };
     },
     async submit(userId, typeId, body, clientKey) {
       // Only this key represents a retry. A new submission never inherits approval.
@@ -230,6 +239,14 @@ export default function userRequestModel() {
         const type = await tx.requestType.findUnique({ where: { id: typeId } });
         if (!type) throw problem(404, 'Request type not found');
         const input = requestInput(body, type.kind, '0000-01-01');
+        if (saleKinds.includes(type.kind)) {
+          const savedPhone = await creatorWorkflowModel().getUserPhone(userId);
+          const contactPhone = input.payload.contactPhone || savedPhone;
+          if (!contactPhone) {
+            throw problem(422, 'Enter a valid contact phone number before submitting a product.');
+          }
+          input.payload.contactPhone = contactPhone;
+        }
         const hash = createHash('sha256')
           .update(JSON.stringify({ typeId, ...input }))
           .digest('hex');
@@ -263,12 +280,20 @@ export default function userRequestModel() {
           });
           if (!artist) throw problem(422, 'Artist is not available');
         }
+        const maxReq = await tx.userRequest.aggregate({ _max: { id: true } });
+        const reference = await nextSequence(
+          tx,
+          'userRequest',
+          'KKK-REQ-',
+          4,
+          maxReq._max.id || 0,
+        );
         const row = await tx.userRequest.create({
           data: {
             ...input,
             userId,
             typeId,
-            reference: 'KKK-REQ-' + randomUUID(),
+            reference,
             typeSnapshot: { code: type.code, name: type.name, kind: type.kind },
             payload: {
               ...input.payload,

@@ -1,5 +1,6 @@
 // Artist Profiles: each action is written out in the same format as myController().
 import artistProfileModel from '../models/artistProfileModel.js';
+import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import { artistProfileFields } from '../config/catalogFields.js';
 import { paging } from '../utils/adminView.js';
 import * as check from '../utils/catalogValidation.js';
@@ -7,6 +8,7 @@ import { imageInput, removeNewImages } from '../utils/formImages.js';
 import { profileExistsError } from '../utils/artistAccess.js';
 export default function artistProfileController() {
   const model = artistProfileModel();
+  const workflow = creatorWorkflowModel();
   const config = {
     title: "Artist Profiles",
     url: '/admin/artist_profiles',
@@ -25,11 +27,13 @@ export default function artistProfileController() {
         const pages = Math.max(1, Math.ceil(total / take));
         const page = Math.min(requestedPage, pages);
         const rows = await model.listForAccount(req.account.id, page, take);
+        const vendorState = await workflow.getVendorState();
+        const pendingIds = new Set((vendorState?.artistProfiles || []).map(Number));
         const canCreate = req.account.id === 1 || total === 0;
         return res.json({
           title: config.title,
           config,
-          rows,
+          rows: rows.map((row) => ({ ...row, pendingApproval: pendingIds.has(row.id) })),
           total,
           page,
           pages,
@@ -90,11 +94,17 @@ export default function artistProfileController() {
         data.cover = await imageInput(req, 'cover', null, "Cover image", uploaded, true);
 
         // 2. Save through this page's model. Owner ID comes from the login cookie.
-        await model.createForAccount(req.account.id, data);
+        const created = await model.createForAccount(req.account.id, data);
+        if (req.account.id !== 1 && created?.id) {
+          await workflow.markVendorProfilePending(created.id);
+        }
 
         // 3. Respond to the React form.
         return res.status(201).json({
-          message: 'Saved successfully.'
+          message:
+            req.account.id === 1
+              ? 'Saved successfully.'
+              : 'Saved. Awaiting Superadmin approval before appearing in the public Artists directory.',
         });
       } catch (error) {
         await removeNewImages(uploaded);
@@ -160,12 +170,21 @@ export default function artistProfileController() {
         data.cover = await imageInput(req, 'cover', previous, "Cover image", uploaded, true);
 
         // 2. Save through this page's model. Owner ID comes from the login cookie.
+        if (req.account.id !== 1) {
+          data.status = previous.status;
+        }
         const result = await model.updateForAccount(req.account.id, id, data);
         if (!result.count) check.invalid('Record not found.');
+        if (req.account.id !== 1) {
+          await workflow.markVendorProfilePending(id);
+        }
 
         // 3. Respond to the React form.
         return res.status(200).json({
-          message: 'Saved successfully.'
+          message:
+            req.account.id === 1
+              ? 'Saved successfully.'
+              : 'Saved. Awaiting Superadmin approval before updating in the public Artists directory.',
         });
       } catch (error) {
         await removeNewImages(uploaded);
@@ -185,6 +204,9 @@ export default function artistProfileController() {
           status
         });
         if (!result.count) check.invalid('Record not found.');
+        if (status) {
+          await workflow.clearVendorProfilePending(id);
+        }
         return res.json({
           message: 'Status updated successfully.'
         });

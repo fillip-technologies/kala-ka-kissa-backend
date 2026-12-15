@@ -27,6 +27,13 @@ function idempotencyUuid(reference) {
   ].join('-');
 }
 export async function startPayment(userId, orderId, gateway, device) {
+  if (gateway === 'cod') {
+    const settings = await settingsModel.get();
+    const codConfig = settings.gateways?.cod;
+    if (!codConfig?.enabled)
+      throw Object.assign(new Error('Cash on Delivery is currently disabled'), { status: 422 });
+    return model.confirmCod(userId, orderId, codConfig.environment || 'sandbox');
+  }
   if (typeof gateway !== 'string' || !Object.hasOwn(adapters, gateway))
     throw Object.assign(new Error('Choose a supported gateway'), { status: 422 });
   const settings = await settingsModel.get();

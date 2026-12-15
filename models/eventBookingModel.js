@@ -1,6 +1,7 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { db } from '../config/db.js';
 import { customerOrder, lockedProduct } from './orderModel.js';
+import { nextSequence } from '../utils/sequence.js';
 import { paise, rupees } from '../utils/commercePricing.js';
 import { eventAvailable } from '../utils/eventBooking.js';
 
@@ -29,10 +30,18 @@ export default function eventBookingModel() {
         const total = unit * quantity;
         const free = total === 0;
         const snapshot = { id: event.id, slug: event.slug, startDate: event.startDate, endDate: event.endDate, time: event.time, venue: event.venue, city: event.city };
+        const maxEvt = await tx.order.aggregate({ _max: { id: true } });
+        const orderNumber = await nextSequence(
+          tx,
+          'eventOrder',
+          'KKK-EVT-',
+          4,
+          maxEvt._max.id || 0,
+        );
         const order = await tx.order.create({
           data: {
             user_id: userId,
-            order_id: 'KKK-EVT-' + randomUUID(),
+            order_id: orderNumber,
             request_key: requestKey,
             request_hash: requestHash,
             inventory_state: free ? 'COMMITTED' : 'RESERVED',

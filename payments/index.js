@@ -22,6 +22,7 @@ export const credentialFields = {
     'encryptionKey',
     'encryptionKeyId',
   ],
+  cod: [],
 };
 export function checkoutDestination(checkout, gateway) {
   const value = checkout.action || checkout.url;

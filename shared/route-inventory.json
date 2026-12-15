@@ -1024,5 +1024,101 @@
     "namespace": "ADMIN_ENDPOINTS",
     "key": "EVENT_BOOKINGS",
     "file": "eventBookingAdminRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_ROLE_REQUEST",
+    "file": "authRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_ROLE_REQUEST",
+    "file": "authRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "USER_ROLE_REQUESTS",
+    "file": "userRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "USER_ROLE_REQUEST_REVIEW",
+    "file": "userRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "CREATOR_IMAGES",
+    "file": "creatorRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "CREATOR_SUBMISSIONS",
+    "file": "creatorRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "CREATOR_SUBMISSIONS",
+    "file": "creatorRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CREATOR_SUBMISSIONS",
+    "file": "creatorAdminRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "CREATOR_SUBMISSION_REVIEW",
+    "file": "creatorAdminRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_PHONE",
+    "file": "authRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "AUTH_KYC_IMAGES",
+    "file": "authRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REGISTER",
+    "file": "adminAuthRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "KYC",
+    "file": "adminAuthRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "KYC",
+    "file": "adminAuthRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "VENDOR_KYCS",
+    "file": "userRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "VENDOR_KYC_REVIEW",
+    "file": "userRoutes.js"
   }
 ]

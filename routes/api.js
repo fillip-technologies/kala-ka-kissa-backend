@@ -1,4 +1,5 @@
 import userRequestRoutes from './userRequestRoutes.js';
+import creatorRoutes from './creatorRoutes.js';
 import eventBookingRoutes from './eventBookingRoutes.js';
 import pricingRoutes from './pricingRoutes.js';
 import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
@@ -17,6 +18,7 @@ import commerceAdminController from '../controllers/commerceAdminController.js';
 const router = Router();
 router.get(PUBLIC_ENDPOINTS.PAYMENT_GATEWAYS, commerceAdminController().gateways);
 router.use(userRequestRoutes);
+router.use(creatorRoutes);
 router.use(eventBookingRoutes);
 router.use(pricingRoutes);
 router.use(orderRoutes);

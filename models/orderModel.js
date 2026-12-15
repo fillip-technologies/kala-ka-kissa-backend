@@ -1,8 +1,10 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { db } from '../config/db.js';
+import { nextSequence } from '../utils/sequence.js';
 import { defaultPricing, priceBreakdown, rupees } from '../utils/commercePricing.js';
 import { defaultDelivery, vendorPricing } from './commerceSettingsModel.js';
 import { checkDelivery } from './deliveryModel.js';
+import { lookupCourierQuote } from '../utils/courierService.js';
 import { publishedArtistAllowed } from '../utils/artistAccess.js';
 
 const fail = (message, status = 409) => {
@@ -35,12 +37,12 @@ export function productTable(transaction, type) {
   return type === 'painting' ? transaction.artProduct : transaction.craftProduct;
 }
 
-async function buildQuote(transaction, cart, pincode, lock) {
+async function buildQuote(transaction, cart, pincode, lock, courierResult = null) {
   const settings = (await transaction.commerceSettings.findUnique({ where: { id: 1 } })) || {
     pricing: defaultPricing,
     delivery: defaultDelivery,
   };
-  const delivery = checkDelivery(pincode, settings.delivery);
+  const delivery = checkDelivery(pincode, settings.delivery, courierResult);
   if (!delivery.serviceable) fail(delivery.message, 422);
   const items = [];
   for (const entry of cart) {
@@ -171,6 +173,7 @@ export function customerOrder(order) {
     number: order.order_id,
     status: order.order_status,
     paymentStatus: order.payment_status,
+    paymentMethod: order.paymnet_method || '',
     total: order.total_amount,
     shipping: order.shipping_charge,
     createdAt: order.order_date,
@@ -203,7 +206,12 @@ export function customerOrder(order) {
 export default function orderModel() {
   return {
     async quote(cart, pincode) {
-      return customerQuote(await buildQuote(db, cart, pincode, false));
+      const settingsRow = await db.commerceSettings.findUnique({ where: { id: 1 } });
+      const deliverySettings = settingsRow?.delivery || defaultDelivery;
+      const courierResult = /^[1-9]\d{5}$/.test(pincode || '')
+        ? await lookupCourierQuote(pincode, deliverySettings)
+        : null;
+      return customerQuote(await buildQuote(db, cart, pincode, false, courierResult));
     },
 
     async place(userId, cart, address, key, expectedQuote) {
@@ -224,10 +232,18 @@ export default function orderModel() {
           const quote = await buildQuote(transaction, cart, address.pincode, true);
           if (expectedQuote !== quote.quoteHash)
             fail('Price, tax or stock changed. Refresh the checkout quote.');
+          const maxOrder = await transaction.order.aggregate({ _max: { id: true } });
+          const orderNumber = await nextSequence(
+            transaction,
+            'order',
+            'KKK-ORD-',
+            4,
+            maxOrder._max.id || 0,
+          );
           const order = await transaction.order.create({
             data: {
               user_id: userId,
-              order_id: 'KKK-' + randomUUID(),
+              order_id: orderNumber,
               request_key: requestKey,
               request_hash: requestHash,
               inventory_state: 'RESERVED',

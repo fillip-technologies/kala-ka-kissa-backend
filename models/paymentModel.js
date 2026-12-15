@@ -390,5 +390,97 @@ export default function paymentModel() {
         { isolationLevel: 'ReadCommitted', timeout: 25000 },
       );
     },
+
+    async confirmCod(userId, orderId, environment = 'sandbox') {
+      return db.$transaction(
+        async (transaction) => {
+          await transaction.$queryRaw`SELECT id FROM \`Order\` WHERE id = ${orderId} FOR UPDATE`;
+          const order = await transaction.order.findFirst({
+            where: { id: orderId, user_id: userId },
+            include: { items: true },
+          });
+          if (!order) fail('Order not found', 404);
+          if (order.items.some((item) => item.product_type === 'event'))
+            fail('Cash on Delivery is only available for physical paintings and crafts', 422);
+          if (order.order_status !== 'PENDING_PAYMENT' || order.payment_status === 'SUCCESS')
+            fail('Order is already confirmed or closed');
+          if (order.inventory_state !== 'RESERVED')
+            fail('Stock reservation expired. Please refresh your cart and try again.');
+
+          const items = [...order.items].sort((a, b) =>
+            (a.product_type + a.product_id).localeCompare(b.product_type + b.product_id),
+          );
+          for (const item of items) {
+            const product = await lockedProduct(transaction, item.product_type, item.product_id);
+            if (!product || product.reserved_stock < item.quantity || product.stock < item.quantity)
+              fail('Stock is no longer available for one or more items.');
+          }
+          const attempt = await transaction.paymentAttempt.create({
+            data: {
+              order_id: orderId,
+              reference: 'COD' + randomBytes(8).toString('hex').toUpperCase(),
+              gateway: 'cod',
+              environment,
+              status: 'COD_CONFIRMED',
+              amount: order.total_amount,
+              payment_method: 'cod',
+              verified_at: new Date(),
+            },
+          });
+          for (const item of items) {
+            await productTable(transaction, item.product_type).update({
+              where: { id: item.product_id },
+              data: {
+                stock: { decrement: item.quantity },
+                reserved_stock: { decrement: item.quantity },
+              },
+            });
+            await transaction.commerceEntry.create({
+              data: {
+                event_key: 'SALE:' + item.id,
+                kind: 'SALE',
+                account_id: item.vendor_id,
+                order_id: order.id,
+                payment_id: attempt.id,
+                product_type: item.product_type,
+                product_id: item.product_id,
+                quantity: -item.quantity,
+                amount: rupees(paise(item.vendor_payable) * item.quantity),
+                details: {
+                  mode: 'COD',
+                  environment,
+                  entered: item.entered_price.toString(),
+                  collected: item.selling_price.toString(),
+                  commission: item.commission.toString(),
+                  commissionGst: item.commission_gst.toString(),
+                  pricing: item.pricing,
+                },
+              },
+            });
+          }
+          await transaction.order.update({
+            where: { id: order.id },
+            data: {
+              order_status: 'CONFIRMED',
+              payment_status: 'PENDING',
+              paymnet_method: 'cod:' + environment,
+              inventory_state: 'COMMITTED',
+              expires_at: null,
+            },
+          });
+          await transaction.orderItem.updateMany({
+            where: { order_id: order.id },
+            data: { status: 'CONFIRMED' },
+          });
+          return {
+            reference: attempt.reference,
+            status: 'COD_CONFIRMED',
+            cod: true,
+            orderId: order.id,
+          };
+        },
+        { timeout: 25000, isolationLevel: 'ReadCommitted' },
+      );
+    },
   };
 }

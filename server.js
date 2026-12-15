@@ -114,8 +114,9 @@ app.use((err, req, res, next) => {
               : err.message,
   });
 });
-const server = app.listen(Number(process.env.PORT || new URL(APP_CONFIG.backendOrigin).port || 3000), () =>
-  console.log(`Backend ready ${process.env.PORT}`),
+const port = Number(process.env.PORT || new URL(APP_CONFIG.backendOrigin).port || 3000);
+const server = app.listen(port, () =>
+  console.log(`Backend ready on http://localhost:${port}`),
 );
 const reconciliationTimer = setInterval(() => {
   reconcilePayments().catch((error) =>

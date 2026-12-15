@@ -16,6 +16,19 @@ export default function eventModel() {
         take: limit
       });
     },
+    async countByIds(ids) {
+      if (!ids?.length) return 0;
+      return db.event.count({ where: { id: { in: ids } } });
+    },
+    async listByIds(ids, page, limit = 10) {
+      if (!ids?.length) return [];
+      return db.event.findMany({
+        where: { id: { in: ids } },
+        orderBy: [{ sortOrder: 'asc' }, { id: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+      });
+    },
     async findById(id) {
       return db.event.findUniqueOrThrow({
         where: {

@@ -1,6 +1,7 @@
 import { db } from '../config/db.js';
 import { defaultPricing, rate, paise } from '../utils/commercePricing.js';
 import { encryptSecrets, decryptSecrets } from '../utils/commerceSecrets.js';
+import { courierNames, courierCredentialFields } from '../utils/courierService.js';
 
 export const gatewayNames = [
   'razorpay',
@@ -10,6 +11,7 @@ export const gatewayNames = [
   'instamojo',
   'ccavenue',
   'billdesk',
+  'cod',
 ];
 export const defaultDelivery = {
   allIndia: false,
@@ -17,6 +19,7 @@ export const defaultDelivery = {
   shippingGstPercent: 0,
   pincodes: [],
   reservationMinutes: 30,
+  couriers: {},
 };
 const invalid = (message) => {
   throw Object.assign(new Error(message), { status: 422 });
@@ -81,6 +84,40 @@ export default function commerceSettingsModel() {
           invalid('Invalid serviceable pincode');
         paise(entry.shipping ?? delivery.shipping);
       }
+      const prevCouriers = previous.delivery?.couriers || {};
+      const nextCouriers = {};
+      for (const name of courierNames) {
+        const incoming = delivery.couriers?.[name];
+        const prevC = prevCouriers[name] || { enabled: false, environment: 'sandbox', pickupPincode: '110001', baseRate: delivery.shipping, sandbox: {}, production: {} };
+        if (!incoming) {
+          nextCouriers[name] = prevC;
+          continue;
+        }
+        const env = ['sandbox', 'production'].includes(incoming.environment) ? incoming.environment : 'sandbox';
+        const pickupPincode = incoming.pickupPincode ? String(incoming.pickupPincode).trim() : (prevC.pickupPincode || '110001');
+        if (!/^[1-9]\d{5}$/.test(pickupPincode)) invalid(`Invalid pickup pincode for ${name}`);
+        paise(incoming.baseRate ?? delivery.shipping);
+        const resultC = {
+          enabled: Boolean(incoming.enabled),
+          environment: env,
+          pickupPincode,
+          baseRate: String(incoming.baseRate ?? prevC.baseRate ?? delivery.shipping),
+        };
+        const allowedFields = courierCredentialFields[name] || [];
+        for (const environment of ['sandbox', 'production']) {
+          const incomingEnv = incoming[environment] || {};
+          const old = prevC[environment]?.secrets ? decryptSecrets(prevC[environment].secrets) : {};
+          const secrets = incomingEnv.removeCredentials ? {} : { ...old };
+          for (const [key, secret] of Object.entries(incomingEnv.credentials || {})) {
+            if (!allowedFields.includes(key) || typeof secret !== 'string' || secret.length > 600)
+              invalid('Invalid courier credential field');
+            if (secret.trim()) secrets[key] = secret.trim();
+          }
+          resultC[environment] = { secrets: encryptSecrets(secrets) };
+        }
+        nextCouriers[name] = resultC;
+      }
+      delivery.couriers = nextCouriers;
       const gateways = structuredClone(previous.gateways);
       for (const [name, value] of Object.entries(input.gateways || {})) {
         if (
@@ -150,7 +187,30 @@ export default function commerceSettingsModel() {
           };
         }
       }
-      return { pricing: settings.pricing, delivery: settings.delivery, gateways };
+      const safeCouriers = {};
+      for (const name of courierNames) {
+        const saved = settings.delivery?.couriers?.[name] || {};
+        safeCouriers[name] = {
+          enabled: Boolean(saved.enabled),
+          environment: saved.environment || 'sandbox',
+          pickupPincode: saved.pickupPincode || '110001',
+          baseRate: saved.baseRate ?? settings.delivery?.shipping ?? '0.00',
+        };
+        for (const environment of ['sandbox', 'production']) {
+          const credentials = saved[environment]?.secrets
+            ? decryptSecrets(saved[environment].secrets)
+            : {};
+          safeCouriers[name][environment] = {
+            configured: Object.keys(credentials).length > 0,
+            fields: Object.keys(credentials),
+          };
+        }
+      }
+      const safeDelivery = {
+        ...(settings.delivery || defaultDelivery),
+        couriers: safeCouriers,
+      };
+      return { pricing: settings.pricing, delivery: safeDelivery, gateways };
     },
   };
 }

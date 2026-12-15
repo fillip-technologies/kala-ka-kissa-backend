@@ -2,6 +2,7 @@ import artProductModel from '../models/artProductModel.js';
 import craftProductModel from '../models/craftProductModel.js';
 import artistProfileModel from '../models/artistProfileModel.js';
 import artistStoryModel from '../models/artistStoryModel.js';
+import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import {
   artistData,
   paintingData,
@@ -92,9 +93,13 @@ export default function catalogController() {
     },
     async artists(req, res, next) {
       try {
-        const rows = await artists.listPublished();
+        const [rows, vendorState] = await Promise.all([
+          artists.listPublished(),
+          creatorWorkflowModel().getVendorState(),
+        ]);
+        const pendingIds = new Set((vendorState?.artistProfiles || []).map(Number));
         return res.json({
-          data: rows.map(artistData),
+          data: rows.filter((row) => !pendingIds.has(row.id)).map(artistData),
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
@@ -108,8 +113,12 @@ export default function catalogController() {
           return res.status(404).json({
             message: 'Record not found',
           });
-        const row = await artists.findPublished(id);
-        if (!row)
+        const [row, vendorState] = await Promise.all([
+          artists.findPublished(id),
+          creatorWorkflowModel().getVendorState(),
+        ]);
+        const pendingIds = new Set((vendorState?.artistProfiles || []).map(Number));
+        if (!row || pendingIds.has(id))
           return res.status(404).json({
             message: 'Record not found',
           });

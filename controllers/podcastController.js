@@ -1,19 +1,51 @@
 // Street Podcasts: separate handlers for Create and Update, with explicit inputs.
 import podcastModel from '../models/podcastModel.js';
+import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import { siteModules } from '../config/siteFields.js';
 import * as check from '../utils/siteValidation.js';
 import { imageInput, removeNewImages } from '../utils/formImages.js';
 import { publicRow } from '../utils/publicSiteData.js';
 export default function podcastController() {
   const model = podcastModel();
+  const workflow = creatorWorkflowModel();
   const config = siteModules.podcasts;
+
+  function ownedPodcastIds(vendorState, accountId) {
+    return Object.entries(vendorState?.podcasts || {})
+      .filter(([, meta]) => Number(meta.ownerId) === Number(accountId))
+      .map(([id]) => Number(id))
+      .filter(Boolean);
+  }
+
+  async function assertVendorOwner(req, id) {
+    if (req.account.id === 1) return;
+    const vendorState = await workflow.getVendorState();
+    const meta = vendorState?.podcasts?.[String(id)];
+    if (!meta || Number(meta.ownerId) !== Number(req.account.id)) {
+      throw Object.assign(new Error('You can only manage street podcasts you created.'), { status: 403 });
+    }
+  }
+
   return {
     async index(req, res, next) {
       try {
         const page = check.integer(req.query.page || 1, 'page', 1, 100000);
-        const [rows, total] = await Promise.all([model.listForAdmin(page), model.countForAdmin()]);
+        const vendorState = await workflow.getVendorState();
+        let rows;
+        let total;
+        if (req.account.id === 1) {
+          [rows, total] = await Promise.all([model.listForAdmin(page), model.countForAdmin()]);
+        } else {
+          const ownedIds = ownedPodcastIds(vendorState, req.account.id);
+          [rows, total] = await Promise.all([model.listByIds(ownedIds, page), model.countByIds(ownedIds)]);
+        }
+        const enriched = rows.map((row) => ({
+          ...row,
+          vendorOwnerName: vendorState?.podcasts?.[String(row.id)]?.ownerName || null,
+          pendingApproval: !row.active,
+        }));
         return res.json({
-          rows,
+          rows: enriched,
           total,
           page,
           config
@@ -49,13 +81,19 @@ export default function podcastController() {
           duration: check.text(req.body.duration || '', 'duration', 1, 191),
           publishedAt: check.date(req.body.publishedAt, 'publishedAt'),
           youtubeId: check.youtube(req.body.youtubeId || ''),
-          active: req.body.active === 'true' || req.body.active === true,
+          active: req.account.id === 1 ? (req.body.active === 'true' || req.body.active === true) : false,
           sortOrder: check.integer(req.body.sortOrder ?? 0, 'sort order')
         };
         data.thumbnail = await imageInput(req, 'thumbnail', null, 'thumbnail', uploaded, true, 422);
         const row = await model.create(data);
+        if (req.account.id !== 1) {
+          await workflow.trackVendorSiteRecord('podcasts', row.id, req.account.id, req.account.name);
+        }
         return res.json({
-          message: 'Content saved',
+          message:
+            req.account.id === 1
+              ? 'Content saved'
+              : 'Content saved. Awaiting Superadmin approval before appearing publicly.',
           row
         });
       } catch (error) {
@@ -66,7 +104,9 @@ export default function podcastController() {
     },
     async edit(req, res, next) {
       try {
-        const row = await model.findById(check.recordId(req.params.id));
+        const id = check.recordId(req.params.id);
+        await assertVendorOwner(req, id);
+        const row = await model.findById(id);
         return res.json({
           row,
           config
@@ -80,6 +120,7 @@ export default function podcastController() {
       const uploaded = [];
       try {
         const id = check.recordId(req.params.id);
+        await assertVendorOwner(req, id);
         const previous = await model.findById(id);
         // Validate each input explicitly; no field-definition loop.
         const data = {
@@ -93,13 +134,19 @@ export default function podcastController() {
           duration: check.text(req.body.duration || '', 'duration', 1, 191),
           publishedAt: check.date(req.body.publishedAt, 'publishedAt'),
           youtubeId: check.youtube(req.body.youtubeId || ''),
-          active: req.body.active === 'true' || req.body.active === true,
+          active: req.account.id === 1 ? (req.body.active === 'true' || req.body.active === true) : false,
           sortOrder: check.integer(req.body.sortOrder ?? 0, 'sort order')
         };
         data.thumbnail = await imageInput(req, 'thumbnail', previous, 'thumbnail', uploaded, true, 422);
         const row = await model.update(id, data);
+        if (req.account.id !== 1) {
+          await workflow.trackVendorSiteRecord('podcasts', id, req.account.id, req.account.name);
+        }
         return res.json({
-          message: 'Content saved',
+          message:
+            req.account.id === 1
+              ? 'Content saved'
+              : 'Content saved. Awaiting Superadmin approval before publishing.',
           row
         });
       } catch (error) {
@@ -111,9 +158,11 @@ export default function podcastController() {
     async toggle(req, res, next) {
       try {
         const row = await model.findById(check.recordId(req.params.id));
+        const nextActive = !row.active;
         await model.update(row.id, {
-          active: !row.active
+          active: nextActive
         });
+        await workflow.setVendorSiteApproval('podcasts', row.id, nextActive);
         return res.json({
           message: 'Publication status changed'
         });
@@ -124,7 +173,10 @@ export default function podcastController() {
     },
     async destroy(req, res, next) {
       try {
-        await model.delete(check.recordId(req.params.id));
+        const id = check.recordId(req.params.id);
+        await assertVendorOwner(req, id);
+        await model.delete(id);
+        await workflow.removeVendorSiteRecord('podcasts', id);
         return res.json({
           message: 'Content deleted'
         });

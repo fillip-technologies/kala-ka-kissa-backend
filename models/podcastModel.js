@@ -16,6 +16,19 @@ export default function podcastModel() {
         take: limit
       });
     },
+    async countByIds(ids) {
+      if (!ids?.length) return 0;
+      return db.podcast.count({ where: { id: { in: ids } } });
+    },
+    async listByIds(ids, page, limit = 10) {
+      if (!ids?.length) return [];
+      return db.podcast.findMany({
+        where: { id: { in: ids } },
+        orderBy: [{ sortOrder: 'asc' }, { id: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+      });
+    },
     async findById(id) {
       return db.podcast.findUniqueOrThrow({
         where: {

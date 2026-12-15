@@ -88,7 +88,7 @@ export default function artistStoryController() {
         const artistId = check.recordId(artistValue);
         if (artistId && !(await artists.findForDropdown(req.account.id, artistId))) check.invalid('Artist is not available.');
         const data = {
-          status: check.boolean(req.body.status, 'status'),
+          status: req.account.id === 1 ? check.boolean(req.body.status, 'status') : false,
           artist_id: artistId,
           story_title: check.text(req.body.story_title, "Story title", false),
           kind: check.choice(req.body.kind, 'story kind', ['Journey', 'Process', 'Interview', 'Struggle']),
@@ -113,7 +113,10 @@ export default function artistStoryController() {
 
         // 3. Respond to the React form.
         return res.status(201).json({
-          message: 'Saved successfully.'
+          message:
+            req.account.id === 1
+              ? 'Saved successfully.'
+              : 'Saved. Awaiting Superadmin approval before publishing.',
         });
       } catch (error) {
         await removeNewImages(uploaded);
@@ -176,7 +179,7 @@ export default function artistStoryController() {
         const artistId = check.recordId(artistValue);
         if (artistId && !(await artists.findForDropdown(req.account.id, artistId, previous.artist_id))) check.invalid('Artist is not available.');
         const data = {
-          status: check.boolean(req.body.status, 'status'),
+          status: req.account.id === 1 ? check.boolean(req.body.status, 'status') : false,
           artist_id: artistId,
           story_title: check.text(req.body.story_title, "Story title", false),
           kind: check.choice(req.body.kind, 'story kind', ['Journey', 'Process', 'Interview', 'Struggle']),
@@ -202,7 +205,10 @@ export default function artistStoryController() {
 
         // 3. Respond to the React form.
         return res.status(200).json({
-          message: 'Saved successfully.'
+          message:
+            req.account.id === 1
+              ? 'Saved successfully.'
+              : 'Saved. Awaiting Superadmin approval before publishing.',
         });
       } catch (error) {
         await removeNewImages(uploaded);

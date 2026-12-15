@@ -353,6 +353,18 @@ try {
         expected: 201,
       });
       state.product = (await request('/admin/art_products', { role: 'vendor' })).data.rows[0];
+      assert.equal(state.product.status, false, 'Vendor products must start pending admin approval');
+      await request('/admin/art_products/' + state.product.id + '/status', {
+        role: 'vendor',
+        method: 'POST',
+        body: { status: '1' },
+        expected: 403,
+      });
+      await request('/admin/art_products/' + state.product.id + '/status', {
+        role: 'admin',
+        method: 'POST',
+        body: { status: '1' },
+      });
       await request('/admin/art_products/' + state.product.id + '/edit', {
         role: 'otherVendor',
         expected: 404,

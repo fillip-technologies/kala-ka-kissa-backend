@@ -5,7 +5,7 @@ export default function artistStoryModel() {
   return {
     // Admin list and count always use the logged-in account's scope.
     async countForAccount(accountId) {
-      const where = {
+      const where = accountId === 1 ? {} : {
         vender_id: accountId
       };
       return db.artistStory.count({
@@ -13,7 +13,7 @@ export default function artistStoryModel() {
       });
     },
     async listForAccount(accountId, page, limit = 10) {
-      const where = {
+      const where = accountId === 1 ? {} : {
         vender_id: accountId
       };
       return db.artistStory.findMany({
@@ -26,7 +26,7 @@ export default function artistStoryModel() {
       });
     },
     async findForAccount(accountId, id) {
-      const where = {
+      const where = accountId === 1 ? {} : {
         vender_id: accountId
       };
       return db.artistStory.findFirst({
@@ -45,7 +45,7 @@ export default function artistStoryModel() {
       });
     },
     async updateForAccount(accountId, id, data) {
-      const where = {
+      const where = accountId === 1 ? {} : {
         vender_id: accountId
       };
       return db.artistStory.updateMany({

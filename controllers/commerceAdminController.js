@@ -6,6 +6,7 @@ import { pricingPreview } from '../utils/pricingPreview.js';
 import { reportRange } from '../utils/commerceDates.js';
 import { integer, recordId, text, choice } from '../utils/siteValidation.js';
 import { credentialFields } from '../payments/index.js';
+import { courierCredentialFields } from '../utils/courierService.js';
 
 export default function commerceAdminController() {
   const model = commerceAdminModel();
@@ -136,6 +137,7 @@ export default function commerceAdminController() {
           ...settings.safe(await settings.get()),
           vendors: await model.vendors(),
           credentialFields,
+          courierCredentialFields,
         });
       } catch (error) {
         return next(error);
@@ -225,9 +227,11 @@ export default function commerceAdminController() {
     async gateways(req, res, next) {
       try {
         const saved = settings.safe(await settings.get());
+        const rank = (name) => (name === 'razorpay' ? 0 : name === 'cod' ? 99 : 10);
         return res.json({
           gateways: Object.entries(saved.gateways)
-            .filter(([, value]) => value.enabled && value[value.environment].configured)
+            .filter(([name, value]) => value.enabled && (name === 'cod' || value[value.environment].configured))
+            .sort(([a], [b]) => rank(a) - rank(b))
             .map(([name, value]) => ({ name, environment: value.environment })),
         });
       } catch (error) {

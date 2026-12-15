@@ -3,6 +3,7 @@ import * as check from './siteValidation.js';
 import { paise } from './commercePricing.js';
 import { reportRange } from './commerceDates.js';
 import { requestKinds, requestStatuses } from '../config/requestFields.js';
+import { validatePhone } from './kycValidation.js';
 
 export function requestTypeInput(body = {}) {
   if (!body || typeof body !== 'object' || Array.isArray(body))
@@ -59,13 +60,15 @@ export function requestInput(body, kind, today = reportRange({ period: 'today' }
     ) {
       check.invalid('Provide 1–6 uploaded artwork image URLs');
     }
+    const contactPhone = body.contactPhone ? validatePhone(body.contactPhone, true) : '';
     data.payload = {
       consent: true,
       price: (amount / 100).toFixed(2),
       images,
       quantity: check.integer(body.quantity ?? 1, 'quantity', 1, 1000),
-      material: check.text(body.material || '', 'material', 0, 191),
-      size: check.text(body.size || '', 'size', 0, 191),
+      material: check.text(body.material || '', 'material', 1, 191),
+      size: check.text(body.size || '', 'dimensions / size', 2, 191),
+      ...(contactPhone ? { contactPhone } : {}),
       condition: check.choice(
         body.condition,
         'condition',

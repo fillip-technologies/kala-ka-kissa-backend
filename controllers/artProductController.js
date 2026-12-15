@@ -6,11 +6,14 @@ import * as check from '../utils/catalogValidation.js';
 import artistProfileModel from '../models/artistProfileModel.js';
 import { ownProfile, selectedArtist } from '../utils/artistAccess.js';
 import artCategoryModel from '../models/artCategoryModel.js';
+import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
+import { validatePhone } from '../utils/kycValidation.js';
 import { imageInput, removeNewImages } from '../utils/formImages.js';
 export default function artProductController() {
   const model = artProductModel();
   const artists = artistProfileModel();
   const categories = artCategoryModel();
+  const workflow = creatorWorkflowModel();
 
   const config = {
     title: "Art Products",
@@ -30,12 +33,24 @@ export default function artProductController() {
         const total = await model.countForAccount(req.account.id);
         const pages = Math.max(1, Math.ceil(total / take));
         const page = Math.min(requestedPage, pages);
-        const rows = await model.listForAccount(req.account.id, page, take);
+        const [rows, kycs] = await Promise.all([
+          model.listForAccount(req.account.id, page, take),
+          workflow.getAllVendorKycs(),
+        ]);
+        const enriched = rows.map((row) => {
+          const info = row.additional_information && typeof row.additional_information === 'object' ? row.additional_information : {};
+          const kyc = kycs[String(row.vender_id)];
+          return {
+            ...row,
+            contactPhone: info.contactPhone || kyc?.phone || '',
+            pendingApproval: !row.status,
+          };
+        });
         const canCreate = true;
         return res.json({
           title: config.title,
           config,
-          rows,
+          rows: enriched,
           total,
           page,
           pages,
@@ -94,8 +109,13 @@ export default function artProductController() {
         const artistValue = check.text(submittedArtist, 'Artist', true);
         const artistId = artistValue ? check.recordId(artistValue) : null;
         if (artistId && !(await artists.findForDropdown(req.account.id, artistId))) check.invalid('Artist is not available.');
+        const info = check.jsonObject(req.body.additional_information, "Additional information (JSON object)");
+        const kyc = req.account.id !== 1 ? await workflow.getVendorKyc(req.account.id) : null;
+        const rawPhone = req.body.contactPhone !== undefined && String(req.body.contactPhone).trim()
+          ? validatePhone(req.body.contactPhone, true)
+          : (info.contactPhone || kyc?.phone || '');
         const data = {
-          status: check.boolean(req.body.status, 'status'),
+          status: req.account.id === 1 ? check.boolean(req.body.status, 'status') : false,
           product_name: check.text(req.body.product_name, "Product name", false),
           art_category_id: categoryId,
           artist_id: artistId,
@@ -109,7 +129,7 @@ export default function artProductController() {
           sku: check.text(req.body.sku, "SKU", false),
           price: check.price(req.body.price, "Price (INR)"),
           featured: check.boolean(req.body.featured, "Featured on homepage"),
-          additional_information: check.jsonObject(req.body.additional_information, "Additional information (JSON object)")
+          additional_information: rawPhone ? { ...info, contactPhone: rawPhone } : info
         };
         if (await model.findDuplicateSku(req.account.id, data.sku)) check.invalid('SKU already exists.');
         data.image_one = await imageInput(req, 'image_one', null, "Main image", uploaded, true);
@@ -121,7 +141,10 @@ export default function artProductController() {
 
         // 3. Respond to the React form.
         return res.status(201).json({
-          message: 'Saved successfully.'
+          message:
+            req.account.id === 1
+              ? 'Saved successfully.'
+              : 'Product uploaded. Awaiting Superadmin inspection and approval before listing publicly.',
         });
       } catch (error) {
         await removeNewImages(uploaded);
@@ -188,8 +211,14 @@ export default function artProductController() {
         const artistValue = check.text(submittedArtist, 'Artist', true);
         const artistId = artistValue ? check.recordId(artistValue) : null;
         if (artistId && !(await artists.findForDropdown(req.account.id, artistId, previous.artist_id))) check.invalid('Artist is not available.');
+        const info = check.jsonObject(req.body.additional_information, "Additional information (JSON object)");
+        const kyc = req.account.id !== 1 ? await workflow.getVendorKyc(req.account.id) : null;
+        const prevPhone = previous.additional_information?.contactPhone || '';
+        const rawPhone = req.body.contactPhone !== undefined && String(req.body.contactPhone).trim()
+          ? validatePhone(req.body.contactPhone, true)
+          : (info.contactPhone || prevPhone || kyc?.phone || '');
         const data = {
-          status: check.boolean(req.body.status, 'status'),
+          status: req.account.id === 1 ? check.boolean(req.body.status, 'status') : false,
           product_name: check.text(req.body.product_name, "Product name", false),
           art_category_id: categoryId,
           artist_id: artistId,
@@ -203,7 +232,7 @@ export default function artProductController() {
           sku: check.text(req.body.sku, "SKU", false),
           price: check.price(req.body.price, "Price (INR)"),
           featured: check.boolean(req.body.featured, "Featured on homepage"),
-          additional_information: check.jsonObject(req.body.additional_information, "Additional information (JSON object)")
+          additional_information: rawPhone ? { ...info, contactPhone: rawPhone } : info
         };
         if (await model.findDuplicateSku(req.account.id, data.sku, id)) check.invalid('SKU already exists.');
         data.image_one = await imageInput(req, 'image_one', previous, "Main image", uploaded, true);
