@@ -9,6 +9,17 @@ export const APP_CONFIG = {
 };
 
 export const PUBLIC_ENDPOINTS = {
+  EVENT_BOOK: '/events/:id/bookings',
+  EVENT_BOOKINGS: '/event-bookings',
+  PRICING_PREVIEW: '/pricing/preview',
+  REQUEST_TYPES: '/request-types',
+  REQUEST_OPTIONS: '/requests/options',
+  REQUEST_IMAGES: '/requests/images',
+  REQUESTS: '/requests',
+  REQUEST_BY_ID: '/requests/:id',
+  REQUEST_CANCEL: '/requests/:id/cancel',
+  REQUEST_LISTING: '/requests/:id/listing',
+
   "PAYMENT_GATEWAYS": "/payment-gateways",
   "OPPORTUNITIES_BY_SLUG_APPLICATIONS": "/opportunities/:slug/applications",
   "AUTH_SIGNUP": "/auth/signup",
@@ -46,6 +57,14 @@ export const PUBLIC_ENDPOINTS = {
 };
 
 export const ADMIN_ENDPOINTS = {
+  EVENT_BOOKINGS: '/event-bookings',
+  REQUEST_OPTIONS: '/requests/options',
+  REQUEST_TYPES: '/request-types',
+  REQUEST_TYPE_BY_ID: '/request-types/:id',
+  REQUESTS: '/requests',
+  REQUEST_BY_ID: '/requests/:id',
+  REQUEST_REVIEW: '/requests/:id/review',
+
   "LOGIN": "/login",
   "ME": "/me",
   "LOGOUT": "/logout",

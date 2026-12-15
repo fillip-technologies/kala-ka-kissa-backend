@@ -55,7 +55,8 @@ export function priceBreakdown(entered, settings = defaultPricing) {
   const addedTax =
     settings.taxScope === 'commission' ? commissionGst : tax(subtotal, productRate);
   const selling = subtotal + addedTax;
-  const vendorPayable = selling - commission - commissionGst;
+  const gstPayable = settings.taxScope === 'commission' ? commissionGst : addedTax;
+  const vendorPayable = selling - commission - gstPayable;
   if (vendorPayable < 0)
     throw Object.assign(new Error('Pricing settings produce a negative vendor payable'), {
       status: 422,
@@ -66,6 +67,7 @@ export function priceBreakdown(entered, settings = defaultPricing) {
     productGross,
     commission,
     commissionGst,
+    gstPayable,
     subtotal,
     addedTax,
     selling,

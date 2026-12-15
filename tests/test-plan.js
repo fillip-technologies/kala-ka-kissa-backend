@@ -1,5 +1,8 @@
 // Each controller belongs to one readable unit-test group. CI checks for missing controllers.
 export const controllerGroups = {
+  eventBookings: ['eventBookingController'],
+  pricing: ['pricingController'],
+  userRequests: ['requestTypeController', 'userRequestController'],
   auth: ['authController', 'adminAuthController', 'userController'],
   catalog: [
     'artCategoryController',

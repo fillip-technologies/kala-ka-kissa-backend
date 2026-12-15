@@ -2,6 +2,7 @@
 import commerceAdminModel from '../models/commerceAdminModel.js';
 import commerceSettingsModel, { vendorPricing } from '../models/commerceSettingsModel.js';
 import { pricingCases, priceBreakdown } from '../utils/commercePricing.js';
+import { pricingPreview } from '../utils/pricingPreview.js';
 import { reportRange } from '../utils/commerceDates.js';
 import { integer, recordId, text, choice } from '../utils/siteValidation.js';
 import { credentialFields } from '../payments/index.js';
@@ -159,12 +160,17 @@ export default function commerceAdminController() {
             : req.account.id;
         const pricing = vendorPricing(saved.pricing, vendorId);
         const current = priceBreakdown(req.body.price ?? '4000', pricing);
+        const visibility = req.account.id === 1
+          ? { ...pricing, showCommissionToVendor: true, showGstToVendor: true }
+          : pricing;
+        const listing = pricingPreview(current, visibility, saved.delivery.shipping);
         // Listing preview visibility is controlled on the server, not only by hiding JSX.
         if (
           req.account.id !== 1 &&
           (!pricing.showGstToVendor || !pricing.showCommissionToVendor)
         )
           return res.json({
+            ...listing,
             entered: current.entered,
             selling: current.selling,
             showCommission: pricing.showCommissionToVendor,
@@ -183,7 +189,8 @@ export default function commerceAdminController() {
               : {}),
           });
         return res.json({
-          current,
+          ...listing,
+          current: { ...current, shipping: listing.shipping, customerTotal: listing.customerTotal },
           cases: pricingCases(
             req.body.price ?? '4000',
             pricing,

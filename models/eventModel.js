@@ -29,18 +29,20 @@ export default function eventModel() {
       });
     },
     async update(id, data) {
-      return db.event.update({
-        where: {
-          id
-        },
-        data
+      return db.$transaction(async tx => {
+        await tx.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
+        const previous = await tx.event.findUniqueOrThrow({ where: { id } });
+        if (data.stock !== undefined && data.stock < previous.reserved_stock)
+          throw Object.assign(new Error('Seats cannot be lower than current payment reservations'), { status: 409 });
+        return tx.event.update({ where: { id }, data });
       });
     },
     async delete(id) {
-      return db.event.delete({
-        where: {
-          id
-        }
+      return db.$transaction(async tx => {
+        await tx.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
+        const used = await tx.orderItem.count({ where: { product_type: 'event', product_id: id } });
+        if (used) throw Object.assign(new Error('This event has bookings. Unpublish it instead of deleting its history.'), { status: 409 });
+        return tx.event.delete({ where: { id } });
       });
     },
     async listPublished() {

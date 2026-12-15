@@ -56,6 +56,7 @@ model User {
   updatedAt DateTime @updatedAt
   addresses UserAddress[]
   orders Order[]
+  requests UserRequest[]
   @@index([status, id])
 }
 
@@ -276,6 +277,10 @@ model Event {
   cta String @default("enquire")
   registerUrl String @default("") @db.VarChar(1000)
   active Boolean @default(false)
+  bookingEnabled Boolean @default(false)
+  ticketPrice Decimal @default(0) @db.Decimal(8, 2)
+  stock Int @default(0) // Unsold seats, including temporary payment holds.
+  reserved_stock Int @default(0)
   sortOrder Int @default(0)
   createdAt DateTime @default(now())
   @@index([active, sortOrder])
@@ -565,4 +570,45 @@ model SupportTicket {
   createdAt               DateTime @default(now())
   updatedAt               DateTime @updatedAt
   @@index([order_id, ticket_status])
+}
+
+// Two tables for all customer requests. Each submission has its own immutable
+// payload and review trail; approving one never approves later submissions.
+model RequestType {
+  id Int @id @default(autoincrement())
+  code String @unique @db.VarChar(80)
+  name String @db.VarChar(120)
+  kind String @db.VarChar(30)
+  description String @db.VarChar(1000)
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  requests UserRequest[]
+}
+
+model UserRequest {
+  id Int @id @default(autoincrement())
+  reference String @unique @db.VarChar(100)
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  typeId Int
+  type RequestType @relation(fields: [typeId], references: [id], onDelete: Restrict)
+  typeSnapshot Json
+  title String @db.VarChar(191)
+  message String @db.Text
+  categoryKind String @db.VarChar(15)
+  categoryId Int?
+  artistId Int?
+  payload Json
+  status String @default("PENDING") @db.VarChar(20)
+  version Int @default(0)
+  reviews Json
+  clientKey String? @db.VarChar(100)
+  requestHash String @db.VarChar(64)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, clientKey])
+  @@index([userId, createdAt])
+  @@index([status, typeId, createdAt])
+  @@index([categoryKind, categoryId, createdAt])
 }

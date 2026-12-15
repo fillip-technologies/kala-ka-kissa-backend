@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nodemon --ext js,ejs --watch config --watch routes --watch controllers --watch models --watch payments --watch middleware --watch shared server.js",
+    "dev": "nodemon --ext js,ejs --watch config --watch routes --watch controllers --watch models --watch payments --watch middleware --watch shared --watch utils server.js",
     "start": "node server.js",
     "build": "vite build --config vite.config.js",
     "lint": "eslint .",
@@ -25,7 +25,9 @@
     "test:network": "node tests/run-tests.js network",
     "docs:api": "node scripts/generate-api-docs.mjs",
     "test:startup": "node scripts/smoke-startup.mjs",
-    "contract:pack": "npm pack ./shared --pack-destination ./outputs"
+    "contract:pack": "npm pack ./shared --pack-destination ./outputs",
+    "test:requests": "node tests/userRequests.integration.js",
+    "test:events": "node tests/eventBookings.integration.js"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

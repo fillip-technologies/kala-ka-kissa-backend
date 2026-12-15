@@ -90,6 +90,7 @@ export default function commerceAdminModel() {
 
     async fulfill(account, itemId, status, tracking) {
       const first = await db.orderItem.findUniqueOrThrow({ where: { id: itemId } });
+      if (first.product_type === 'event') fail('Event tickets do not use delivery fulfillment');
       if (account.id !== 1 && first.vendor_id !== account.id)
         fail('Order item not found', 404);
       return db.$transaction(

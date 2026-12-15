@@ -7,6 +7,7 @@ const enquiries = {},
   applications = {},
   opportunities = {};
 mockModel('enquiryModel', enquiries);
+enquiries.statusCounts = async () => ({ NEW: 0, READ: 0, RESOLVED: 0 });
 mockModel('submissionModel', submissions);
 mockModel('applicationModel', applications);
 mockModel('opportunityModel', opportunities);

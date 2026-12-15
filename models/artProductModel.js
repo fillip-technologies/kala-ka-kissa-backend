@@ -136,7 +136,8 @@ export default function artProductModel() {
         (row) =>
           row &&
           row.vender_id !== null &&
-          row.art_category.vender_id === row.vender_id &&
+          (Boolean(row.additional_information?.sourceRequestId) ||
+            row.art_category.vender_id === row.vender_id) &&
           publishedArtistAllowed(row),
       );
     },
@@ -172,7 +173,8 @@ export default function artProductModel() {
       });
       return row &&
         row.vender_id !== null &&
-        row.art_category.vender_id === row.vender_id &&
+        (Boolean(row.additional_information?.sourceRequestId) ||
+          row.art_category.vender_id === row.vender_id) &&
         publishedArtistAllowed(row)
         ? row
         : null;

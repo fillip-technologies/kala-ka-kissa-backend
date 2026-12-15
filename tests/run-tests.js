@@ -76,6 +76,8 @@ if (mode === 'unit') {
       [testDir + 'flows/roles.integration.js'],
       { TEST_NETWORK_PROFILE: profile },
     );
+  add('08 · Customer request types, per-submission approvals and booking (disposable MySQL)', [testDir + 'userRequests.integration.js']);
+  add('09 · Event tickets, seats, payments and dashboard history (disposable MySQL)', [testDir + 'eventBookings.integration.js']);
 } else throw new Error('Choose unit, coverage, network or sequence');
 
 const report = {

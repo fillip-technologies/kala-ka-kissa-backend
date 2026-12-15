@@ -19,7 +19,7 @@ const scopes = {
   controllers: { include: ['controllers/*.js'], tests: [...core, ...units] },
   models: {
     include: ['models/*.js'],
-    tests: [base + 'unit/models.test.js', base + 'unit/modelFilesystem.test.js'],
+    tests: [base + 'unit/models.test.js', base + 'unit/modelFilesystem.test.js', base + 'unit/userRequestModels.test.js'],
   },
   gateways: {
     include: ['payments/*.js'],

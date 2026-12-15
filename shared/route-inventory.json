@@ -910,5 +910,119 @@
     "key": "USERS_BY_ID_STATUS",
     "method": "POST",
     "file": "userRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUEST_TYPES",
+    "method": "GET",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUEST_OPTIONS",
+    "method": "GET",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUEST_IMAGES",
+    "method": "POST",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUESTS",
+    "method": "POST",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUESTS",
+    "method": "GET",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUEST_BY_ID",
+    "method": "GET",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUEST_CANCEL",
+    "method": "POST",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "REQUEST_LISTING",
+    "method": "PUT",
+    "file": "userRequestRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUEST_TYPES",
+    "method": "GET",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUEST_TYPES",
+    "method": "POST",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUEST_TYPE_BY_ID",
+    "method": "PUT",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUESTS",
+    "method": "GET",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUEST_BY_ID",
+    "method": "GET",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUEST_REVIEW",
+    "method": "POST",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "REQUEST_OPTIONS",
+    "method": "GET",
+    "file": "requestAdminRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "PRICING_PREVIEW",
+    "file": "pricingRoutes.js"
+  },
+  {
+    "method": "POST",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "EVENT_BOOK",
+    "file": "eventBookingRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "EVENT_BOOKINGS",
+    "file": "eventBookingRoutes.js"
+  },
+  {
+    "method": "GET",
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "EVENT_BOOKINGS",
+    "file": "eventBookingAdminRoutes.js"
   }
 ]

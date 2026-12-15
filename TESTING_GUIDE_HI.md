@@ -276,3 +276,8 @@ Yeh repeatable **client-to-API link simulation** hai, actual ISP/public internet
 7. `coverage-backend.js`: source scopes isolated kyun hain aur LCOV summary ka denominator kaise banta hai.
 
 Model-unit mocks actual database rollback ya SQL correctness ka proof nahi hain; uske liye stage 04 real MySQL regression zaroor run karein. Naya model add karne par uski actual exported methods ke unit tests aur relevant business flow add karein; source-inventory coverage command missing module ko report karega.
+
+
+## Customer request approvals (14 Dec 2026)
+
+Run `npm run test:requests` for the new disposable-DB HTTP flow, `npm run test:unit -- userRequests` for controller tests and `npm run test:unit -- userRequestModels` for model tests. `test:sequence` now has stage 08 for these requests. API/field rules and admin UI: [USER_REQUESTS_API_GUIDE.md](./USER_REQUESTS_API_GUIDE.md). Older counts in this guide are historical snapshots; read current generated reports for latest counts.

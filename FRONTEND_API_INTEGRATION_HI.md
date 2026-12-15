@@ -1,5 +1,7 @@
 > Standalone setup (7 Dec 2026): backend/admin now runs from `D:\kala-ka-kissa-backend` with its own package/dependencies. Older `src/components/admin/...` examples mean paths relative to this backend root. Start with [README.md](./README.md) and [shared endpoint guide](./API_CONFIG_HI.md). Public frontend runs separately.
 
+**New customer requests (14 Dec 2026):** selling, second-hand, artist booking, collaboration, dynamic types and per-submission reviews. [Frontend/API handover](./USER_REQUESTS_API_GUIDE.md). Backend admin sidebar: Customer Requests & Types.
+
 # Frontend se backend API integration
 
 API address ek jagah se change karne ke liye [central API configuration guide](./API_CONFIG_HI.md) padhein. Public/admin clients aur download links same config use karte hain.

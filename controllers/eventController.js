@@ -4,6 +4,7 @@ import { siteModules } from '../config/siteFields.js';
 import * as check from '../utils/siteValidation.js';
 import { imageInput, removeNewImages } from '../utils/formImages.js';
 import { publicRow } from '../utils/publicSiteData.js';
+import { eventBookingFields } from '../utils/eventBooking.js';
 export default function eventController() {
   const model = eventModel();
   const config = siteModules.events;
@@ -53,7 +54,8 @@ export default function eventController() {
           cta: check.choice(req.body.cta, 'cta', ["register", "enquire"]),
           registerUrl: req.body.registerUrl ? check.url(req.body.registerUrl, 'registerUrl') : '',
           active: req.body.active === 'true' || req.body.active === true,
-          sortOrder: check.integer(req.body.sortOrder ?? 0, 'sort order')
+          sortOrder: check.integer(req.body.sortOrder ?? 0, 'sort order'),
+          ...eventBookingFields(req.body),
         };
         if (data.endDate && data.endDate < data.startDate) check.invalid('End date must follow start date');
         data.cover = await imageInput(req, 'cover', null, 'cover', uploaded, true, 422);
@@ -101,7 +103,9 @@ export default function eventController() {
           cta: check.choice(req.body.cta, 'cta', ["register", "enquire"]),
           registerUrl: req.body.registerUrl ? check.url(req.body.registerUrl, 'registerUrl') : '',
           active: req.body.active === 'true' || req.body.active === true,
-          sortOrder: check.integer(req.body.sortOrder ?? 0, 'sort order')
+          sortOrder: check.integer(req.body.sortOrder ?? 0, 'sort order'),
+          // Older clients that do not send booking fields preserve current settings.
+          ...(req.body.bookingEnabled !== undefined ? eventBookingFields(req.body) : {}),
         };
         if (data.endDate && data.endDate < data.startDate) check.invalid('End date must follow start date');
         data.cover = await imageInput(req, 'cover', previous, 'cover', uploaded, true, 422);

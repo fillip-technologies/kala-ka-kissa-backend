@@ -1,3 +1,5 @@
+import requestAdminRoutes from './requestAdminRoutes.js';
+import eventBookingAdminRoutes from './eventBookingAdminRoutes.js';
 // Registry only: /api/admin prefix is added by server.js.
 import { Router } from 'express';
 import { protect } from '../middleware/auth.js';
@@ -26,6 +28,8 @@ const router = Router();
 // Login is public; all following admin endpoints require the verified admin cookie.
 router.use(adminAuthRoutes);
 router.use(protect('admin'));
+router.use(eventBookingAdminRoutes);
+router.use(requestAdminRoutes);
 router.use(commerceAdminRoutes);
 router.use(dashboardRoutes);
 router.use(artCategoryRoutes);

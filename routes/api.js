@@ -1,3 +1,6 @@
+import userRequestRoutes from './userRequestRoutes.js';
+import eventBookingRoutes from './eventBookingRoutes.js';
+import pricingRoutes from './pricingRoutes.js';
 import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
 // Registry only: /api prefix is added by server.js.
 import { Router } from 'express';
@@ -13,6 +16,9 @@ import deliveryRoutes from './deliveryRoutes.js';
 import commerceAdminController from '../controllers/commerceAdminController.js';
 const router = Router();
 router.get(PUBLIC_ENDPOINTS.PAYMENT_GATEWAYS, commerceAdminController().gateways);
+router.use(userRequestRoutes);
+router.use(eventBookingRoutes);
+router.use(pricingRoutes);
 router.use(orderRoutes);
 router.use(paymentRoutes);
 router.use(deliveryRoutes);

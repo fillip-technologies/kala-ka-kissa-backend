@@ -83,12 +83,9 @@ app.use('/vendor/bootstrap', express.static(path.join(root, 'node_modules/bootst
 app.use(apiPaths.admin, admin);
 app.use(apiPaths.public, api);
 app.use(apiPaths.public, (req, res) => res.status(404).json({ message: 'Not found' }));
-// Public website is deployed separately; this server owns the admin build.
-if (fs.existsSync(path.join(root, 'dist/index.html'))) {
-  app.use('/admin', express.static(path.join(root, 'dist')));
-  app.get('/admin/*', (req, res) => res.sendFile(path.join(root, 'dist/index.html')));
-}
-app.get('/', (req, res) => res.redirect('/admin/'));
+// Backend serves API endpoints only; the active admin UI lives on the frontend app (/admin).
+app.use('/admin', (req, res) => res.status(404).json({ message: 'Not found' }));
+app.get('/', (req, res) => res.json({ ok: true, service: 'kala-ka-kissa-api' }));
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   console.error(err.code || err.message);

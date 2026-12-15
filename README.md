@@ -1,5 +1,7 @@
 # Kala Ka Kissa — independent backend + admin panel
 
+**New customer requests (14 Dec 2026):** selling, second-hand, artist booking, collaboration, dynamic types and per-submission reviews. [Frontend/API handover](./USER_REQUESTS_API_GUIDE.md). Backend admin sidebar: Customer Requests & Types.
+
 Backend/admin ab standalone project hai. Public website separate `D:\kala-ka-kissa-main` mein hai. This folder has its own `package.json`, `package-lock.json`, `node_modules`, `.env`, Prisma schema/migrations, Express API, React admin UI and tests. Public website source is not required to run backend unit tests or build admin.
 
 ## Start here

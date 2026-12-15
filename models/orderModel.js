@@ -12,6 +12,10 @@ const hash = (value) => createHash('sha256').update(JSON.stringify(value)).diges
 
 // Always lock products in cart-key order. Concurrent checkouts cannot oversell.
 export async function lockedProduct(transaction, type, id) {
+  if (type === 'event') {
+    await transaction.$queryRaw`SELECT id FROM Event WHERE id = ${id} FOR UPDATE`;
+    return transaction.event.findUnique({ where: { id } });
+  }
   if (type === 'painting') {
     await transaction.$queryRaw`SELECT id FROM ArtProduct WHERE id = ${id} FOR UPDATE`;
     return transaction.artProduct.findUnique({
@@ -27,6 +31,7 @@ export async function lockedProduct(transaction, type, id) {
   });
 }
 export function productTable(transaction, type) {
+  if (type === 'event') return transaction.event;
   return type === 'painting' ? transaction.artProduct : transaction.craftProduct;
 }
 
@@ -55,7 +60,7 @@ async function buildQuote(transaction, cart, pincode, lock) {
       !row?.status ||
       !category?.status ||
       row.vender_id === null ||
-      category.vender_id !== row.vender_id ||
+      (!row.additional_information?.sourceRequestId && category.vender_id !== row.vender_id) ||
       (row.artist && !row.artist.status) ||
       !publishedArtistAllowed(row)
     )
@@ -83,7 +88,7 @@ async function buildQuote(transaction, cart, pincode, lock) {
     entered: sum('entered'),
     selling: sum('selling'),
     commission: sum('commission'),
-    commissionGst: sum('commissionGst'),
+    commissionGst: sum('gstPayable'),
     vendorPayable: sum('vendorPayable'),
     shipping: delivery.shippingPaise,
   };
@@ -178,6 +183,7 @@ export function customerOrder(order) {
       unitPrice: item.selling_price,
       status: item.status,
       tracking: item.tracking,
+      ...(item.product_type === 'event' ? { type: 'event', event: item.pricing?.event } : {}),
     })),
     payments: (order.payments || []).map((payment) => ({
       id: payment.id,
@@ -249,7 +255,7 @@ export default function orderModel() {
                   entered_price: rupees(item.pricing.entered),
                   selling_price: rupees(item.pricing.selling),
                   commission: rupees(item.pricing.commission),
-                  commission_gst: rupees(item.pricing.commissionGst),
+                  commission_gst: rupees(item.pricing.gstPayable),
                   vendor_payable: rupees(item.pricing.vendorPayable),
                   pricing: item.pricing,
                 })),

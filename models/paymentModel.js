@@ -3,6 +3,7 @@ import { db } from '../config/db.js';
 import { lockedProduct, productTable, releaseReservation } from './orderModel.js';
 import { encryptSecrets } from '../utils/commerceSecrets.js';
 import { paise, rupees } from '../utils/commercePricing.js';
+import { eventAvailable } from '../utils/eventBooking.js';
 
 const fail = (message, status = 409) => {
   throw Object.assign(new Error(message), { status });
@@ -42,6 +43,10 @@ export default function paymentModel() {
             ['CANCELLED', 'EXPIRED'].includes(order.order_status)
           )
             fail('This order cannot start another payment');
+          for (const item of order.items.filter(item => item.product_type === 'event')) {
+            const event = await lockedProduct(transaction, 'event', item.product_id);
+            if (!eventAvailable(event)) fail('This event is no longer available for payment');
+          }
           const active = await transaction.paymentAttempt.findFirst({
             where: {
               order_id: orderId,
@@ -258,6 +263,7 @@ export default function paymentModel() {
                   : product.stock - product.reserved_stock
                 : 0;
               if (available < item.quantity) review = true;
+              if (item.product_type === 'event' && !eventAvailable(product)) review = true;
             }
             if (!review) {
               for (const item of items) {

@@ -39,7 +39,7 @@ test('four GST cases match every customer total and vendor payout in supplied sc
   );
   assert.deepEqual(
     cases.map((row) => row.vendorPayable),
-    [400000, 397600, 448000, 445600],
+    [400000, 357143, 448000, 400000],
   );
   assert.deepEqual(
     cases.map((row) => row.addedTax),
@@ -49,8 +49,32 @@ test('four GST cases match every customer total and vendor payout in supplied sc
   for (const row of cases)
     assert.equal(
       row.customerTotal,
-      row.vendorPayable + row.commission + row.commissionGst + row.shipping,
+      row.vendorPayable + row.commission + row.gstPayable + row.shipping,
     );
+});
+
+test('exclusive product + commission GST pays vendor entered price and isolates GST & commission', () => {
+  const cases = pricingCases(
+    '1000',
+    {
+      ...defaultPricing,
+      commissionPercent: 10,
+      productGstPercent: 5,
+      commissionGstPercent: 10,
+    },
+    '100',
+    0,
+  );
+  const case4 = cases[3];
+  assert.equal(case4.base, 100000);
+  assert.equal(case4.commission, 10000);
+  assert.equal(case4.subtotal, 110000);
+  assert.equal(case4.addedTax, 5500);
+  assert.equal(case4.selling, 115500);
+  assert.equal(case4.customerTotal, 125500);
+  assert.equal(case4.vendorPayable, 100000);
+  assert.equal(case4.gstPayable, 5500);
+  assert.equal(case4.shipping, 10000);
 });
 test('money and percentage reject negative, scientific notation, excess decimals and overflow', () => {
   for (const value of ['-1', '1e3', '4.001', 'NaN', '10000000000'])

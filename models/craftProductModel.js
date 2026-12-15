@@ -136,7 +136,8 @@ export default function craftProductModel() {
         (row) =>
           row &&
           row.vender_id !== null &&
-          row.category.vender_id === row.vender_id &&
+          (Boolean(row.additional_information?.sourceRequestId) ||
+            row.category.vender_id === row.vender_id) &&
           publishedArtistAllowed(row),
       );
     },
@@ -172,7 +173,8 @@ export default function craftProductModel() {
       });
       return row &&
         row.vender_id !== null &&
-        row.category.vender_id === row.vender_id &&
+        (Boolean(row.additional_information?.sourceRequestId) ||
+          row.category.vender_id === row.vender_id) &&
         publishedArtistAllowed(row)
         ? row
         : null;

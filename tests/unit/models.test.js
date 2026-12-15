@@ -888,3 +888,11 @@ test('models: release/retry of mixed products sorts lock order consistently', as
   assert.equal(db.craftProduct.update.mock.callCount(), 1);
   assert.equal(db.artProduct.update.mock.callCount(), 1);
 });
+
+
+test('enquiryModel: filtered status totals use group counts without status restriction', async () => {
+  db.enquiry.groupBy = mock.fn(async () => [{ status:'NEW', _count:{_all:2} }]);
+  assert.deepEqual(await models.enquiry().statusCounts({ status:'RESOLVED',q:'buyer' }), {NEW:2});
+  const args=db.enquiry.groupBy.mock.calls[0].arguments[0]; assert.equal(args.where.status,undefined); assert.ok(args.where.OR.length);
+  await models.enquiry().statusCounts();
+});

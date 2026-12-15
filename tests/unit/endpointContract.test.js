@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { PUBLIC_ENDPOINTS, ADMIN_ENDPOINTS, CALLBACK_ENDPOINTS, ADMIN_RESOURCES, endpoint, resourceEndpoint, apiPaths, defaultApiBase } from '../../shared/apiEndpoints.js';
 import '../helpers/controllerTest.js'; // Block any unexpected DB call while inspecting routers.
 
-test('all 152 registered route methods resolve to the one endpoint contract', async () => {
+test('all registered route methods resolve to the one endpoint contract', async () => {
   const inventory = JSON.parse(fs.readFileSync(new URL('../../shared/route-inventory.json', import.meta.url), 'utf8'));
   const dictionaries = { PUBLIC_ENDPOINTS, ADMIN_ENDPOINTS, CALLBACK_ENDPOINTS };
   for (const [file, rows] of Object.entries(Object.groupBy(inventory, row => row.file))) {
@@ -13,7 +13,7 @@ test('all 152 registered route methods resolve to the one endpoint contract', as
       assert.ok(router.stack.some(layer => layer.route?.path === dictionaries[row.namespace][row.key] && layer.route.methods[row.method.toLowerCase()]), file + ':' + row.key);
     }
   }
-  assert.equal(inventory.length, 152);
+  assert.equal(inventory.length, 171);
 });
 
 test('changing one login constant updates the actual Express route registration', async () => {

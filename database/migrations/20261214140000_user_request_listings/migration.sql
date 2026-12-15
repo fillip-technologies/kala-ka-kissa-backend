@@ -1,0 +1,1 @@
+-- Unused placeholder: listing links use existing ArtProduct/CraftProduct and UserRequest.payload JSON columns.

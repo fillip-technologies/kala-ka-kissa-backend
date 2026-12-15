@@ -1,0 +1,79 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { db } from '../config/db.js';
+import { customerOrder, lockedProduct } from './orderModel.js';
+import { paise, rupees } from '../utils/commercePricing.js';
+import { eventAvailable } from '../utils/eventBooking.js';
+
+const problem = (status, message) => Object.assign(new Error(message), { status });
+const eventItems = { some: { product_type: 'event' } };
+
+export default function eventBookingModel() {
+  return {
+    async book(userId, eventId, quantity, mobile, key, expectedPrice) {
+      const requestKey = userId + ':' + key;
+      const requestHash = createHash('sha256').update(JSON.stringify({ eventId, quantity, mobile, expectedPrice })).digest('hex');
+      return db.$transaction(async tx => {
+        // Same locks as ordinary checkout: one user's retry, then the inventory row.
+        await tx.$queryRaw`SELECT id FROM User WHERE id = ${userId} FOR UPDATE`;
+        const previous = await tx.order.findUnique({ where: { request_key: requestKey }, include: { items: true, payments: true } });
+        if (previous) {
+          if (previous.request_hash !== requestHash) throw problem(409, 'Booking key already used for different details');
+          return customerOrder(previous);
+        }
+        const event = await lockedProduct(tx, 'event', eventId);
+        if (!eventAvailable(event)) throw problem(409, 'Event booking is closed or the event has ended');
+        const unit = paise(event.ticketPrice);
+        if (unit !== paise(expectedPrice)) throw problem(409, 'Ticket price changed. Reload the event before booking.');
+        if (event.stock - event.reserved_stock < quantity) throw problem(409, 'Not enough seats available');
+        const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
+        const total = unit * quantity;
+        const free = total === 0;
+        const snapshot = { id: event.id, slug: event.slug, startDate: event.startDate, endDate: event.endDate, time: event.time, venue: event.venue, city: event.city };
+        const order = await tx.order.create({
+          data: {
+            user_id: userId,
+            order_id: 'KKK-EVT-' + randomUUID(),
+            request_key: requestKey,
+            request_hash: requestHash,
+            inventory_state: free ? 'COMMITTED' : 'RESERVED',
+            order_status: free ? 'CONFIRMED' : 'PENDING_PAYMENT',
+            payment_status: free ? 'SUCCESS' : 'PENDING',
+            ...(free ? { paymnet_method: 'FREE_EVENT' } : { expires_at: new Date(Date.now() + 30 * 60000) }),
+            address_snapshot: { full_name: user.name, mobile },
+            pricing_snapshot: { kind: 'EVENT_BOOKING', event: snapshot, ticketPrice: rupees(unit), quantity },
+            subtotal: rupees(total), total_amount: rupees(total), shipping_charge: '0.00', vendor_amount: rupees(total),
+            items: { create: [{
+              vendor_id: 1, product_type: 'event', product_id: eventId,
+              title: event.title, sku: 'EVENT-' + eventId, image: event.cover,
+              quantity, entered_price: rupees(unit), selling_price: rupees(unit),
+              commission: '0.00', commission_gst: '0.00', vendor_payable: rupees(unit),
+              status: free ? 'CONFIRMED' : 'PENDING_PAYMENT', pricing: { event: snapshot, taxInclusive: true },
+            }] },
+          }, include: { items: true, payments: true },
+        });
+        await tx.event.update({ where: { id: eventId }, data: free
+          ? { stock: { decrement: quantity } }
+          : { reserved_stock: { increment: quantity } } });
+        await tx.commerceEntry.create({ data: {
+          kind: free ? 'EVENT_BOOKED_FREE' : 'STOCK_RESERVED',
+          account_id: 1, order_id: order.id, product_type: 'event', product_id: eventId,
+          quantity: -quantity, amount: rupees(total), details: { customerId: userId, event: snapshot },
+        } });
+        return customerOrder(order);
+      }, { isolationLevel: 'ReadCommitted', timeout: 25000 });
+    },
+    async list(userId, page, status = '', eventId = null) {
+      const where = {
+        items: eventId ? { some: { product_type: 'event', product_id: eventId } } : eventItems,
+        ...(userId === null ? {} : { user_id: userId }),
+        ...(status ? { order_status: status } : {}),
+      };
+      const [rows, total] = await Promise.all([
+        db.order.findMany({ where, orderBy: { id: 'desc' }, skip: (page - 1) * 10, take: 10,
+          include: { items: true, payments: true, ...(userId === null ? { user: { select: { name: true, email: true } } } : {}) } }),
+        db.order.count({ where }),
+      ]);
+      return { rows: rows.map(row => ({ ...customerOrder(row), ...(userId === null ? { customer: row.user } : {}) })), total, page };
+    },
+  };
+}

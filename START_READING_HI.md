@@ -1,5 +1,7 @@
 > Standalone setup (7 Dec 2026): backend/admin now runs from `D:\kala-ka-kissa-backend` with its own package/dependencies. Older `src/components/admin/...` examples mean paths relative to this backend root. Start with [README.md](./README.md) and [shared endpoint guide](./API_CONFIG_HI.md). Public frontend runs separately.
 
+**New customer requests (14 Dec 2026):** selling, second-hand, artist booking, collaboration, dynamic types and per-submission reviews. [Frontend/API handover](./USER_REQUESTS_API_GUIDE.md). Backend admin sidebar: Customer Requests & Types.
+
 # Kala Ka Kissa: documentation yahan se padhein
 
 Testing: [Step-by-step testing guide](./TESTING_GUIDE_HI.md) — `npm run test:unit` (all controllers), `npm run test:flow` (24-step roles journey), `npm run test:sequence` (complete ordered suite).
