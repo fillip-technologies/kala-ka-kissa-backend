@@ -854,7 +854,7 @@
         "text11": "More episodes in this category are on their way.",
         "text12": "New episode every fortnight",
         "text13": "Subscribe on YouTube",
-        "subscribeUrl": "https://www.youtube.com/"
+        "subscribeUrl": "https://www.youtube.com/@kalakakissa"
       }
     },
     {
@@ -1100,6 +1100,12 @@
                 "icon": "palette"
               },
               {
+                "label": "Pre-loved Paintings",
+                "desc": "Paintings ready for a second home",
+                "to": "/paintings/pre-loved",
+                "icon": "tag"
+              },
+              {
                 "label": "Shop Crafts",
                 "desc": "Handmade crafts and art products",
                 "to": "/crafts",
@@ -1152,6 +1158,12 @@
                 "desc": "List an event or open call",
                 "to": "/opportunities/submit",
                 "icon": "plus"
+              },
+              {
+                "label": "Collaborate with Us",
+                "desc": "Brands, venues, schools & media",
+                "to": "/collaborate",
+                "icon": "handshake"
               }
             ]
           }
@@ -1173,6 +1185,10 @@
               {
                 "label": "Shop Paintings",
                 "to": "/paintings"
+              },
+              {
+                "label": "Pre-loved Paintings",
+                "to": "/paintings/pre-loved"
               },
               {
                 "label": "Shop Crafts",
@@ -1202,6 +1218,10 @@
               {
                 "label": "Artists",
                 "to": "/artists"
+              },
+              {
+                "label": "Collaborate",
+                "to": "/collaborate"
               }
             ]
           },
@@ -1226,15 +1246,15 @@
         "socials": [
           {
             "label": "Instagram",
-            "href": "#"
+            "href": "https://www.instagram.com/kalakakissa/"
           },
           {
             "label": "YouTube",
-            "href": "#"
+            "href": "https://www.youtube.com/@kalakakissa"
           },
           {
             "label": "Facebook",
-            "href": "#"
+            "href": "https://www.facebook.com/profile.php?id=61596844951411"
           },
           {
             "label": "X",

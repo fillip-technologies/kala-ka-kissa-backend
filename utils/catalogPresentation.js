@@ -1,4 +1,5 @@
 import { cropData, galleryViews } from './presentation.js';
+import { CONDITION_LABELS, isPreOwned, publicInfo } from './artworkCondition.js';
 // Numeric slugs remain stable when a title changes; React routes already accept a slug.
 export function artistData(row) {
   if (!row) return null;
@@ -63,7 +64,11 @@ export function paintingData(row) {
     story: typeof row.additional_information?.story === 'string' ? row.additional_information.story : row.about,
     framed: /^(yes|framed|true|1|wooden frame|metal frame)$/i.test(row.framming),
     authenticity: row.authenticity,
-    additional_information: row.additional_information
+    condition: row.additional_information?.condition || null,
+    conditionLabel: CONDITION_LABELS[row.additional_information?.condition] || null,
+    secondHand: isPreOwned(row.additional_information?.condition),
+    // Seller phone, user id and request references stay private
+    additional_information: publicInfo(row.additional_information)
   };
 }
 export function craftData(row) {
@@ -90,7 +95,9 @@ export function craftData(row) {
     description: row.about,
     views: galleryViews(row),
     care: Array.isArray(row.additional_information?.care) ? row.additional_information.care : [],
-    additional_information: row.additional_information
+    condition: row.additional_information?.condition || null,
+    secondHand: isPreOwned(row.additional_information?.condition),
+    additional_information: publicInfo(row.additional_information)
   };
 }
 export function storyData(row) {

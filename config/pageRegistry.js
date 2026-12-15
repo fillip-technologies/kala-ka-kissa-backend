@@ -6,6 +6,7 @@ export const websitePages = [
   ['events','Exhibitions & Events','/events'], ['podcasts','Street Podcasts','/podcasts'],
   ['opportunities','Artist Opportunities','/opportunities'],
   ['submit-opportunity','Submit an Opportunity','/opportunities/submit'],
+  ['collaborate','Collaborate','/collaborate'],
   ['enquire','Enquire','/enquire'], ['login','Login','/login'], ['signup','Signup','/signup'],
   ['navigation','Navbar & Footer','/'],
 ].map(([key,label,url]) => ({key,label,url}));
@@ -19,5 +20,6 @@ export const pageDataLinks = {
   opportunities:[['Opportunities','/site/opportunities']],
   'submit-opportunity':[['Review submissions','/site/inbox/submissions']],
   enquire:[['Enquiries','/site/inbox/enquiries']],
+  collaborate:[['Collaboration requests','/requests'],['Enquiries','/site/inbox/enquiries']],
   login:[['Account approval','/users']], signup:[['Account approval','/users']],
 };

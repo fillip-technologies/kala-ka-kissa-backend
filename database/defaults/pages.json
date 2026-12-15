@@ -40,7 +40,11 @@
         "page-paintings-painting-suggestions",
         "page-paintings-painting-card",
         "page-paintings-paintings-collection",
-        "page-paintings-paintings-hero"
+        "page-paintings-paintings-hero",
+        "page-paintings-secondhand-hero",
+        "page-paintings-secondhand-collection",
+        "page-paintings-secondhand-empty",
+        "page-paintings-secondhand-teaser"
       ]
     },
     {
@@ -106,7 +110,8 @@
         "page-opportunities-opportunity-more",
         "page-opportunities-opportunity-overview",
         "page-opportunities-opportunities-hero",
-        "page-opportunities-opportunities-listings"
+        "page-opportunities-opportunities-listings",
+        "page-opportunities-book-artist"
       ]
     },
     {
@@ -151,6 +156,15 @@
       "sections": [
         "navigation",
         "footer"
+      ]
+    },
+    {
+      "key": "collaborate",
+      "label": "Collaborate",
+      "sections": [
+        "page-collaborate-hero",
+        "page-collaborate-ways",
+        "page-collaborate-process"
       ]
     }
   ],
@@ -648,10 +662,12 @@
       "label": "Contact details",
       "content": {
         "CONTACT": {
-          "email": "hello@kalakakissa.com",
-          "phone": "+91 98765 43210",
-          "phoneHref": "+919876543210",
-          "location": "Jaipur, Rajasthan, India",
+          "email": "kalakakissa@gmail.com",
+          "phone": "+91 77599 01777",
+          "phoneHref": "+917759901777",
+          "location": "Pushp Vanam, Gali No. 1, Road No. 1, Subhash Nagar, Khemnichak, Patna, Bihar – 800027, India",
+          "youtube": "https://www.youtube.com/@kalakakissa",
+          "youtubeLabel": "youtube.com/@kalakakissa",
           "hours": "Mon – Sat, 10 AM – 7 PM IST",
           "responseTime": "We reply within 1–2 working days"
         }
@@ -1411,6 +1427,176 @@
         "text07": "Log in",
         "text08": "Already have an account?",
         "text09": "Log in"
+      }
+    },
+    {
+      "key": "page-paintings-secondhand-hero",
+      "label": "Pre-loved Hero",
+      "content": {
+        "text01": "Explore",
+        "text02": "— pre-loved paintings",
+        "text03": "Every painting",
+        "text04": "deserves a",
+        "text05": "second kissa",
+        "text06": "Pre-loved paintings from collectors and art lovers, each one reviewed by our team before it is listed. Find a piece with a past — or pass one of yours on.",
+        "text07": "Reviewed before listing",
+        "text08": "Every piece is checked by our team first",
+        "text09": "Condition stated",
+        "text10": "Good, fair or restored — clearly marked",
+        "text11": "A second home",
+        "text12": "Art kept in circulation, at a fairer price",
+        "text13": "Browse pre-loved",
+        "text14": "Sell your painting",
+        "text15": "Pre-loved",
+        "image": "/admin-assets/original/painting-Dh7c5Afh.jpg"
+      }
+    },
+    {
+      "key": "page-paintings-secondhand-collection",
+      "label": "Pre-loved Collection",
+      "content": {
+        "text01": "Pre-loved paintings",
+        "text02": " pre-loved",
+        "text03": "Loved once,",
+        "text04": "ready to be ",
+        "text05": "loved again",
+        "text06": "Every piece here has had an owner before. Filter by style, search an artist or a place, and check the condition shown on each painting.",
+        "text07": "Search pre-loved paintings",
+        "text08": "Sort pre-loved paintings",
+        "text09": "Showing ",
+        "text10": " of ",
+        "text11": " pre-loved paintings",
+        "text12": "in ",
+        "text13": "Available only",
+        "text14": "Clear filters",
+        "text15": "An empty frame.",
+        "text16": "Nothing matches yet. Try another style or a different search.",
+        "text17": "Clear filters"
+      }
+    },
+    {
+      "key": "page-paintings-secondhand-empty",
+      "label": "Pre-loved Empty State",
+      "content": {
+        "text01": "No pre-loved paintings yet.",
+        "text02": "Pre-loved pieces appear here once our team has reviewed them. Have a painting that needs a new home? List it with us.",
+        "text03": "Sell your painting",
+        "text04": "See original paintings"
+      }
+    },
+    {
+      "key": "page-paintings-secondhand-teaser",
+      "label": "Pre-loved Teaser (on /paintings)",
+      "content": {
+        "text01": "Pre-loved paintings",
+        "text02": "available now",
+        "text03": "Looking for a painting with a past?",
+        "text04": "Pre-loved pieces from collectors, reviewed by our team — or list a painting of your own.",
+        "text05": "Explore pre-loved"
+      }
+    },
+    {
+      "key": "page-opportunities-book-artist",
+      "label": "Book an Artist (process)",
+      "content": {
+        "text01": "Book an artist",
+        "text02": "— learn from a master",
+        "text03": "Learn the craft",
+        "text04": "from ",
+        "text05": "the hands",
+        "text06": "Book a painter, potter or folk artist for a private class, a workshop for your group or a few weeks of lessons. Here is how a booking works.",
+        "text07": "Log in or sign up",
+        "text08": "Booking runs through your Kala Ka Kissa account, so you can track every request in one place.",
+        "text09": "Choose “Book an artist”",
+        "text10": "In your account, open Submit a Request and pick Book an artist.",
+        "text11": "Pick an art form & artist",
+        "text12": "Choose painting, craft or any discipline, then search artists by name, art form or city.",
+        "text13": "Share date, place & duration",
+        "text14": "Tell us when and where you want to learn — a single class, a weekend or a month — and what you hope to learn.",
+        "text15": "We review & confirm",
+        "text16": "Our team checks each booking with the artist. Follow its status (Pending → Approved) under My Requests.",
+        "text17": " that know it",
+        "text18": "artists you can learn from",
+        "text19": "You are logged in — the booking form opens with “Book an artist” already selected.",
+        "text20": "You will be asked to log in first, then brought straight to the booking form.",
+        "text21": "Book an artist",
+        "text22": "Log in to book",
+        "text23": "Meet the artists first"
+      }
+    },
+    {
+      "key": "page-collaborate-hero",
+      "label": "Collaborate Hero",
+      "content": {
+        "text01": "Collaborate",
+        "text02": "— with Kala Ka Kissa",
+        "text03": "Let’s make",
+        "text04": "something",
+        "text05": "together",
+        "text06": "Brands, galleries, hotels, schools and media — partner with India’s artists on products, spaces, events and stories that carry a real kissa.",
+        "text07": "Send a proposal",
+        "text08": "Ask us a question first",
+        "text09": "Brands",
+        "text10": "Products, packaging & campaigns",
+        "text11": "Venues",
+        "text12": "Shows, workshops & live art",
+        "text13": "Schools & CSR",
+        "text14": "Learning programmes",
+        "text15": "Artists × You",
+        "image": "/admin-assets/original/music-BMp06Awl.jpg"
+      }
+    },
+    {
+      "key": "page-collaborate-ways",
+      "label": "Ways to Collaborate",
+      "content": {
+        "text01": "Ways to collaborate",
+        "text02": "Pick a starting",
+        "text03": "point",
+        "text04": "Not sure which fits? Choose the closest one — every proposal is read by a person, and we shape the details together.",
+        "text05": "Brand partnerships",
+        "text06": "Artist-designed products, packaging, prints and limited editions that carry a real maker’s story.",
+        "text07": "Brand partnership proposal",
+        "text08": "Art for spaces",
+        "text09": "Murals, commissioned paintings and installations for hotels, cafés, offices and homes.",
+        "text10": "Art for a space",
+        "text11": "Exhibitions & events",
+        "text12": "Co-host a show, a live-art evening or a festival stage with artists from our community.",
+        "text13": "Exhibition / event collaboration",
+        "text14": "Corporate gifting",
+        "text15": "Handmade gifts and team workshops — painting, pottery or folk art — for your people and clients.",
+        "text16": "Corporate gifting / workshop",
+        "text17": "Content & media",
+        "text18": "Films, podcasts, features and campaigns told with and about the artists behind the work.",
+        "text19": "Content / media collaboration",
+        "text20": "Schools, NGOs & CSR",
+        "text21": "Learning programmes and community projects that bring traditional art to more hands.",
+        "text22": "Education / CSR programme",
+        "text23": "Propose this"
+      }
+    },
+    {
+      "key": "page-collaborate-process",
+      "label": "How Collaboration Works",
+      "content": {
+        "text01": "How it works",
+        "text02": "From first idea",
+        "text03": "to ",
+        "text04": "Send your proposal",
+        "text05": "Log in, open Submit a Request → Brand collaboration and tell us your brand or organisation, the idea and your website. You can name an artist you’d love to work with.",
+        "text06": "We read every pitch",
+        "text07": "A person from our team reviews it and may reach out with questions. Track its status under My Requests.",
+        "text08": "We match the artists",
+        "text09": "We bring in the right painters, craftspeople or performers and agree on scope, timeline and fees with everyone.",
+        "text10": "Create & launch together",
+        "text11": "The work gets made — and every piece is credited to the artist, with their kissa told alongside it.",
+        "text12": "finished work",
+        "text13": "Have an idea? We’d love to hear it.",
+        "text14": "The proposal form opens with “Brand collaboration” already selected.",
+        "text15": "Proposals are sent from your account — you’ll log in first and come straight back to the form. Prefer email? Write to us below.",
+        "text16": "Send a proposal",
+        "text17": "Log in to send a proposal",
+        "text18": "Quick enquiry, no login"
       }
     }
   ]

@@ -9,6 +9,14 @@ import artCategoryModel from '../models/artCategoryModel.js';
 import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import { validatePhone } from '../utils/kycValidation.js';
 import { imageInput, removeNewImages } from '../utils/formImages.js';
+import { applyConditionChoice } from '../utils/artworkCondition.js';
+
+// The "Condition" select (original or pre-owned) is stored inside additional_information.
+function withCondition(info, choice) {
+  const next = applyConditionChoice(info, choice);
+  if (!next) check.invalid('Invalid condition.');
+  return next;
+}
 export default function artProductController() {
   const model = artProductModel();
   const artists = artistProfileModel();
@@ -109,7 +117,7 @@ export default function artProductController() {
         const artistValue = check.text(submittedArtist, 'Artist', true);
         const artistId = artistValue ? check.recordId(artistValue) : null;
         if (artistId && !(await artists.findForDropdown(req.account.id, artistId))) check.invalid('Artist is not available.');
-        const info = check.jsonObject(req.body.additional_information, "Additional information (JSON object)");
+        const info = withCondition(check.jsonObject(req.body.additional_information, "Additional information (JSON object)"), req.body.condition);
         const kyc = req.account.id !== 1 ? await workflow.getVendorKyc(req.account.id) : null;
         const rawPhone = req.body.contactPhone !== undefined && String(req.body.contactPhone).trim()
           ? validatePhone(req.body.contactPhone, true)
@@ -211,7 +219,7 @@ export default function artProductController() {
         const artistValue = check.text(submittedArtist, 'Artist', true);
         const artistId = artistValue ? check.recordId(artistValue) : null;
         if (artistId && !(await artists.findForDropdown(req.account.id, artistId, previous.artist_id))) check.invalid('Artist is not available.');
-        const info = check.jsonObject(req.body.additional_information, "Additional information (JSON object)");
+        const info = withCondition(check.jsonObject(req.body.additional_information, "Additional information (JSON object)"), req.body.condition);
         const kyc = req.account.id !== 1 ? await workflow.getVendorKyc(req.account.id) : null;
         const prevPhone = previous.additional_information?.contactPhone || '';
         const rawPhone = req.body.contactPhone !== undefined && String(req.body.contactPhone).trim()

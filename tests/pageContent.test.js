@@ -6,7 +6,7 @@ import { defaultSections, mergeSections, pageDefinition } from '../utils/pageDef
 import mediaModel from '../models/mediaModel.js';
 
 test('every page in the sidebar resolves to existing content sections', () => {
-  assert.equal(websitePages.length, 14);
+  assert.equal(websitePages.length, 15); // incl. Collaborate
   for (const page of websitePages) {
     const definition = pageDefinition(page.key);
     assert.ok(definition.sectionKeys.length, page.key);

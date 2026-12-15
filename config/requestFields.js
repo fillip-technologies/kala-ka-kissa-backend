@@ -16,7 +16,7 @@ export const defaultRequestTypes = [
   },
   {
     code: 'second-hand',
-    name: 'Sell second-hand artwork',
+    name: 'Sell a pre-loved artwork',
     kind: 'SECOND_HAND',
     description: 'Submit a pre-owned painting or craft for review.',
   },

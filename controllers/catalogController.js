@@ -9,6 +9,7 @@ import {
   craftData,
   storyData,
 } from '../utils/catalogPresentation.js';
+import * as check from '../utils/catalogValidation.js';
 import commerceSettingsModel, { vendorPricing } from '../models/commerceSettingsModel.js';
 import { priceBreakdown, rupees } from '../utils/commercePricing.js';
 function sellingRow(row, settings) {
@@ -29,11 +30,17 @@ export default function catalogController() {
   return {
     async paintings(req, res, next) {
       try {
+        // Optional ?condition=pre-loved (alias: secondhand) for pre-owned only, or ?condition=original
+        const choice = req.query.condition === undefined
+          ? 'all'
+          : check.choice(req.query.condition, 'condition', ['all', 'pre-loved', 'secondhand', 'original']);
+        const filter = choice === 'pre-loved' ? 'secondhand' : choice;
         const rows = await paintings.listPublished();
         const settings = await commerceSettingsModel().get();
-        return res.json({
-          data: rows.map((row) => paintingData(sellingRow(row, settings))),
-        });
+        const data = rows
+          .map((row) => paintingData(sellingRow(row, settings)))
+          .filter((p) => filter === 'all' || p.secondHand === (filter === 'secondhand'));
+        return res.json({ data });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
         return next(error);
