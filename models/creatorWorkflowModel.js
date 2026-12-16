@@ -79,6 +79,10 @@ async function mutateState(updater) {
 
 export default function creatorWorkflowModel() {
   return {
+    // Internal model snapshot. Dashboard responses expose summary fields only.
+    async dashboardState() {
+      return readState();
+    },
     async getUserPhone(userId) {
       const state = await readState();
       return state.userPhones[String(userId)] || '';
@@ -149,6 +153,7 @@ export default function creatorWorkflowModel() {
           status: 'PENDING',
           adminNote: '',
           createdAt: prev.createdAt || now,
+          submittedAt: now,
           updatedAt: now,
         };
         state.vendorKyc[key] = next;
@@ -187,6 +192,7 @@ export default function creatorWorkflowModel() {
           status,
           adminNote,
           reviewedBy: reviewerId,
+          reviewedAt: now,
           updatedAt: now,
         };
         state.vendorKyc[key] = updated;
@@ -564,6 +570,51 @@ export default function creatorWorkflowModel() {
         };
         state.creatorSubmissions[idx] = updated;
         return updated;
+      });
+    },
+
+    // Keep linked vendor KYC & profile-switch state in sync when User Approval changes status
+    async syncVendorKycByUserId(userId, status, reviewerId, adminNote = '') {
+      if (!['APPROVED', 'REJECTED', 'PENDING'].includes(status)) return null;
+      return mutateState(async (state, tx) => {
+        const user = await tx.user.findUnique({ where: { id: Number(userId) } });
+        const userEmail = String(user?.email || '').trim().toLowerCase();
+        const now = new Date().toISOString();
+        let synced = null;
+
+        for (const [key, entry] of Object.entries(state.vendorKyc || {})) {
+          const matchesId = Number(entry?.linkedUserId) === Number(userId);
+          const matchesEmail =
+            Boolean(userEmail) && String(entry?.email || '').trim().toLowerCase() === userEmail;
+          if (!matchesId && !matchesEmail) continue;
+
+          const nextKyc = {
+            ...entry,
+            ...(matchesEmail && !entry.linkedUserId ? { linkedUserId: Number(userId) } : {}),
+            updatedAt: now,
+          };
+          // Only overwrite KYC status when KYC has actually been submitted (or re-opened)
+          if (status !== 'PENDING' && entry.status && entry.status !== 'NOT_SUBMITTED') {
+            nextKyc.status = status;
+            nextKyc.adminNote = adminNote || '';
+            nextKyc.reviewedBy = reviewerId;
+            nextKyc.reviewedAt = now;
+          }
+          state.vendorKyc[key] = nextKyc;
+          synced = nextKyc;
+        }
+
+        const roleReq = state.roleRequests?.[String(userId)];
+        if (roleReq && status !== 'PENDING' && roleReq.status === 'PENDING') {
+          state.roleRequests[String(userId)] = {
+            ...roleReq,
+            status,
+            adminNote: adminNote || '',
+            reviewedBy: reviewerId,
+            updatedAt: now,
+          };
+        }
+        return synced;
       });
     },
   };

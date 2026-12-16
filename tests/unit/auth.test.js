@@ -5,9 +5,22 @@ import jwt from 'jsonwebtoken';
 import { mockModel, invoke, success } from '../helpers/controllerTest.js';
 
 const users = {},
-  admins = {};
+  admins = {
+    findByEmail: async () => null,
+    findByUsername: async () => null,
+    nextVendorUsername: async (base) => base,
+    create: async (data) => ({ id: 8, ...data }),
+  };
 mockModel('userModel', users);
 mockModel('adminModel', admins);
+mockModel('creatorWorkflowModel', {
+  getAllUserPhones: async () => ({}),
+  getUserPhone: async () => '',
+  getVendorKyc: async () => null,
+  ensurePendingVendorKyc: async () => ({}),
+  listVendorKycs: async () => [],
+  syncVendorKycByUserId: async () => null,
+});
 const { default: authController } = await import('../../controllers/authController.js');
 const { default: adminAuthController } =
   await import('../../controllers/adminAuthController.js');
@@ -30,6 +43,9 @@ test('authController: buyer registration auto-approves and never returns passwor
   assert.equal(body.user.password, undefined);
 });
 test('authController: artist and organiser registration remain pending', async () => {
+  admins.findByEmail = async () => null;
+  admins.findByUsername = async () => null;
+  admins.create = async (data) => ({ id: 8, ...data });
   for (const role of ['artist', 'organiser']) {
     users.create = mock.fn(async (data) => ({ id: 5, ...data }));
     const body = success(

@@ -11,12 +11,17 @@ import {
 } from '../utils/catalogPresentation.js';
 import * as check from '../utils/catalogValidation.js';
 import commerceSettingsModel, { vendorPricing } from '../models/commerceSettingsModel.js';
-import { priceBreakdown, rupees } from '../utils/commercePricing.js';
-function sellingRow(row, settings) {
+import {
+  priceBreakdown,
+  productCommissionCategory,
+  rupees,
+} from '../utils/commercePricing.js';
+function sellingRow(row, settings, type = 'art') {
+  const categoryKey = productCommissionCategory(type, row);
   return {
     ...row,
     price: rupees(
-      priceBreakdown(row.price.toString(), vendorPricing(settings.pricing, row.vender_id))
+      priceBreakdown(row.price.toString(), vendorPricing(settings.pricing, row.vender_id, categoryKey))
         .selling,
     ),
     stock: Math.max(0, row.stock - (row.reserved_stock || 0)),
@@ -38,7 +43,7 @@ export default function catalogController() {
         const rows = await paintings.listPublished();
         const settings = await commerceSettingsModel().get();
         const data = rows
-          .map((row) => paintingData(sellingRow(row, settings)))
+          .map((row) => paintingData(sellingRow(row, settings, 'art')))
           .filter((p) => filter === 'all' || p.secondHand === (filter === 'secondhand'));
         return res.json({ data });
       } catch (error) {
@@ -59,7 +64,7 @@ export default function catalogController() {
             message: 'Record not found',
           });
         return res.json({
-          data: paintingData(sellingRow(row, await commerceSettingsModel().get())),
+          data: paintingData(sellingRow(row, await commerceSettingsModel().get(), 'art')),
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
@@ -71,7 +76,7 @@ export default function catalogController() {
         const rows = await crafts.listPublished();
         const settings = await commerceSettingsModel().get();
         return res.json({
-          data: rows.map((row) => craftData(sellingRow(row, settings))),
+          data: rows.map((row) => craftData(sellingRow(row, settings, 'craft'))),
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
@@ -91,7 +96,7 @@ export default function catalogController() {
             message: 'Record not found',
           });
         return res.json({
-          data: craftData(sellingRow(row, await commerceSettingsModel().get())),
+          data: craftData(sellingRow(row, await commerceSettingsModel().get(), 'craft')),
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.

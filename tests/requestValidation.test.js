@@ -9,7 +9,14 @@ const base = {
   categoryKind: 'painting',
   categoryId: 1,
 };
-const sale = { ...base, price: '4000', condition: 'NEW', images: [image] };
+const sale = {
+  ...base,
+  price: '4000',
+  condition: 'NEW',
+  material: 'Acrylic on canvas',
+  size: '24 x 36 in',
+  images: [image],
+};
 
 test('request types: explicit valid fields, no role/status mass assignment', () => {
   assert.deepEqual(

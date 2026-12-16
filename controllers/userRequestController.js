@@ -3,13 +3,14 @@ import { requestFilters, requestListingInput } from '../utils/requestValidation.
 import * as check from '../utils/siteValidation.js';
 import { saveImage } from '../utils/images.js';
 import { removeNewImages } from '../utils/formImages.js';
+import { displayReference } from '../utils/dashboard.js';
 
 // Internal retry hashes/keys never need to be returned to a browser.
 function responseRow(row) {
   const { requestHash: ignoredHash, clientKey: ignoredKey, ...data } = row;
   void ignoredHash;
   void ignoredKey;
-  return data;
+  return { ...data, displayReference: displayReference('REQ', row.id, row.reference) };
 }
 export default function userRequestController() {
   const model = userRequestModel();

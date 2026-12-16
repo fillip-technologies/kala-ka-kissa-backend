@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { db } from '../config/db.js';
 import { customerOrder, lockedProduct } from './orderModel.js';
 import { nextSequence } from '../utils/sequence.js';
-import { paise, rupees } from '../utils/commercePricing.js';
+import commerceSettingsModel, { vendorPricing } from './commerceSettingsModel.js';
+import { defaultPricing, paise, priceBreakdown, rupees } from '../utils/commercePricing.js';
 import { eventAvailable } from '../utils/eventBooking.js';
 
 const problem = (status, message) => Object.assign(new Error(message), { status });
@@ -23,7 +24,14 @@ export default function eventBookingModel() {
         }
         const event = await lockedProduct(tx, 'event', eventId);
         if (!eventAvailable(event)) throw problem(409, 'Event booking is closed or the event has ended');
-        const unit = paise(event.ticketPrice);
+        const baseUnit = paise(event.ticketPrice);
+        const settings = await commerceSettingsModel().get();
+        const pricingRules =
+          event.type === 'workshop' && baseUnit > 0
+            ? vendorPricing(settings.pricing, 1, 'paidWorkshop')
+            : defaultPricing;
+        const breakdown = priceBreakdown(String(event.ticketPrice), pricingRules);
+        const unit = breakdown.selling;
         if (unit !== paise(expectedPrice)) throw problem(409, 'Ticket price changed. Reload the event before booking.');
         if (event.stock - event.reserved_stock < quantity) throw problem(409, 'Not enough seats available');
         const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
@@ -49,14 +57,22 @@ export default function eventBookingModel() {
             payment_status: free ? 'SUCCESS' : 'PENDING',
             ...(free ? { paymnet_method: 'FREE_EVENT' } : { expires_at: new Date(Date.now() + 30 * 60000) }),
             address_snapshot: { full_name: user.name, mobile },
-            pricing_snapshot: { kind: 'EVENT_BOOKING', event: snapshot, ticketPrice: rupees(unit), quantity },
-            subtotal: rupees(total), total_amount: rupees(total), shipping_charge: '0.00', vendor_amount: rupees(total),
+            pricing_snapshot: {
+              kind: 'EVENT_BOOKING',
+              event: snapshot,
+              ticketPrice: rupees(unit),
+              baseTicketPrice: rupees(breakdown.entered),
+              commission: rupees(breakdown.commission * quantity),
+              commissionGst: rupees(breakdown.gstPayable * quantity),
+              quantity,
+            },
+            subtotal: rupees(total), total_amount: rupees(total), shipping_charge: '0.00', vendor_amount: rupees(breakdown.vendorPayable * quantity),
             items: { create: [{
               vendor_id: 1, product_type: 'event', product_id: eventId,
               title: event.title, sku: 'EVENT-' + eventId, image: event.cover,
-              quantity, entered_price: rupees(unit), selling_price: rupees(unit),
-              commission: '0.00', commission_gst: '0.00', vendor_payable: rupees(unit),
-              status: free ? 'CONFIRMED' : 'PENDING_PAYMENT', pricing: { event: snapshot, taxInclusive: true },
+              quantity, entered_price: rupees(breakdown.entered), selling_price: rupees(unit),
+              commission: rupees(breakdown.commission * quantity), commission_gst: rupees(breakdown.gstPayable * quantity), vendor_payable: rupees(breakdown.vendorPayable * quantity),
+              status: free ? 'CONFIRMED' : 'PENDING_PAYMENT', pricing: { event: snapshot, breakdown, taxInclusive: true },
             }] },
           }, include: { items: true, payments: true },
         });

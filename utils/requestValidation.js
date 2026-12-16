@@ -1,6 +1,6 @@
 // Explicit request fields; no arbitrary body JSON is written into the database.
 import * as check from './siteValidation.js';
-import { paise } from './commercePricing.js';
+import { paise, rupees } from './commercePricing.js';
 import { reportRange } from './commerceDates.js';
 import { requestKinds, requestStatuses } from '../config/requestFields.js';
 import { validatePhone } from './kycValidation.js';
@@ -82,18 +82,28 @@ export function requestInput(body, kind, today = reportRange({ period: 'today' }
     const scheduledDate = check.date(body.scheduledDate, 'scheduledDate');
     if (scheduledDate < today)
       check.invalid('Booking date must be today or later (India time)');
+    const budget =
+      body.price !== undefined && String(body.price).trim() !== ''
+        ? rupees(paise(String(body.price).trim()))
+        : '';
     data.payload = {
       consent: true,
       scheduledDate,
       location: check.text(body.location, 'location', 2, 500),
       duration: check.text(body.duration, 'duration', 2, 191),
+      ...(budget ? { price: budget } : {}),
     };
   } else if (kind === 'COLLABORATION') {
+    const budget =
+      body.price !== undefined && String(body.price).trim() !== ''
+        ? rupees(paise(String(body.price).trim()))
+        : '';
     data.payload = {
       consent: true,
       brandName: check.text(body.brandName, 'brandName', 2, 191),
       proposal: check.text(body.proposal, 'proposal', 10, 5000),
       website: body.website ? check.url(body.website, 'website') : '',
+      ...(budget ? { price: budget } : {}),
     };
   } else if (kind !== 'OTHER') check.invalid('Unsupported request kind');
   return data;

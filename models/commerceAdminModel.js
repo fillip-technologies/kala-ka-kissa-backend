@@ -27,13 +27,19 @@ export default function commerceAdminModel() {
       });
     },
 
-    async orders(account, range, page, requested, status) {
+    async orders(account, range, page, requested, status, orderId = null, queue = '') {
       const vendor = vendorScope(account, requested);
 
       const where = {
-        order_date: { gte: range.start, lt: range.end },
+        ...(!queue ? { order_date: { gte: range.start, lt: range.end } } : {}),
         ...(vendor ? { items: { some: { vendor_id: vendor } } } : {}),
         ...(status ? { order_status: status } : {}),
+        ...(orderId ? { id: orderId } : {}),
+        ...(queue === 'unpaid' ? { order_status: 'PENDING_PAYMENT', payment_status: 'PENDING' } : {}),
+        ...(queue === 'fulfillment' ? { payment_status: 'SUCCESS', inventory_state: 'COMMITTED',
+          order_status: { in: ['CONFIRMED', 'PROCESSING', 'PARTIALLY_SHIPPED', 'SHIPPED', 'PARTIALLY_DELIVERED'] }, items: { some: {
+          ...(vendor ? { vendor_id: vendor } : {}), product_type: { not: 'event' }, status: { in: ['CONFIRMED', 'PROCESSING'] },
+        } } } : {}),
       };
 
       const [rows, total] = await Promise.all([

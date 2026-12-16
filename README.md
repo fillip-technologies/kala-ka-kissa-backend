@@ -1,5 +1,11 @@
 # Kala Ka Kissa — independent backend + admin panel
 
+**Dashboard update (16 Dec 2026):** [Datewise dashboard guide](./DASHBOARD_GUIDE.md) — activity, pending work, serial references, vendor scope and verification commands.
+
+**Current checkout (16 Dec 2026):** the maintained website and admin React source are in the sibling `../kala-ka-kissa` folder. Run this API with `npm run dev`, then run `npm run dev` in that frontend folder and open **http://localhost:5173/admin/**. The optional `npx vite` admin entry on port 5174 reuses that same source and requires the sibling checkout. Port 3000 serves the API only. Some older standalone setup instructions below refer to the former layout.
+
+Blank-page fixes and current verification: [PAGE_CHECK_REPORT.md](./PAGE_CHECK_REPORT.md). Run `npm run test:pages` for the disposable-database browser regression (local MySQL, sibling frontend dependencies and Chrome required).
+
 **New customer requests (14 Dec 2026):** selling, second-hand, artist booking, collaboration, dynamic types and per-submission reviews. [Frontend/API handover](./USER_REQUESTS_API_GUIDE.md). Backend admin sidebar: Customer Requests & Types.
 
 Backend/admin ab standalone project hai. Public website separate `D:\kala-ka-kissa-main` mein hai. This folder has its own `package.json`, `package-lock.json`, `node_modules`, `.env`, Prisma schema/migrations, Express API, React admin UI and tests. Public website source is not required to run backend unit tests or build admin.

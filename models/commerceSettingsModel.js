@@ -1,5 +1,11 @@
 import { db } from '../config/db.js';
-import { defaultPricing, rate, paise } from '../utils/commercePricing.js';
+import {
+  COMMISSION_CATEGORY_DEFAULTS,
+  commissionCategoryRate,
+  defaultPricing,
+  rate,
+  paise,
+} from '../utils/commercePricing.js';
 import { encryptSecrets, decryptSecrets } from '../utils/commerceSecrets.js';
 import { courierNames, courierCredentialFields } from '../utils/courierService.js';
 
@@ -24,18 +30,37 @@ export const defaultDelivery = {
 const invalid = (message) => {
   throw Object.assign(new Error(message), { status: 422 });
 };
-export function vendorPricing(pricing, vendorId) {
+export function vendorPricing(pricing, vendorId, categoryKey = '') {
   const merged = {
     ...defaultPricing,
     ...pricing,
-    ...(pricing.vendorOverrides?.[String(vendorId)] || {}),
+    ...(pricing?.vendorOverrides?.[String(vendorId)] || {}),
   };
-  return Object.fromEntries(Object.keys(defaultPricing).map((key) => [key, merged[key]]));
+  const base = Object.fromEntries(Object.keys(defaultPricing).map((key) => [key, merged[key]]));
+  if (categoryKey) {
+    base.commissionPercent = commissionCategoryRate(merged, categoryKey);
+  }
+  return base;
+}
+
+function validateCategoryCommissions(categoryCommissions) {
+  if (!categoryCommissions || typeof categoryCommissions !== 'object' || Array.isArray(categoryCommissions)) {
+    invalid('Invalid category commissions');
+  }
+  for (const [key, val] of Object.entries(categoryCommissions)) {
+    if (!Object.prototype.hasOwnProperty.call(COMMISSION_CATEGORY_DEFAULTS, key)) {
+      invalid('Invalid commission category: ' + key);
+    }
+    rate(val, key + ' commission');
+  }
 }
 
 function validatePricing(value) {
   for (const name of ['commissionPercent', 'productGstPercent', 'commissionGstPercent'])
     rate(value[name], name);
+  if (value.categoryCommissions !== undefined) {
+    validateCategoryCommissions(value.categoryCommissions);
+  }
   if (!['commission', 'product_and_commission'].includes(value.taxScope))
     invalid('Invalid GST calculation case');
   for (const name of ['enteredIncludesGst', 'showCommissionToVendor', 'showGstToVendor'])
@@ -210,7 +235,15 @@ export default function commerceSettingsModel() {
         ...(settings.delivery || defaultDelivery),
         couriers: safeCouriers,
       };
-      return { pricing: settings.pricing, delivery: safeDelivery, gateways };
+      const safePricing = {
+        ...defaultPricing,
+        ...(settings.pricing || {}),
+        categoryCommissions: {
+          ...COMMISSION_CATEGORY_DEFAULTS,
+          ...(settings.pricing?.categoryCommissions || {}),
+        },
+      };
+      return { pricing: safePricing, delivery: safeDelivery, gateways };
     },
   };
 }

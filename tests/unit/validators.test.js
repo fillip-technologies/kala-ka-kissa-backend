@@ -41,7 +41,7 @@ test('pricing distributions conserve every paise across many rates and two-decim
         )) {
           assert.equal(
             row.customerTotal,
-            row.vendorPayable + row.commission + row.commissionGst + row.shipping,
+            row.vendorPayable + row.commission + (row.gstPayable ?? row.commissionGst) + row.shipping,
           );
           for (const field of ['selling', 'commission', 'commissionGst', 'vendorPayable'])
             assert.ok(Number.isSafeInteger(row[field]));

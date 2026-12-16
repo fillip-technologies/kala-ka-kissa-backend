@@ -1,7 +1,12 @@
 import { createHash } from 'node:crypto';
 import { db } from '../config/db.js';
 import { nextSequence } from '../utils/sequence.js';
-import { defaultPricing, priceBreakdown, rupees } from '../utils/commercePricing.js';
+import {
+  defaultPricing,
+  priceBreakdown,
+  productCommissionCategory,
+  rupees,
+} from '../utils/commercePricing.js';
 import { defaultDelivery, vendorPricing } from './commerceSettingsModel.js';
 import { checkDelivery } from './deliveryModel.js';
 import { lookupCourierQuote } from '../utils/courierService.js';
@@ -70,9 +75,10 @@ async function buildQuote(transaction, cart, pincode, lock, courierResult = null
     const available = row.stock - row.reserved_stock;
     if (entry.quantity > available)
       fail(row.product_name + ': only ' + available + ' available');
+    const categoryKey = productCommissionCategory(entry.type === 'painting' ? 'art' : 'craft', row);
     const pricing = priceBreakdown(
       row.price.toString(),
-      vendorPricing(settings.pricing, row.vender_id),
+      vendorPricing(settings.pricing, row.vender_id, categoryKey),
     );
     items.push({
       ...entry,

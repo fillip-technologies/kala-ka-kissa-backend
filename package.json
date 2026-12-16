@@ -27,7 +27,9 @@
     "test:startup": "node scripts/smoke-startup.mjs",
     "contract:pack": "npm pack ./shared --pack-destination ./outputs",
     "test:requests": "node tests/userRequests.integration.js",
-    "test:events": "node tests/eventBookings.integration.js"
+    "test:events": "node tests/eventBookings.integration.js",
+    "test:pages": "node tests/adminPages.integration.js",
+    "test:dashboard": "node tests/dashboard.integration.js"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

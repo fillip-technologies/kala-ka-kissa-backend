@@ -57,7 +57,7 @@ beforeEach(() => {
             : action === 'updateMany'
               ? { count: 1 }
               : action === 'aggregate'
-                ? { _sum: { amount: 0 } }
+                ? { _sum: { amount: 0 }, _max: { id: 0 } }
                 : { id: 9, ...args?.data },
       );
   }

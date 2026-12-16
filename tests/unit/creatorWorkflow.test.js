@@ -38,6 +38,7 @@ const workflowMock = {
   submitVendorKyc: async (id, kyc) => ({ adminId: id, ...kyc, status: 'PENDING' }),
   listVendorKycs: async () => [],
   reviewVendorKyc: async (id, status) => ({ adminId: id, status }),
+  syncVendorKycByUserId: async (userId, status) => ({ linkedUserId: userId, status }),
   markVendorProfilePending: async () => {},
   clearVendorProfilePending: async () => {},
   trackVendorSiteRecord: async () => {},
@@ -70,6 +71,31 @@ mockModel('adminModel', {
   findByEmail: async () => ({ id: 8, username: 'buyer_vendor', email: 'b@test.com' }),
   findByUsername: async () => null,
 });
+const podcastMock = {
+  create: async (data) => ({ id: 12, ...data }),
+  findById: async (id) => ({ id, title: 'Sample' }),
+};
+const artistProfileMock = {
+  listPublished: async () => [
+    { id: 1, artist_name: 'Published Artist', socials: {}, achievements: [] },
+    { id: 99, artist_name: 'Pending Vendor Artist', socials: {}, achievements: [] },
+  ],
+  ownProfiles: async () => [{ id: 10, vender_id: 2, artist_name: 'Vendor Artist' }],
+  findForDropdown: async () => ({ id: 10 }),
+};
+let artSaveCapture = null;
+const artProductMock = {
+  findDuplicateSku: async () => null,
+  createForAccount: async (_accId, data) => {
+    if (artSaveCapture) artSaveCapture(data);
+    return { id: 50, ...data };
+  },
+};
+const artCategoryMock = { findForDropdown: async () => ({ id: 1 }) };
+mockModel('podcastModel', podcastMock);
+mockModel('artistProfileModel', artistProfileMock);
+mockModel('artProductModel', artProductMock);
+mockModel('artCategoryModel', artCategoryMock);
 
 unitDb.artistProfile = {
   findFirst: async () => ({ id: 1, artist_name: 'Aarav Mehta' }),
@@ -115,7 +141,7 @@ test('authController.savePhone & requestRoleSwitch validate KYC details cleanly'
   assert.equal(okRes.body.request.requestedRole, 'organiser');
 });
 
-test('creatorController blocks buyers with 403 and accepts approved artist/organiser submissions', async () => {
+test('creatorController: blocks buyers with 403 and accepts approved artist/organiser submissions', async () => {
   const { default: creatorController } = await import('../../controllers/creatorController.js');
   const ctrl = creatorController();
 
@@ -150,13 +176,11 @@ test('creatorController blocks buyers with 403 and accepts approved artist/organ
 
 test('podcastController forces vendor creation inactive and checks ownership on edit', async () => {
   let createdData = null;
-  mockModel('podcastModel', {
-    create: async (data) => {
-      createdData = data;
-      return { id: 12, ...data };
-    },
-    findById: async (id) => ({ id, title: 'Sample' }),
-  });
+  podcastMock.create = async (data) => {
+    createdData = data;
+    return { id: 12, ...data };
+  };
+  podcastMock.findById = async (id) => ({ id, title: 'Sample' });
 
   const { default: podcastController } = await import('../../controllers/podcastController.js?vendor-check');
   const ctrl = podcastController();
@@ -191,12 +215,10 @@ test('podcastController forces vendor creation inactive and checks ownership on 
 });
 
 test('catalogController.artists filters out pending vendor artist profiles', async () => {
-  mockModel('artistProfileModel', {
-    listPublished: async () => [
-      { id: 1, artist_name: 'Published Artist', socials: {}, achievements: [] },
-      { id: 99, artist_name: 'Pending Vendor Artist', socials: {}, achievements: [] },
-    ],
-  });
+  artistProfileMock.listPublished = async () => [
+    { id: 1, artist_name: 'Published Artist', socials: {}, achievements: [] },
+    { id: 99, artist_name: 'Pending Vendor Artist', socials: {}, achievements: [] },
+  ];
 
   const { default: catalogController } = await import('../../controllers/catalogController.js?artist-filter');
   const ctrl = catalogController();
@@ -204,7 +226,7 @@ test('catalogController.artists filters out pending vendor artist profiles', asy
   const res = await invoke(ctrl.artists, { method: 'GET', account: null });
   assert.equal(res.status, 200);
   assert.equal(res.body.data.length, 1);
-  assert.equal(res.body.data[0].artist_name, 'Published Artist');
+  assert.equal(res.body.data[0].name, 'Published Artist');
 });
 
 test('deliveryModel calculates courier rate dynamically and artProduct forces vendor pending status', async () => {
@@ -223,18 +245,9 @@ test('deliveryModel calculates courier rate dynamically and artProduct forces ve
   assert.match(result.courierName, /Shiprocket/);
 
   let savedArt = null;
-  mockModel('artProductModel', {
-    findDuplicateSku: async () => null,
-    createForAccount: async (_accId, data) => {
-      savedArt = data;
-      return { id: 50, ...data };
-    },
-  });
-  mockModel('artCategoryModel', { findForDropdown: async () => ({ id: 1 }) });
-  mockModel('artistProfileModel', {
-    ownProfiles: async () => [{ id: 10, vender_id: 2, artist_name: 'Vendor Artist' }],
-    findForDropdown: async () => ({ id: 10 }),
-  });
+  artSaveCapture = (data) => {
+    savedArt = data;
+  };
 
   const { default: artProductController } = await import('../../controllers/artProductController.js?approval-check');
   const artCtrl = artProductController();
@@ -262,4 +275,64 @@ test('deliveryModel calculates courier rate dynamically and artProduct forces ve
   assert.equal(artRes.status, 201);
   assert.equal(savedArt?.status, false);
   assert.equal(savedArt?.additional_information?.contactPhone, '9876543210');
+});
+
+test('category commissions resolve dynamic rates, classify products, and calculate service previews', async () => {
+  const {
+    COMMISSION_CATEGORY_DEFAULTS,
+    commissionCategoryRate,
+    productCommissionCategory,
+    priceBreakdown,
+  } = await import('../../utils/commercePricing.js');
+  const { vendorPricing } = await import('../../models/commerceSettingsModel.js');
+
+  assert.deepEqual(COMMISSION_CATEGORY_DEFAULTS, {
+    originalPainting: 10,
+    secondHandPainting: 8,
+    handmadeCraft: 10,
+    artistBooking: 10,
+    paidWorkshop: 10,
+    brandCollaboration: 15,
+  });
+
+  // Global 0% without configured category overrides preserves existing zero-commission behavior
+  assert.equal(commissionCategoryRate({ commissionPercent: 0 }, 'paidWorkshop'), 0);
+  // Active store commission enables defaults per category
+  assert.equal(commissionCategoryRate({ commissionPercent: 10 }, 'originalPainting'), 10);
+  assert.equal(commissionCategoryRate({ commissionPercent: 10 }, 'secondHandPainting'), 8);
+  assert.equal(commissionCategoryRate({ commissionPercent: 10 }, 'handmadeCraft'), 10);
+  assert.equal(commissionCategoryRate({ commissionPercent: 10 }, 'artistBooking'), 10);
+  assert.equal(commissionCategoryRate({ commissionPercent: 10 }, 'paidWorkshop'), 10);
+  assert.equal(commissionCategoryRate({ commissionPercent: 10 }, 'brandCollaboration'), 15);
+
+  assert.equal(productCommissionCategory('craft', { product_name: 'Pottery' }), 'handmadeCraft');
+  assert.equal(
+    productCommissionCategory('art', { authenticity: 'Pre-owned verified submission' }),
+    'secondHandPainting',
+  );
+  assert.equal(
+    productCommissionCategory('art', { authenticity: 'Original' }),
+    'originalPainting',
+  );
+
+  const pricingRules = vendorPricing(
+    {
+      commissionPercent: 10,
+      productGstPercent: 5,
+      commissionGstPercent: 10,
+      enteredIncludesGst: false,
+      taxScope: 'product_and_commission',
+      categoryCommissions: {
+        ...COMMISSION_CATEGORY_DEFAULTS,
+        brandCollaboration: 15,
+      },
+    },
+    1,
+    'brandCollaboration',
+  );
+  assert.equal(pricingRules.commissionPercent, 15);
+  const breakdown = priceBreakdown('1000', pricingRules);
+  assert.equal(breakdown.commission, 15000);
+  assert.equal(breakdown.subtotal, 115000);
+  assert.equal(breakdown.vendorPayable, 100000);
 });

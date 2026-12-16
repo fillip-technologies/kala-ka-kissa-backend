@@ -16,13 +16,28 @@ export default function userController() {
         } = paging(req);
         const total = await model.countByStatus(status);
         const page = Math.min(requestedPage, Math.max(1, Math.ceil(total / take)));
-        const [rows, phones] = await Promise.all([
+        const workflow = creatorWorkflowModel();
+        const [rows, phones, kycs] = await Promise.all([
           model.listByStatus(status, page, take),
-          creatorWorkflowModel().getAllUserPhones(),
+          workflow.getAllUserPhones ? workflow.getAllUserPhones() : {},
+          workflow.listVendorKycs ? workflow.listVendorKycs() : [],
         ]);
+        const kycByUserId = {};
+        const kycByEmail = {};
+        for (const kyc of kycs) {
+          if (kyc.linkedUserId) kycByUserId[String(kyc.linkedUserId)] = kyc;
+          if (kyc.email) kycByEmail[String(kyc.email).trim().toLowerCase()] = kyc;
+        }
         return res.json({
           title: 'Users',
-          rows: rows.map((row) => ({ ...row, phone: phones[String(row.id)] || '' })),
+          rows: rows.map((row) => ({
+            ...row,
+            phone: phones[String(row.id)] || kycByUserId[String(row.id)]?.phone || kycByEmail[String(row.email || '').trim().toLowerCase()]?.phone || '',
+            kyc:
+              kycByUserId[String(row.id)] ||
+              kycByEmail[String(row.email || '').trim().toLowerCase()] ||
+              null,
+          })),
           page,
           total,
           status: req.query.status || ''
@@ -39,8 +54,17 @@ export default function userController() {
           message: 'Invalid input'
         });
         await model.changeStatus(id, req.body.status);
+        const workflow = creatorWorkflowModel();
+        if (workflow.syncVendorKycByUserId) {
+          await workflow.syncVendorKycByUserId(
+            id,
+            req.body.status,
+            req.account.id,
+            req.body.adminNote || '',
+          );
+        }
         return res.json({
-          message: 'User status updated'
+          message: 'User status updated and KYC verification synced'
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.

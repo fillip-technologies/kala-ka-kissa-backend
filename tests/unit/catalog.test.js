@@ -21,6 +21,13 @@ mockModel(
   { get: async () => ({ pricing: { ...defaultPricing, commissionPercent: 10 } }) },
   { vendorPricing },
 );
+mockModel('creatorWorkflowModel', {
+  getAllVendorKycs: async () => ({}),
+  getVendorKyc: async () => null,
+  getVendorState: async () => ({ artistProfiles: [], podcasts: {}, events: {} }),
+  markVendorProfilePending: async () => {},
+  clearVendorProfilePending: async () => {},
+});
 const images = {
   imageInput: mock.fn(
     async (req, name, previous) => previous?.[name] || '/test/' + name + '.jpg',

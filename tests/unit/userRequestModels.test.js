@@ -1,6 +1,13 @@
 import test, { mock, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { unitDb as db } from '../helpers/controllerTest.js';
+import { unitDb as db, mockModel } from '../helpers/controllerTest.js';
+
+mockModel('creatorWorkflowModel', {
+  getVendorState: async () => ({ artistProfiles: [], podcasts: {}, events: {} }),
+  getAllUserPhones: async () => ({}),
+  getUserPhone: async () => '+919876543210',
+});
+
 const types = (await import('../../models/requestTypeModel.js')).default();
 const requests = (await import('../../models/userRequestModel.js')).default();
 const type = { id: 2, code: 'sell', name: 'Sell', kind: 'SELL', active: true };
@@ -12,6 +19,8 @@ const body = {
   categoryId: 1,
   price: '4000',
   condition: 'NEW',
+  material: 'Acrylic on canvas',
+  size: '24 x 36 in',
   images: ['/uploads/11111111-1111-4111-8111-111111111111.jpg'],
 };
 let saved;
@@ -25,20 +34,23 @@ beforeEach(() => {
     'artProduct',
     'craftProduct',
     'commerceEntry',
+    'siteSection',
     'user',
   ]) {
     db[name] = {};
-    for (const method of ['findMany', 'findFirst', 'findUnique', 'create', 'update', 'count'])
+    for (const method of ['findMany', 'findFirst', 'findUnique', 'create', 'update', 'upsert', 'count', 'aggregate'])
       db[name][method] = mock.fn(async (args) =>
         method === 'findMany'
           ? []
           : method === 'count'
             ? 0
-            : method === 'create'
-              ? { id: 11, ...args?.data }
-              : method === 'update'
-                ? { id: 11, ...args?.data }
-                : null,
+            : method === 'aggregate'
+              ? { _max: { id: 0 } }
+              : method === 'create' || method === 'upsert'
+                ? { id: 11, ...(args?.create || args?.data) }
+                : method === 'update'
+                  ? { id: 11, ...args?.data }
+                  : null,
       );
   }
   db.$queryRaw = mock.fn(async () => [{ id: 1 }]);
@@ -95,7 +107,7 @@ test('userRequestModel: each fresh submission starts PENDING with owner, snapsho
   assert.deepEqual(result.row.reviews, []);
   assert.equal(result.row.version, 0);
   assert.match(result.row.reference, /^KKK-REQ-/);
-  assert.equal(db.$queryRaw.mock.callCount(), 2);
+  assert.equal(db.$queryRaw.mock.callCount(), 3);
 });
 test('userRequestModel: identical idempotency retry returns same approved row; changed payload is 409', async () => {
   await requests.submit(12, 2, body, 'fixture-key');

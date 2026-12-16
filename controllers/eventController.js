@@ -1,6 +1,7 @@
 // Exhibitions & Events: separate handlers for Create and Update, with explicit inputs.
 import eventModel from '../models/eventModel.js';
 import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
+import commerceSettingsModel from '../models/commerceSettingsModel.js';
 import { siteModules } from '../config/siteFields.js';
 import * as check from '../utils/siteValidation.js';
 import { imageInput, removeNewImages } from '../utils/formImages.js';
@@ -199,9 +200,12 @@ export default function eventController() {
     },
     async publicIndex(req, res, next) {
       try {
-        const rows = await model.listPublished();
+        const [rows, settings] = await Promise.all([
+          model.listPublished(),
+          commerceSettingsModel().get(),
+        ]);
         return res.json({
-          data: rows.map(row => publicRow('events', row))
+          data: rows.map(row => publicRow('events', row, settings))
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
@@ -210,12 +214,15 @@ export default function eventController() {
     },
     async publicShow(req, res, next) {
       try {
-        const row = await model.findPublished(req.params.slug);
+        const [row, settings] = await Promise.all([
+          model.findPublished(req.params.slug),
+          commerceSettingsModel().get(),
+        ]);
         if (!row) return res.status(404).json({
           message: 'Record not found'
         });
         return res.json({
-          data: publicRow('events', row)
+          data: publicRow('events', row, settings)
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.

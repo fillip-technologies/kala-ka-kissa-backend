@@ -1,6 +1,21 @@
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { mockModel, invoke, success, failure } from '../helpers/controllerTest.js';
+import { mockModel, invoke as invokeController, success, failure } from '../helpers/controllerTest.js';
+import { vendorPricing } from '../../models/commerceSettingsModel.js';
+import { defaultPricing } from '../../utils/commercePricing.js';
+
+// These are platform content contracts. Vendor ownership/approval has separate tests.
+const invoke = (handler, input = {}) => invokeController(handler, {
+  account: { id: 1, role: 'superadmin' },
+  ...input,
+});
+mockModel('creatorWorkflowModel', {
+  getVendorState: async () => ({ artistProfiles: [], events: {}, podcasts: {} }),
+  trackVendorSiteRecord: async () => {},
+  setVendorSiteApproval: async () => {},
+  removeVendorSiteRecord: async () => {},
+});
+mockModel('commerceSettingsModel', { get: async () => ({ pricing: defaultPricing }) }, { vendorPricing });
 
 const models = {};
 for (const name of [
@@ -30,6 +45,7 @@ mock.module(new URL('../../utils/formImages.js', import.meta.url), {
   },
 });
 const controllers = {};
+models.dashboard.overview = async () => ({});
 for (const name of Object.keys(models))
   controllers[name] = (await import('../../controllers/' + name + 'Controller.js')).default;
 
@@ -246,7 +262,7 @@ test('mediaController: lists model-approved images and missing upload returns 42
 test('dashboardController: counts use verified account, never query-supplied vendor', async () => {
   models.dashboard.countsForAccount = mock.fn(async () => ({ products: 3 }));
   assert.equal(
-    success(await invoke(controllers.dashboard().index, { query: { vendor: '99' } })).products,
+    success(await invoke(controllers.dashboard().index, { account: { id: 2, role: 'vendor' }, query: { vendor: '99' } })).products,
     3,
   );
   assert.deepEqual(models.dashboard.countsForAccount.mock.calls[0].arguments, [2]);

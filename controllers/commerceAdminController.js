@@ -1,7 +1,12 @@
 // Controller receives HTTP input; models own database queries and transactions.
 import commerceAdminModel from '../models/commerceAdminModel.js';
 import commerceSettingsModel, { vendorPricing } from '../models/commerceSettingsModel.js';
-import { pricingCases, priceBreakdown } from '../utils/commercePricing.js';
+import {
+  COMMISSION_CATEGORY_DEFAULTS,
+  SERVICE_COMMISSION_CATEGORIES,
+  pricingCases,
+  priceBreakdown,
+} from '../utils/commercePricing.js';
 import { pricingPreview } from '../utils/pricingPreview.js';
 import { reportRange } from '../utils/commerceDates.js';
 import { integer, recordId, text, choice } from '../utils/siteValidation.js';
@@ -16,8 +21,10 @@ export default function commerceAdminController() {
   return {
     async orders(req, res, next) {
       try {
+        const queue = req.query.queue ? choice(req.query.queue, 'queue', ['fulfillment', 'unpaid']) : '';
         return res.json(
-          await model.orders(req.account, reportRange(req.query), page(req), vendor(req)),
+          await model.orders(req.account, reportRange(req.query), page(req), vendor(req), undefined,
+            req.query.order ? recordId(req.query.order) : null, queue),
         );
       } catch (error) {
         return next(error);
@@ -160,12 +167,19 @@ export default function commerceAdminController() {
           req.account.id === 1 && req.body.vendorId
             ? recordId(req.body.vendorId)
             : req.account.id;
-        const pricing = vendorPricing(saved.pricing, vendorId);
+        const rawCategory = typeof req.body.category === 'string' ? req.body.category.trim() : '';
+        if (rawCategory && !Object.prototype.hasOwnProperty.call(COMMISSION_CATEGORY_DEFAULTS, rawCategory)) {
+          return res.status(422).json({ message: 'Invalid commission category' });
+        }
+        const pricing = vendorPricing(saved.pricing, vendorId, rawCategory);
         const current = priceBreakdown(req.body.price ?? '4000', pricing);
         const visibility = req.account.id === 1
           ? { ...pricing, showCommissionToVendor: true, showGstToVendor: true }
           : pricing;
-        const listing = pricingPreview(current, visibility, saved.delivery.shipping);
+        const shipping = SERVICE_COMMISSION_CATEGORIES.has(rawCategory)
+          ? '0.00'
+          : saved.delivery.shipping;
+        const listing = pricingPreview(current, visibility, shipping);
         // Listing preview visibility is controlled on the server, not only by hiding JSX.
         if (
           req.account.id !== 1 &&

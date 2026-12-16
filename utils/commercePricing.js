@@ -27,6 +27,72 @@ const withoutGst = (amount, basisPoints) => {
   return Number((BigInt(amount) * 10000n + divisor / 2n) / divisor);
 };
 
+// Configurable commission rate defaults (%) by artwork / service category
+export const COMMISSION_CATEGORIES = [
+  { key: 'originalPainting', label: 'Original painting sale', defaultPercent: 10 },
+  { key: 'secondHandPainting', label: 'Second-hand painting sale', defaultPercent: 8 },
+  { key: 'handmadeCraft', label: 'Handmade crafts sale', defaultPercent: 10 },
+  { key: 'artistBooking', label: 'Artist booking (singer, dancer, musician)', defaultPercent: 10 },
+  { key: 'paidWorkshop', label: "Artist's paid workshop", defaultPercent: 10 },
+  { key: 'brandCollaboration', label: 'Brand collaboration through KKK', defaultPercent: 15 },
+];
+
+export const COMMISSION_CATEGORY_DEFAULTS = Object.fromEntries(
+  COMMISSION_CATEGORIES.map((item) => [item.key, item.defaultPercent]),
+);
+
+// Categories that do not use physical parcel shipping in previews/quotes
+export const SERVICE_COMMISSION_CATEGORIES = new Set([
+  'artistBooking',
+  'paidWorkshop',
+  'brandCollaboration',
+]);
+
+// Resolve commission % for a category while preserving global 0% behavior in isolated tests
+export function commissionCategoryRate(pricing = {}, categoryKey = '') {
+  const configured = pricing?.categoryCommissions;
+  if (categoryKey && configured && Object.prototype.hasOwnProperty.call(configured, categoryKey)) {
+    const val = configured[categoryKey];
+    if (val !== undefined && val !== null && val !== '') return Number(val);
+  }
+  const baseRate = Number(pricing?.commissionPercent || 0);
+  if (categoryKey && Object.prototype.hasOwnProperty.call(COMMISSION_CATEGORY_DEFAULTS, categoryKey)) {
+    return baseRate > 0 ? COMMISSION_CATEGORY_DEFAULTS[categoryKey] : baseRate;
+  }
+  return baseRate;
+}
+
+// Classify an art or craft product row into its commission category key
+export function productCommissionCategory(type, row = {}) {
+  if (type === 'craft') return 'handmadeCraft';
+  const marker = [
+    row?.listingType,
+    row?.requestKind,
+    row?.authenticity,
+    row?.condition,
+    row?.category?.name,
+    row?.category,
+    row?.description,
+    row?.details,
+    row?.name,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  if (
+    row?.isSecondHand === true ||
+    marker.includes('second_hand') ||
+    marker.includes('second-hand') ||
+    marker.includes('second hand') ||
+    marker.includes('pre-owned') ||
+    marker.includes('preowned') ||
+    marker.includes('resale')
+  ) {
+    return 'secondHandPainting';
+  }
+  return 'originalPainting';
+}
+
 export const defaultPricing = {
   commissionPercent: 0,
   productGstPercent: 0,
