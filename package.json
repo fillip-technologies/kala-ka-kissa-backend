@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon --ext js,ejs --watch config --watch routes --watch controllers --watch models --watch payments --watch middleware --watch shared --watch utils server.js",
     "start": "node server.js",
-    "build": "vite build --config vite.config.js",
+    "build": "prisma generate",
+    "build:admin": "vite build --config vite.config.js",
     "lint": "eslint .",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

@@ -1,9 +1,9 @@
 // Default content is captured from the existing local frontend. A database edit
 // overrides it. Missing new sections can be edited without resetting/seeding data.
-import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { websitePages, pageDataLinks } from '../config/pageRegistry.js';
-const homeDefaults = JSON.parse(await readFile(new URL('../database/defaults/site.json', import.meta.url), 'utf8'));
-const pageDefaults = JSON.parse(await readFile(new URL('../database/defaults/pages.json', import.meta.url), 'utf8'));
+const homeDefaults = JSON.parse(readFileSync(new URL('../database/defaults/site.json', import.meta.url), 'utf8'));
+const pageDefaults = JSON.parse(readFileSync(new URL('../database/defaults/pages.json', import.meta.url), 'utf8'));
 export const defaultSections = [...homeDefaults.sections, ...pageDefaults.sections];
 export function sectionDefinition(key) {
   return defaultSections.find(section => section.key === key);
