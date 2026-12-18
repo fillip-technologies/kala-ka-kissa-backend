@@ -7,7 +7,9 @@ mockModel('requestTypeModel', types);
 mockModel('userRequestModel', requests);
 const saveImage = mock.fn(async () => '/uploads/fixture.jpg'),
   removeNewImages = mock.fn(async () => {});
-mock.module(new URL('../../utils/images.js', import.meta.url), { exports: { saveImage } });
+mock.module(new URL('../../utils/images.js', import.meta.url), {
+  exports: { saveImage, imageExtension: () => 'jpg' },
+});
 mock.module(new URL('../../utils/formImages.js', import.meta.url), {
   exports: { removeNewImages },
 });

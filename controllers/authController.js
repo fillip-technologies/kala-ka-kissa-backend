@@ -4,22 +4,46 @@ import adminModel from '../models/adminModel.js';
 import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import { issue, safeUser, cookieOptions } from '../middleware/auth.js';
 import { resolveKycUpload, removeNewImages, validateKycDetails, validatePhone } from '../utils/kycValidation.js';
+import { userKycTag } from '../utils/kycFiles.js';
 
 const clean = (value) => (typeof value === 'string' ? value.trim() : '');
+const adminEmailTaken = () =>
+  Object.assign(
+    new Error('This email already belongs to an admin panel account. Log in to the admin panel instead.'),
+    { status: 409 },
+  );
 export default function authController() {
   const model = userModel();
   const admins = adminModel();
   const workflow = creatorWorkflowModel();
 
-  async function ensureLinkedVendor(userRow, passwordHash) {
+  // Returns the vendor admin account linked to this user. An existing admin account
+  // is reused only when it was created for this same user. A matching email alone
+  // proves nothing (emails are not verified), so it must never hand out that
+  // account's login cookie, and never the superadmin's.
+  async function ensureLinkedVendor(userRow, passwordHash, seed = {}) {
     const existing = await admins.findByEmail(userRow.email);
-    if (existing) return existing;
+    if (existing) {
+      if (existing.id !== 1) {
+        const kyc = await workflow.getVendorKyc(existing.id);
+        if (kyc && Number(kyc.linkedUserId) === Number(userRow.id)) return existing;
+      }
+      throw adminEmailTaken();
+    }
     const username = await admins.nextVendorUsername(userRow.email.split('@')[0], userRow.id);
-    return admins.create({
+    const created = await admins.create({
       username,
       email: userRow.email,
       password: passwordHash,
     });
+    // Record the link immediately so a later retry by this user is recognised.
+    await workflow.ensurePendingVendorKyc(created.id, {
+      username: created.username,
+      email: userRow.email,
+      linkedUserId: userRow.id,
+      ...seed,
+    });
+    return created;
   }
 
   return {
@@ -29,6 +53,18 @@ export default function authController() {
         const phone = req.body.phone !== undefined && String(req.body.phone).trim()
           ? validatePhone(req.body.phone, true)
           : '';
+        const vendorRole = role === 'artist' || role === 'organiser';
+        // An admin account with this email may only be joined by someone who knows
+        // its password. The superadmin account can never be joined this way.
+        let existingAdmin = null;
+        if (vendorRole) {
+          existingAdmin = await admins.findByEmail(email);
+          if (
+            existingAdmin &&
+            (existingAdmin.id === 1 || !(await bcrypt.compare(password, existingAdmin.password)))
+          )
+            throw adminEmailTaken();
+        }
         const hashedPassword = await bcrypt.hash(password, 12);
 
         const user = await model.create({
@@ -43,8 +79,9 @@ export default function authController() {
         }
 
         let redirectToAdmin = null;
-        if (role === 'artist' || role === 'organiser') {
-          const vendorAdmin = await ensureLinkedVendor(user, hashedPassword);
+        if (vendorRole) {
+          const seed = { roleRequested: role, fullName: name, phone };
+          const vendorAdmin = existingAdmin || (await ensureLinkedVendor(user, hashedPassword, seed));
           await workflow.ensurePendingVendorKyc(vendorAdmin.id, {
             username: vendorAdmin.username,
             email: user.email,
@@ -127,11 +164,12 @@ export default function authController() {
     async uploadKycImages(req, res, next) {
       const uploaded = [];
       try {
+        const owner = userKycTag(req.account.id);
         const aadharImage = req.files?.aadharImage?.[0]
-          ? await resolveKycUpload(req, 'aadharImage', '', 'Aadhar card', uploaded)
+          ? await resolveKycUpload(req, 'aadharImage', '', 'Aadhar card', uploaded, owner)
           : '';
         const panImage = req.files?.panImage?.[0]
-          ? await resolveKycUpload(req, 'panImage', '', 'PAN card', uploaded)
+          ? await resolveKycUpload(req, 'panImage', '', 'PAN card', uploaded, owner)
           : '';
         if (!aadharImage && !panImage) {
           return res.status(422).json({ message: 'Select an Aadhar or PAN card image to upload.' });
@@ -175,15 +213,26 @@ export default function authController() {
             message: 'Please share a short bio or reason (at least 10 characters).',
           });
         }
+        if (req.account.role !== 'buyer') {
+          return res.status(409).json({ message: 'Only Art lover accounts can request a profile switch' });
+        }
+        if (!['artist', 'organiser'].includes(requestedRole)) {
+          return res.status(422).json({ message: 'Choose Artist or Organiser' });
+        }
+        // Documents must be ones this user uploaded (or already on their request).
+        const previous = (await workflow.getUserRoleRequest(req.account.id))?.kyc || {};
+        const owner = userKycTag(req.account.id);
         const kyc = validateKycDetails(
           req.body,
-          clean(req.body.aadharImage),
-          clean(req.body.panImage),
+          await resolveKycUpload(req, 'aadharImage', previous.aadharImage, 'Aadhar card', [], owner),
+          await resolveKycUpload(req, 'panImage', previous.panImage, 'PAN card', [], owner),
         );
         const fullUser = await model.findById(req.account.id);
         let linkedAdmin = null;
         if (fullUser?.password) {
-          linkedAdmin = await ensureLinkedVendor(req.account, fullUser.password);
+          linkedAdmin = await ensureLinkedVendor(req.account, fullUser.password, {
+            roleRequested: requestedRole,
+          });
           issue(res, 'admin', linkedAdmin);
         }
         const request = await workflow.submitRoleRequest(req.account, requestedRole, note, {

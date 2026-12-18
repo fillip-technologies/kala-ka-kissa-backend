@@ -1,5 +1,5 @@
-import { saveImage } from './images.js';
-import { removeNewImages } from './formImages.js';
+import { imageExtension } from './images.js';
+import { isKycPath, ownsKycPath, saveKycImage, removeKycImages } from './kycFiles.js';
 
 const fail = (message) => Object.assign(new Error(message), { status: 422 });
 const clean = (value) => (typeof value === 'string' ? value.trim() : '');
@@ -45,25 +45,49 @@ export function validateGst(value) {
   return gst;
 }
 
+// Older KYC records still point at public /uploads files (move them with
+// database/migrate-kyc-private.js). They are only accepted when already stored.
 export function isUploadPath(value) {
   return typeof value === 'string' && /^\/uploads\/[\w-]+\.(png|jpg|webp)$/i.test(value.trim());
 }
 
-export async function resolveKycUpload(req, fieldName, fallbackUrl, label, uploaded) {
+export function isKycImageRef(value) {
+  return isKycPath(value) || isUploadPath(value);
+}
+
+// Check an uploaded KYC file before anything is written (used before an account exists).
+export function requireKycFile(req, fieldName, label) {
+  const file = req.files?.[fieldName]?.[0];
+  if (!file) throw fail(`Upload a valid ${label} image (PNG, JPG, or WebP)`);
+  try {
+    imageExtension(file.buffer);
+  } catch {
+    throw fail(`Upload a valid ${label} image (PNG, JPG, or WebP)`);
+  }
+  return file;
+}
+
+// A new file is saved privately under ownerTag. A submitted path is accepted only
+// when this account uploaded it, or when it is the document already on its record.
+export async function resolveKycUpload(req, fieldName, existingUrl, label, uploaded, ownerTag) {
   const file = req.files?.[fieldName]?.[0];
   if (file) {
-    const saved = await saveImage(file);
+    const saved = await saveKycImage(file, ownerTag);
     uploaded.push(saved);
     return saved;
   }
-  const urlVal = clean(req.body?.[fieldName] || fallbackUrl || '');
-  if (!isUploadPath(urlVal)) {
+  const existing = clean(existingUrl || '');
+  const submitted = clean(req.body?.[fieldName] || '');
+  if (submitted) {
+    if (submitted === existing && isKycImageRef(existing)) return existing;
+    if (ownsKycPath(submitted, ownerTag)) return submitted;
     throw fail(`Upload a valid ${label} image (PNG, JPG, or WebP)`);
   }
-  return urlVal;
+  if (isKycImageRef(existing)) return existing;
+  throw fail(`Upload a valid ${label} image (PNG, JPG, or WebP)`);
 }
 
-export function validateKycDetails(body, aadharImage, panImage) {
+export function validateKycFields(body) {
   const fullName = clean(body.fullName);
   if (fullName.length < 2 || fullName.length > 100) {
     throw fail('Full name is required (2–100 characters)');
@@ -76,12 +100,6 @@ export function validateKycDetails(body, aadharImage, panImage) {
   if (address.length < 5 || address.length > 1000) {
     throw fail('Complete address is required (5–1000 characters)');
   }
-  if (!isUploadPath(aadharImage)) {
-    throw fail('Upload your Aadhar card image');
-  }
-  if (!isUploadPath(panImage)) {
-    throw fail('Upload your PAN card image');
-  }
   return {
     fullName,
     aadharNumber: validateAadhar(body.aadharNumber),
@@ -90,9 +108,18 @@ export function validateKycDetails(body, aadharImage, panImage) {
     gstNumber: validateGst(body.gstNumber || ''),
     phone: validatePhone(body.phone, true),
     address,
-    aadharImage,
-    panImage,
   };
 }
 
-export { removeNewImages };
+export function validateKycDetails(body, aadharImage, panImage) {
+  const fields = validateKycFields(body);
+  if (!isKycImageRef(aadharImage)) {
+    throw fail('Upload your Aadhar card image');
+  }
+  if (!isKycImageRef(panImage)) {
+    throw fail('Upload your PAN card image');
+  }
+  return { ...fields, aadharImage, panImage };
+}
+
+export { removeKycImages as removeNewImages };

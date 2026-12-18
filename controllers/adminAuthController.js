@@ -3,7 +3,14 @@ import adminModel from '../models/adminModel.js';
 import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import { issue, cookieOptions } from '../middleware/auth.js';
 import { adminIdentity } from '../utils/ownership.js';
-import { resolveKycUpload, removeNewImages, validateKycDetails } from '../utils/kycValidation.js';
+import {
+  resolveKycUpload,
+  removeNewImages,
+  requireKycFile,
+  validateKycDetails,
+  validateKycFields,
+} from '../utils/kycValidation.js';
+import { adminKycTag } from '../utils/kycFiles.js';
 
 export default function adminAuthController() {
   const model = adminModel();
@@ -61,31 +68,40 @@ export default function adminAuthController() {
           return res.status(422).json({ message: 'Password must be 8–72 characters and include a number' });
         }
 
-        const aadharImage = await resolveKycUpload(req, 'aadharImage', '', 'Aadhar card', uploaded);
-        const panImage = await resolveKycUpload(req, 'panImage', '', 'PAN card', uploaded);
-        const kyc = validateKycDetails(req.body, aadharImage, panImage);
+        // Check everything before the account exists. New documents must be real
+        // uploaded files; paths to existing files are not accepted at registration.
+        requireKycFile(req, 'aadharImage', 'Aadhar card');
+        requireKycFile(req, 'panImage', 'PAN card');
+        validateKycFields(req.body);
 
         const [existingUsername, existingEmail] = await Promise.all([
           model.findByUsername(username),
           model.findByEmail(email),
         ]);
         if (existingUsername) {
-          await removeNewImages(uploaded);
           return res.status(409).json({ message: 'Username is already taken' });
         }
         if (existingEmail) {
-          await removeNewImages(uploaded);
           return res.status(409).json({ message: 'Email is already registered' });
         }
 
         const hashedPassword = await bcrypt.hash(password, 12);
         const created = await model.create({ username, email, password: hashedPassword });
-        await workflow.submitVendorKyc(created.id, {
-          username: created.username,
-          email: created.email,
-          roleRequested: 'vendor',
-          ...kyc,
-        });
+        try {
+          const owner = adminKycTag(created.id);
+          const aadharImage = await resolveKycUpload(req, 'aadharImage', '', 'Aadhar card', uploaded, owner);
+          const panImage = await resolveKycUpload(req, 'panImage', '', 'PAN card', uploaded, owner);
+          await workflow.submitVendorKyc(created.id, {
+            username: created.username,
+            email: created.email,
+            roleRequested: 'vendor',
+            ...validateKycDetails(req.body, aadharImage, panImage),
+          });
+        } catch (error) {
+          // Never leave a vendor account without its KYC record.
+          await model.remove(created.id).catch(() => {});
+          throw error;
+        }
 
         issue(res, 'admin', created);
         const enriched = await enrichAccount(created);
@@ -123,12 +139,14 @@ export default function adminAuthController() {
           return res.status(400).json({ message: 'Superadmin does not need vendor KYC.' });
         }
         const existing = await workflow.getVendorKyc(req.account.id);
+        const owner = adminKycTag(req.account.id);
         const aadharImage = await resolveKycUpload(
           req,
           'aadharImage',
           existing?.aadharImage || '',
           'Aadhar card',
           uploaded,
+          owner,
         );
         const panImage = await resolveKycUpload(
           req,
@@ -136,6 +154,7 @@ export default function adminAuthController() {
           existing?.panImage || '',
           'PAN card',
           uploaded,
+          owner,
         );
         const kyc = validateKycDetails(req.body, aadharImage, panImage);
         const saved = await workflow.submitVendorKyc(req.account.id, {

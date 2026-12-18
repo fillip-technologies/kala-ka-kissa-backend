@@ -1092,6 +1092,12 @@
     "file": "authRoutes.js"
   },
   {
+    "method": "GET",
+    "namespace": "PUBLIC_ENDPOINTS",
+    "key": "KYC_FILE",
+    "file": "kycFileRoutes.js"
+  },
+  {
     "method": "POST",
     "namespace": "ADMIN_ENDPOINTS",
     "key": "REGISTER",

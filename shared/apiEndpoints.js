@@ -22,6 +22,7 @@ export const PUBLIC_ENDPOINTS = {
   AUTH_ROLE_REQUEST: '/auth/role-request',
   AUTH_PHONE: '/auth/phone',
   AUTH_KYC_IMAGES: '/auth/kyc-images',
+  KYC_FILE: '/kyc-files/:name',
   CREATOR_IMAGES: '/creator/images',
   CREATOR_SUBMISSIONS: '/creator/submissions',
 

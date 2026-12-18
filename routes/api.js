@@ -6,6 +6,7 @@ import { PUBLIC_ENDPOINTS } from '../shared/apiEndpoints.js';
 // Registry only: /api prefix is added by server.js.
 import { Router } from 'express';
 import authRoutes from './authRoutes.js';
+import kycFileRoutes from './kycFileRoutes.js';
 import catalogRoutes from './catalogRoutes.js';
 import publicRoutes from './publicRoutes.js';
 import enquiryRoutes from './enquiryRoutes.js';
@@ -26,6 +27,7 @@ router.use(orderRoutes);
 router.use(paymentRoutes);
 router.use(deliveryRoutes);
 router.use(authRoutes);
+router.use(kycFileRoutes);
 router.use(catalogRoutes);
 router.use(publicRoutes);
 router.use(enquiryRoutes);

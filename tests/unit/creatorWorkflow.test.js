@@ -121,24 +121,50 @@ test('authController.savePhone & requestRoleSwitch validate KYC details cleanly'
   });
   assert.equal(shortRes.status, 422);
 
-  const okRes = await invoke(ctrl.requestRoleSwitch, {
-    account: { id: 4, name: 'Buyer', email: 'b@test.com', role: 'buyer' },
-    body: {
-      requestedRole: 'organiser',
-      fullName: 'Buyer Organiser',
-      aadharNumber: '123456789012',
-      panNumber: 'ABCDE1234F',
-      companyName: 'Jaipur Craft Collective',
-      gstNumber: '',
-      phone: '9876543210',
-      address: '21 Johari Bazaar, Jaipur, Rajasthan',
-      aadharImage: '/uploads/11111111-1111-1111-1111-111111111111.png',
-      panImage: '/uploads/22222222-2222-2222-2222-222222222222.png',
-      note: 'We organise regional folk craft exhibitions in Jaipur.',
-    },
+  const kycBody = (images) => ({
+    requestedRole: 'organiser',
+    fullName: 'Buyer Organiser',
+    aadharNumber: '123456789012',
+    panNumber: 'ABCDE1234F',
+    companyName: 'Jaipur Craft Collective',
+    gstNumber: '',
+    phone: '9876543210',
+    address: '21 Johari Bazaar, Jaipur, Rajasthan',
+    note: 'We organise regional folk craft exhibitions in Jaipur.',
+    ...images,
   });
-  assert.equal(okRes.status, 201);
-  assert.equal(okRes.body.request.requestedRole, 'organiser');
+  const buyer = { id: 4, name: 'Buyer', email: 'b@test.com', role: 'buyer' };
+  const ownImages = {
+    aadharImage: '/api/kyc-files/u4_11111111-1111-1111-1111-111111111111.png',
+    panImage: '/api/kyc-files/u4_22222222-2222-2222-2222-222222222222.png',
+  };
+  const originalKyc = workflowMock.getVendorKyc;
+  try {
+    // Documents uploaded by another account or public /uploads files are refused.
+    for (const images of [
+      { ...ownImages, aadharImage: '/api/kyc-files/u9_11111111-1111-1111-1111-111111111111.png' },
+      { ...ownImages, panImage: '/uploads/22222222-2222-2222-2222-222222222222.png' },
+    ]) {
+      const res = await invoke(ctrl.requestRoleSwitch, { account: buyer, body: kycBody(images) });
+      assert.equal(res.error?.status, 422);
+      assert.equal(res.cookies.length, 0);
+    }
+
+    // An admin account that merely shares the email is never handed out.
+    workflowMock.getVendorKyc = async () => null;
+    const takeover = await invoke(ctrl.requestRoleSwitch, { account: buyer, body: kycBody(ownImages) });
+    assert.equal(takeover.error?.status, 409);
+    assert.equal(takeover.cookies.length, 0);
+
+    // The vendor account previously linked to this same user is reused.
+    workflowMock.getVendorKyc = async (id) => (id === 8 ? { adminId: 8, linkedUserId: 4 } : null);
+    const okRes = await invoke(ctrl.requestRoleSwitch, { account: buyer, body: kycBody(ownImages) });
+    assert.equal(okRes.status, 201);
+    assert.equal(okRes.body.request.requestedRole, 'organiser');
+    assert.equal(okRes.cookies[0][0], 'kkk_admin');
+  } finally {
+    workflowMock.getVendorKyc = originalKyc;
+  }
 });
 
 test('creatorController: blocks buyers with 403 and accepts approved artist/organiser submissions', async () => {

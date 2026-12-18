@@ -57,6 +57,37 @@ test('authController: artist and organiser registration remain pending', async (
     assert.equal(body.user.status, 'PENDING');
   }
 });
+test('authController: vendor signup cannot take over an existing admin account by email', async () => {
+  const hash = await bcrypt.hash('OwnerPassword1', 4);
+  const body = (password) => ({
+    name: 'Attacker',
+    email: 'admin@example.test',
+    password,
+    role: 'artist',
+  });
+  try {
+    // Superadmin: refused even with the right password.
+    admins.findByEmail = async () => ({ id: 1, username: 'admin', email: 'admin@example.test', password: hash });
+    for (const password of ['Attacker123!', 'OwnerPassword1']) {
+      users.create = mock.fn(async (data) => ({ id: 6, ...data }));
+      const result = await invoke(authController().signup, { body: body(password) });
+      assert.equal(result.error?.status, 409);
+      assert.equal(result.cookies.length, 0);
+      assert.equal(users.create.mock.callCount(), 0);
+    }
+    // Vendor: refused without that vendor's password, allowed with it.
+    admins.findByEmail = async () => ({ id: 7, username: 'vendor', email: 'admin@example.test', password: hash });
+    users.create = mock.fn(async (data) => ({ id: 6, ...data }));
+    const wrong = await invoke(authController().signup, { body: body('Attacker123!') });
+    assert.equal(wrong.error?.status, 409);
+    assert.equal(wrong.cookies.length, 0);
+    assert.equal(users.create.mock.callCount(), 0);
+    const owner = success(await invoke(authController().signup, { body: body('OwnerPassword1') }), 201);
+    assert.equal(owner.redirectToAdmin, '/admin/');
+  } finally {
+    admins.findByEmail = async () => null;
+  }
+});
 test('authController: duplicate email database conflict is forwarded, not reported as success', async () => {
   const conflict = Object.assign(new Error('duplicate'), { code: 'P2002' });
   users.create = async () => {

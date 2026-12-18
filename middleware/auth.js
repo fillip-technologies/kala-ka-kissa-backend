@@ -91,66 +91,52 @@ function authenticationFailed(req, res) {
 
 // Check karta hai ki user ya admin logged in hai ya nahi.
 
+// Verify the login cookie for one account kind. Returns the account, or null.
+export async function authenticate(req, kind) {
+  // Step 1: Get token from browser cookie.
+  const token = req.cookies?.["kkk_" + kind];
+  if (!token) return null;
+
+  // Step 2: Verify JWT token.
+  let claims;
+  try {
+    claims = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ["HS256"]
+    });
+  } catch {
+    return null;
+  }
+
+  // Step 3: Check account type.
+  if (claims.kind !== kind) return null;
+
+  // Step 4: Find account from database.
+  const accountId = Number(claims.sub);
+  if (!Number.isSafeInteger(accountId) || accountId <= 0) return null;
+  const account = kind === "admin"
+    ? await admin.findById(accountId)
+    : kind === "user"
+      ? await user.findById(accountId)
+      : null;
+  if (!account) return null;
+
+  // Step 5: Check user account status and whether the login token is still valid.
+  if (kind === "user") {
+    if (account.status !== "APPROVED") return null;
+    if (account.version !== claims.version) return null;
+    return account;
+  }
+  return adminIdentity(account);
+}
+
 export function protect(kind) {
   return wrap(async function (req, res, next) {
-    // Step 1: Get token from browser cookie.
-    const cookieName = "kkk_" + kind;
-    const token = req.cookies?.[cookieName];
-    // Token nahi mila.
-    if (!token) {
-      return authenticationFailed(req, res, kind);
-    }
-
-    // Step 2: Verify JWT token.
-    let claims;
-    try {
-      claims = jwt.verify(token, process.env.JWT_SECRET, {
-        algorithms: ["HS256"]
-      });
-        } catch {
-      return authenticationFailed(req, res, kind);
-    }
-
-    // Step 3: Check account type.
-    if (claims.kind !== kind) {
-      return authenticationFailed(req, res, kind);
-    }
-
-    // Step 4: Get account ID from token.
-    const accountId = Number(claims.sub);
-    let account;
-
-    // Step 5: Find account from database.
-    if (kind === "admin") {
-      account = await admin.findById(accountId);
-    } else if (kind === "user") {
-      account = await user.findById(accountId);
-    }
-
-    // Step 6: Check account exists or not.
+    const account = await authenticate(req, kind);
     if (!account) {
       return authenticationFailed(req, res, kind);
     }
-
-    // Step 7: Check user account status.
-    if (kind === "user") {
-      if (account.status !== "APPROVED") {
-        return authenticationFailed(req, res, kind);
-      }
-
-      // Check whether login token is still valid.
-      if (account.version !== claims.version) {
-        return authenticationFailed(req, res, kind);
-      }
-    }
-
-    // Step 8: Store logged-in account information.
-    if (kind === "admin") {
-      req.account = adminIdentity(account);
-    } else {
-      req.account = account;
-    }
-    // Step 9: Continue to controller.
+    // Store logged-in account information, then continue to controller.
+    req.account = account;
     next();
   });
 }

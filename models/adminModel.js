@@ -29,6 +29,13 @@ export default function adminModel() {
         }
       });
     },
+    async remove(id) {
+      return db.admin.delete({
+        where: {
+          id
+        }
+      });
+    },
     async create(data) {
       return db.admin.create({
         data
