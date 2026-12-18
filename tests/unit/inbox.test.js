@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { mockModel, invoke, success, failure } from '../helpers/controllerTest.js';
 
 const enquiries = {},
+  feedback = {},
   submissions = {},
   applications = {},
   opportunities = {};
 mockModel('enquiryModel', enquiries);
 enquiries.statusCounts = async () => ({ NEW: 0, READ: 0, RESOLVED: 0 });
+mockModel('feedbackModel', feedback);
 mockModel('submissionModel', submissions);
 mockModel('applicationModel', applications);
 mockModel('opportunityModel', opportunities);
@@ -25,6 +27,7 @@ mock.module(new URL('../../utils/privateSamples.js', import.meta.url), {
   },
 });
 const { default: enquiryController } = await import('../../controllers/enquiryController.js');
+const { default: feedbackController } = await import('../../controllers/feedbackController.js');
 const { default: submissionController } =
   await import('../../controllers/submissionController.js');
 const { default: applicationController } =
@@ -64,6 +67,48 @@ test('enquiryController: review accepts only NEW/READ/RESOLVED', async () => {
     }),
   );
   assert.deepEqual(enquiries.changeStatus.mock.calls[0].arguments, [4, 'READ']);
+});
+test('feedbackController: consent and valid rating required; optional rating defaults to 0', async () => {
+  feedback.create = mock.fn(async (data) => data);
+  const body = {
+    name: 'Visitor',
+    email: 'visitor@example.test',
+    role: 'Artist',
+    rating: 4,
+    message: 'The gallery pages load nicely.',
+    page: '/gallery',
+    consent: true,
+  };
+  failure(await invoke(feedbackController().store, { body: { ...body, consent: false } }), 422);
+  failure(await invoke(feedbackController().store, { body: { ...body, rating: 6 } }), 422);
+  failure(await invoke(feedbackController().store, { body: { ...body, role: 'Hacker' } }), 422);
+  assert.equal(feedback.create.mock.callCount(), 0);
+  const saved = success(await invoke(feedbackController().store, { body }), 201);
+  assert.match(saved.reference, /^KKK-FDB-/);
+  assert.equal(saved.email, undefined);
+  assert.equal(saved.message, 'Feedback received');
+  const stored = feedback.create.mock.calls[0].arguments[0];
+  assert.equal(stored.rating, 4);
+  assert.equal(stored.page, '/gallery');
+  success(await invoke(feedbackController().store, { body: { ...body, rating: undefined } }), 201);
+  assert.equal(feedback.create.mock.calls[1].arguments[0].rating, 0);
+});
+test('feedbackController: admin list filters by rating and returns the rating summary', async () => {
+  const summary = { rated: 2, average: 4.5, breakdown: { 1: 0, 2: 0, 3: 0, 4: 1, 5: 1 } };
+  feedback.listForAdmin = mock.fn(async () => [{ id: 9 }]);
+  feedback.countForAdmin = async () => 1;
+  feedback.statusCounts = async () => ({ NEW: 1 });
+  feedback.ratingSummary = async () => summary;
+  const result = success(await invoke(feedbackController().index, { query: { page: '1', rating: '5', status: 'NEW' } }));
+  assert.deepEqual(result.summary, summary);
+  assert.deepEqual(feedback.listForAdmin.mock.calls[0].arguments, [1, 10, { status: 'NEW', rating: 5, q: '' }]);
+  failure(await invoke(feedbackController().index, { query: { rating: '9' } }), 422);
+});
+test('feedbackController: review accepts only NEW/READ/RESOLVED', async () => {
+  feedback.changeStatus = mock.fn(async () => {});
+  failure(await invoke(feedbackController().review, { params: { id: '3' }, body: { status: 'APPROVED' } }), 422);
+  success(await invoke(feedbackController().review, { params: { id: '3' }, body: { status: 'RESOLVED' } }));
+  assert.deepEqual(feedback.changeStatus.mock.calls[0].arguments, [3, 'RESOLVED']);
 });
 const submission = {
   type: 'open-call',

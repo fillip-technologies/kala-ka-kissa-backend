@@ -26,7 +26,7 @@ export const controllerGroups = {
     'dashboardController',
     'myController',
   ],
-  inbox: ['enquiryController', 'submissionController', 'applicationController'],
+  inbox: ['enquiryController', 'feedbackController', 'submissionController', 'applicationController'],
   orders: ['orderController', 'deliveryController'],
   payments: ['paymentController'],
   commerce: ['commerceAdminController'],

@@ -365,6 +365,22 @@ model Enquiry {
   @@index([status, id])
 }
 
+// Website feedback (the "Feedback" tab on every page). Separate from enquiries.
+model Feedback {
+  id Int @id @default(autoincrement())
+  reference String @unique
+  name String
+  email String
+  role String
+  rating Int @default(0)
+  message String @db.Text
+  page String @default("")
+  consent Boolean
+  status String @default("NEW")
+  createdAt DateTime @default(now())
+  @@index([status, id])
+}
+
 model OpportunitySubmission {
   id Int @id @default(autoincrement())
   reference String @unique

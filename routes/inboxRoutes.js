@@ -1,16 +1,20 @@
 import { ADMIN_ENDPOINTS } from '../shared/apiEndpoints.js';
-// Three private inboxes are explicit, so a URL can never choose an arbitrary table.
+// Four private inboxes are explicit, so a URL can never choose an arbitrary table.
 import { Router } from 'express';
 import { requireSuperadmin } from '../utils/ownership.js';
 import enquiryController from '../controllers/enquiryController.js';
+import feedbackController from '../controllers/feedbackController.js';
 import submissionController from '../controllers/submissionController.js';
 import applicationController from '../controllers/applicationController.js';
 const router = Router();
 const enquiries = enquiryController();
+const feedback = feedbackController();
 const submissions = submissionController();
 const applications = applicationController();
 router.get(ADMIN_ENDPOINTS.SITE_INBOX_ENQUIRIES, requireSuperadmin, enquiries.index);
 router.post(ADMIN_ENDPOINTS.SITE_INBOX_ENQUIRIES_BY_ID_REVIEW, requireSuperadmin, enquiries.review);
+router.get(ADMIN_ENDPOINTS.SITE_INBOX_FEEDBACK, requireSuperadmin, feedback.index);
+router.post(ADMIN_ENDPOINTS.SITE_INBOX_FEEDBACK_BY_ID_REVIEW, requireSuperadmin, feedback.review);
 router.get(ADMIN_ENDPOINTS.SITE_INBOX_SUBMISSIONS, requireSuperadmin, submissions.index);
 router.post(ADMIN_ENDPOINTS.SITE_INBOX_SUBMISSIONS_BY_ID_REVIEW, requireSuperadmin, submissions.review);
 router.get(ADMIN_ENDPOINTS.SITE_INBOX_APPLICATIONS, requireSuperadmin, applications.index);
