@@ -17,8 +17,9 @@ const { siteUpload, imageUpload, coverUpload, sampleUpload } =
 const { publicFormLimit } = await import('../../middleware/publicFormLimit.js');
 test('upload policy: bounded fields/files and named image/sample inputs', () => {
   assert.equal(configurations[0].limits.fileSize, 5 * 1024 * 1024);
-  assert.equal(configurations[0].limits.files, 4);
-  assert.ok(catalogUpload.fields.some((field) => field.name === 'portrait'));
+  assert.equal(configurations[0].limits.files, 9);
+  assert.ok(catalogUpload.fields.some((field) => field.name === "portrait"));
+  assert.equal(catalogUpload.fields.filter((field) => field.name.startsWith("portfolio_")).length, 5);
   assert.equal(productImages.fields.length, 3);
   assert.equal(siteUpload.fields.length, 2);
   assert.equal(imageUpload.single, 'image');

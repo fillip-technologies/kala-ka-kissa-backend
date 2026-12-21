@@ -4,7 +4,7 @@ import creatorWorkflowModel from '../models/creatorWorkflowModel.js';
 import { artistProfileFields } from '../config/catalogFields.js';
 import { paging } from '../utils/adminView.js';
 import * as check from '../utils/catalogValidation.js';
-import { imageInput, removeNewImages } from '../utils/formImages.js';
+import { imageInput, removeNewImages, portfolioInput, removeDroppedPortfolio } from '../utils/formImages.js';
 import { profileExistsError } from '../utils/artistAccess.js';
 export default function artistProfileController() {
   const model = artistProfileModel();
@@ -92,6 +92,7 @@ export default function artistProfileController() {
         };
         data.portrait = await imageInput(req, 'portrait', null, "Portrait", uploaded, true);
         data.cover = await imageInput(req, 'cover', null, "Cover image", uploaded, true);
+        data.portfolio = await portfolioInput(req, null, uploaded);
 
         // 2. Save through this page's model. Owner ID comes from the login cookie.
         const created = await model.createForAccount(req.account.id, data);
@@ -168,6 +169,7 @@ export default function artistProfileController() {
         };
         data.portrait = await imageInput(req, 'portrait', previous, "Portrait", uploaded, true);
         data.cover = await imageInput(req, 'cover', previous, "Cover image", uploaded, true);
+        data.portfolio = await portfolioInput(req, previous, uploaded);
 
         // 2. Save through this page's model. Owner ID comes from the login cookie.
         if (req.account.id !== 1) {
@@ -175,6 +177,7 @@ export default function artistProfileController() {
         }
         const result = await model.updateForAccount(req.account.id, id, data);
         if (!result.count) check.invalid('Record not found.');
+        await removeDroppedPortfolio(previous, data.portfolio);
         if (req.account.id !== 1) {
           await workflow.markVendorProfilePending(id);
         }

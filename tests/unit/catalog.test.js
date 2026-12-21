@@ -33,6 +33,8 @@ const images = {
     async (req, name, previous) => previous?.[name] || '/test/' + name + '.jpg',
   ),
   removeNewImages: mock.fn(async () => {}),
+  portfolioInput: mock.fn(async () => []),
+  removeDroppedPortfolio: mock.fn(async () => {}),
 };
 mock.module(new URL('../../utils/formImages.js', import.meta.url), { exports: images });
 const controllers = {};

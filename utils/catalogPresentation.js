@@ -22,7 +22,7 @@ export function artistData(row) {
     achievements: row.details_status ? row.achievements || [] : [],
     socials: row.details_status ? Object.fromEntries(Object.entries(row.socials || {}).filter(([, value]) => typeof value === "string" && /^https?:\/\//i.test(value))) : {},
     work: [row.cover, row.portrait].filter(Boolean),
-    portfolio: row.details_status && Array.isArray(row.portfolio) ? row.portfolio.filter(item => item && typeof item.src === 'string' && /^\/(?!\/)|^https?:\/\//.test(item.src)).map(item => ({
+    portfolio: row.details_status && Array.isArray(row.portfolio) && row.portfolio.length ? row.portfolio.filter(item => item && typeof item.src === 'string' && /^\/(?!\/)|^https?:\/\//.test(item.src)).map(item => ({
       src: item.src,
       ...cropData(item)
     })) : [row.cover, row.portrait].filter(Boolean).map(src => ({
