@@ -745,6 +745,18 @@
   },
   {
     "namespace": "ADMIN_ENDPOINTS",
+    "key": "ABOUT_TEAM",
+    "method": "GET",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "ABOUT_TEAM",
+    "method": "POST",
+    "file": "pageRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
     "key": "SITE_SECTIONS",
     "method": "GET",
     "file": "pageRoutes.js"

@@ -161,6 +161,7 @@ export const ADMIN_ENDPOINTS = {
   "PAGES_BY_PAGE": "/pages/:page",
   "PAGES_BY_PAGE_SECTIONS_BY_KEY": "/pages/:page/sections/:key",
   "PAGES_BY_PAGE_IMAGE": "/pages/:page/image",
+  "ABOUT_TEAM": "/pages/about/team",
   "SITE_SECTIONS": "/site/sections",
   "SITE_SECTIONS_BY_KEY": "/site/sections/:key",
   "SITE_PODCASTS": "/site/podcasts",

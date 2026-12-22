@@ -2,6 +2,7 @@ import pageModel from '../models/pageModel.js';
 import { websitePages } from '../config/pageRegistry.js';
 import { pageDefinition, sectionDefinition } from '../utils/pageDefinitions.js';
 import { validateSection } from '../utils/sectionValidation.js';
+import { validateTeam } from '../utils/teamValidation.js';
 import { saveImage } from '../utils/images.js';
 import { invalid } from '../utils/siteValidation.js';
 export default function pageController() {
@@ -61,6 +62,23 @@ export default function pageController() {
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
+        return next(error);
+      }
+    },
+    async team(req, res, next) {
+      try {
+        return res.json(await model.getTeam());
+      } catch (error) {
+        return next(error);
+      }
+    },
+    async updateTeam(req, res, next) {
+      try {
+        await model.saveTeam(validateTeam(req.body));
+        return res.json({
+          message: 'Team section saved'
+        });
+      } catch (error) {
         return next(error);
       }
     },
