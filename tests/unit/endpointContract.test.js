@@ -13,7 +13,7 @@ test('all registered route methods resolve to the one endpoint contract', async 
       assert.ok(router.stack.some(layer => layer.route?.path === dictionaries[row.namespace][row.key] && layer.route.methods[row.method.toLowerCase()]), file + ':' + row.key);
     }
   }
-  assert.equal(inventory.length, 190);
+  assert.equal(inventory.length, 192);
 });
 
 test('changing one login constant updates the actual Express route registration', async () => {

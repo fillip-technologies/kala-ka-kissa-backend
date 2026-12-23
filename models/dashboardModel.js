@@ -64,7 +64,7 @@ export default function dashboardModel() {
           url: superadmin ? `/creator-submissions?status=${item.status}` : null,
         })),
       ].filter(item => item.date);
-      const [orderCount, requestCount, vendorCount, enquiryCount, pendingRequests, unpaidOrders, fulfillment, orders, requests, vendors, enquiries] = await Promise.all([
+      const [orderCount, requestCount, vendorCount, enquiryCount, pendingRequests, unpaidOrders, fulfillment, applications, submissions, orders, requests, vendors, enquiries] = await Promise.all([
         db.order.count({ where: orderWhere }), db.userRequest.count({ where: requestWhere }), db.admin.count({ where: vendorWhere }),
         superadmin ? db.enquiry.count({ where: dated('createdAt') }) : 0,
         db.userRequest.count({ where: { ...requestScope, status: 'PENDING' } }),
@@ -73,6 +73,8 @@ export default function dashboardModel() {
           order_status: { in: ['CONFIRMED', 'PROCESSING', 'PARTIALLY_SHIPPED', 'SHIPPED', 'PARTIALLY_DELIVERED'] }, items: { some: {
           ...(!superadmin ? { vendor_id: account.id } : {}), product_type: { not: 'event' }, status: { in: ['CONFIRMED', 'PROCESSING'] },
         } } } }),
+        superadmin ? db.opportunityApplication.count({ where: { status: 'PENDING' } }) : 0,
+        superadmin ? db.opportunitySubmission.count({ where: { status: 'PENDING' } }) : 0,
         !type || type === 'order' ? db.order.findMany({ where: { AND: [orderWhere, cursorWhere('order', 'order_date', cursor)] },
           orderBy: [{ order_date: 'desc' }, { id: 'desc' }], take: activityPageSize + 1,
           select: { id: true, order_id: true, order_date: true, order_status: true, payment_status: true, total_amount: true,
@@ -120,7 +122,7 @@ export default function dashboardModel() {
       ], cursor);
       return {
         scope: superadmin ? 'superadmin' : 'vendor', range: { from: range.from, to: range.to, period: range.period }, periodCounts,
-        pending: { requests: pendingRequests, unpaidOrders, fulfillment,
+        pending: { requests: pendingRequests, unpaidOrders, fulfillment, applications, submissions,
           kyc: kycRows.filter(item => item.status === 'PENDING').length,
           vendor: kycRows.filter(item => ['PENDING', 'NOT_SUBMITTED'].includes(item.status)).length,
           profile: profileRows.filter(item => item.status === 'PENDING').length, content: contentRows.filter(item => item.status === 'PENDING').length },

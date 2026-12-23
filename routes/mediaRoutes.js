@@ -7,4 +7,5 @@ const router = Router();
 const controller = mediaController();
 router.get(ADMIN_ENDPOINTS.MEDIA, requireSuperadmin, controller.index);
 router.post(ADMIN_ENDPOINTS.MEDIA, requireSuperadmin, imageUpload, controller.store);
+router.post(ADMIN_ENDPOINTS.MEDIA_BY_NAME_DELETE, requireSuperadmin, controller.destroy);
 export default router;

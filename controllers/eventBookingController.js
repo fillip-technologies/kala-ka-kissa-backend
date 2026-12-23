@@ -7,8 +7,12 @@ export default function eventBookingController() {
   async function list(req, res, next, userId) {
     try {
       const status = req.query.status ? check.choice(req.query.status, 'status', ['PENDING_PAYMENT', 'CONFIRMED', 'CANCELLED', 'EXPIRED', 'PAYMENT_REVIEW']) : '';
-      return res.json(await model.list(userId, check.integer(req.query.page || 1, 'page', 1, 100000), status,
-        req.query.eventId ? check.recordId(req.query.eventId) : null));
+      const page = check.integer(req.query.page || 1, 'page', 1, 100000);
+      const eventId = req.query.eventId ? check.recordId(req.query.eventId) : null;
+      if (userId !== null) return res.json(await model.list(userId, page, status, eventId));
+      const q = String(req.query.q || '').trim().slice(0, 100);
+      const [bookings, summary] = await Promise.all([model.list(null, page, status, eventId, q), model.adminSummary(eventId, q)]);
+      return res.json({ ...bookings, ...summary });
     } catch (error) { next(error); }
   }
   return {

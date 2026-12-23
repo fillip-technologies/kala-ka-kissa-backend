@@ -9,6 +9,16 @@ import { eventAvailable } from '../utils/eventBooking.js';
 const problem = (status, message) => Object.assign(new Error(message), { status });
 const eventItems = { some: { product_type: 'event' } };
 
+// userId null = every customer (admin only). q searches the booking number and the customer.
+function bookingWhere({ userId = null, status = '', eventId = null, q = '' }) {
+  return {
+    items: eventId ? { some: { product_type: 'event', product_id: eventId } } : eventItems,
+    ...(userId === null ? {} : { user_id: userId }),
+    ...(status ? { order_status: status } : {}),
+    ...(q ? { OR: [{ order_id: { contains: q } }, { user: { name: { contains: q } } }, { user: { email: { contains: q } } }] } : {}),
+  };
+}
+
 export default function eventBookingModel() {
   return {
     async book(userId, eventId, quantity, mobile, key, expectedPrice) {
@@ -87,12 +97,19 @@ export default function eventBookingModel() {
         return customerOrder(order);
       }, { isolationLevel: 'ReadCommitted', timeout: 25000 });
     },
-    async list(userId, page, status = '', eventId = null) {
-      const where = {
-        items: eventId ? { some: { product_type: 'event', product_id: eventId } } : eventItems,
-        ...(userId === null ? {} : { user_id: userId }),
-        ...(status ? { order_status: status } : {}),
+    // For the admin page: bookings per status (ignores the status filter) and the events that have bookings.
+    async adminSummary(eventId = null, q = '') {
+      const [groups, events] = await Promise.all([
+        db.order.groupBy({ by: ['order_status'], where: bookingWhere({ eventId, q }), _count: { _all: true } }),
+        db.orderItem.findMany({ where: { product_type: 'event' }, distinct: ['product_id'], orderBy: { id: 'desc' }, select: { product_id: true, title: true } }),
+      ]);
+      return {
+        counts: Object.fromEntries(groups.map(group => [group.order_status, group._count._all])),
+        events: events.map(item => ({ id: item.product_id, title: item.title })),
       };
+    },
+    async list(userId, page, status = '', eventId = null, q = '') {
+      const where = bookingWhere({ userId, status, eventId, q });
       const [rows, total] = await Promise.all([
         db.order.findMany({ where, orderBy: { id: 'desc' }, skip: (page - 1) * 10, take: 10,
           include: { items: true, payments: true, ...(userId === null ? { user: { select: { name: true, email: true } } } : {}) } }),

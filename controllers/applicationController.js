@@ -3,7 +3,24 @@ import applicationModel from '../models/applicationModel.js';
 import opportunityModel from '../models/opportunityModel.js';
 import * as check from '../utils/siteValidation.js';
 import { disciplines } from '../config/siteFields.js';
+import { createXlsx } from '../utils/xlsx.js';
 import { savePrivateSample, removePrivateSample, privateSamplePath } from '../utils/privateSamples.js';
+
+const artForms = { visual: 'Visual Arts', music: 'Music', dance: 'Dance', theatre: 'Theatre & Acting', writing: 'Writing & Poetry', film: 'Film & Photography', craft: 'Crafts' };
+const statusNames = { PENDING: 'Pending', APPROVED: 'Approved', REJECTED: 'Rejected' };
+const indiaDate = value => value.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
+const exportColumns = [
+  { label: 'Name', width: 24, value: row => row.name },
+  { label: 'Email', width: 30, value: row => row.email },
+  { label: 'Phone', width: 17, value: row => row.phone },
+  { label: 'City', width: 16, value: row => row.city },
+  { label: 'Art form', width: 20, value: row => artForms[row.discipline] || row.discipline },
+  { label: 'Portfolio', width: 36, value: row => row.portfolio },
+  { label: 'Why they are applying', width: 60, value: row => row.note },
+  { label: 'Status', width: 12, value: row => statusNames[row.status] || row.status },
+  { label: 'Applied on', width: 14, value: row => indiaDate(row.createdAt) },
+  { label: 'Reference', width: 48, value: row => row.reference }
+];
 export default function applicationController() {
   const model = applicationModel();
   const opportunities = opportunityModel();
@@ -46,11 +63,21 @@ export default function applicationController() {
     async index(req, res, next) {
       try {
         const page = check.integer(req.query.page || 1, 'page', 1, 100000);
-        const [rows, total] = await Promise.all([model.listForAdmin(page), model.countForAdmin()]);
+        const status = req.query.status
+          ? check.choice(req.query.status, 'status', ['PENDING', 'APPROVED', 'REJECTED'])
+          : '';
+        const q = String(req.query.q || '').trim().slice(0, 100);
+        const filters = { status, q };
+        const [rows, total, counts] = await Promise.all([
+          model.listForAdmin(page, 10, filters),
+          model.countForAdmin(filters),
+          model.statusCounts(filters)
+        ]);
         return res.json({
           rows,
           total,
-          page
+          page,
+          counts
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
@@ -67,6 +94,16 @@ export default function applicationController() {
         });
       } catch (error) {
         // One JSON error handler keeps 400/401/403/404/409/500 responses consistent.
+        return next(error);
+      }
+    },
+    async exportForOpportunity(req, res, next) {
+      try {
+        const opportunity = await opportunities.findById(check.recordId(req.params.id));
+        const rows = await model.listForOpportunity(opportunity.id);
+        const file = createXlsx('Applications', exportColumns, rows.map(row => exportColumns.map(column => column.value(row))));
+        return res.type('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').attachment(opportunity.slug + '-applications.xlsx').send(file);
+      } catch (error) {
         return next(error);
       }
     },

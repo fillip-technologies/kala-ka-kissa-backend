@@ -589,6 +589,12 @@
   },
   {
     "namespace": "ADMIN_ENDPOINTS",
+    "key": "SITE_OPPORTUNITIES_BY_ID_APPLICATIONS_EXPORT",
+    "method": "GET",
+    "file": "inboxRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
     "key": "MEDIA",
     "method": "GET",
     "file": "mediaRoutes.js"
@@ -596,6 +602,12 @@
   {
     "namespace": "ADMIN_ENDPOINTS",
     "key": "MEDIA",
+    "method": "POST",
+    "file": "mediaRoutes.js"
+  },
+  {
+    "namespace": "ADMIN_ENDPOINTS",
+    "key": "MEDIA_BY_NAME_DELETE",
     "method": "POST",
     "file": "mediaRoutes.js"
   },

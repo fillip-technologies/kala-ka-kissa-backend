@@ -306,6 +306,28 @@ for (const [name, tableName] of [
       }
     },
   );
+test('applicationModel: inbox includes the opportunity title; tab counts keep search but ignore status', async () => {
+  const model = models.application();
+  const table = db.opportunityApplication;
+  await model.listForAdmin(1, 10, { status: 'PENDING', q: 'mural' });
+  const list = argsOf(table.findMany);
+  assert.deepEqual(list.include, { opportunity: { select: { title: true } } });
+  assert.equal(list.where.status, 'PENDING');
+  assert.ok(list.where.OR.some((rule) => rule.opportunity?.title.contains === 'mural'));
+  table.groupBy = mock.fn(async () => [{ status: 'PENDING', _count: { _all: 2 } }]);
+  assert.deepEqual(await model.statusCounts({ status: 'APPROVED', q: 'mural' }), { PENDING: 2 });
+  assert.equal(argsOf(table.groupBy).where.status, undefined);
+});
+test('submissionModel: inbox search limits rows to matching ids; tab counts ignore status', async () => {
+  const model = models.submission();
+  const table = db.opportunitySubmission;
+  db.$queryRaw = mock.fn(async () => [{ id: 4 }]);
+  await model.listForAdmin(1, 10, { status: 'PENDING', q: 'mural' });
+  assert.deepEqual(argsOf(table.findMany).where, { status: 'PENDING', id: { in: [4] } });
+  table.groupBy = mock.fn(async () => [{ status: 'PENDING', _count: { _all: 2 } }]);
+  assert.deepEqual(await model.statusCounts({ status: 'APPROVED' }), { PENDING: 2 });
+  assert.deepEqual(argsOf(table.groupBy).where, {});
+});
 test('submissionModel: approve publishes once, removes contact fields, rejects expired, rejection unpublishes', async () => {
   const model = models.submission();
   db.opportunitySubmission.findUniqueOrThrow = async () => ({

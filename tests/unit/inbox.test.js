@@ -11,7 +11,9 @@ mockModel('enquiryModel', enquiries);
 enquiries.statusCounts = async () => ({ NEW: 0, READ: 0, RESOLVED: 0 });
 mockModel('feedbackModel', feedback);
 mockModel('submissionModel', submissions);
+submissions.statusCounts = async () => ({ PENDING: 0 });
 mockModel('applicationModel', applications);
+applications.statusCounts = async () => ({ PENDING: 0 });
 mockModel('opportunityModel', opportunities);
 mock.module(new URL('../../utils/images.js', import.meta.url), {
   exports: { saveImage: async () => '/test.jpg', uploadDir: '/unused' },
@@ -260,6 +262,32 @@ test('submissionController: on-site external submission stores optional contact/
   assert.equal(data.cover, '/test.jpg');
   assert.deepEqual(data.whatYouGet, ['Award']);
   assert.equal(result.payload, undefined);
+});
+test('applicationController: inbox passes status/search filters and rejects an unknown status', async () => {
+  applications.listForAdmin = mock.fn(async () => []);
+  applications.countForAdmin = mock.fn(async () => 0);
+  const result = success(
+    await invoke(applicationController().index, { query: { status: 'PENDING', q: ' Asha ' } }),
+  );
+  assert.deepEqual(applications.listForAdmin.mock.calls[0].arguments, [1, 10, { status: 'PENDING', q: 'Asha' }]);
+  assert.deepEqual(result.counts, { PENDING: 0 });
+  failure(await invoke(applicationController().index, { query: { status: 'NEW' } }), 422);
+});
+test('submissionController: inbox passes status/search filters and rejects an unknown status', async () => {
+  submissions.listForAdmin = mock.fn(async () => []);
+  submissions.countForAdmin = mock.fn(async () => 0);
+  success(await invoke(submissionController().index, { query: { status: 'PENDING', q: ' Mural ' } }));
+  assert.deepEqual(submissions.listForAdmin.mock.calls[0].arguments, [1, 10, { status: 'PENDING', q: 'Mural' }]);
+  failure(await invoke(submissionController().index, { query: { status: 'NEW' } }), 422);
+});
+test('applicationController: Excel export holds only the chosen opportunity and readable values', async () => {
+  opportunities.findById = async (id) => ({ id, slug: 'mural-call' });
+  applications.listForOpportunity = mock.fn(async () => [{ name: 'Asha', email: 'a@example.test', phone: '', city: 'Patna', discipline: 'visual', portfolio: 'https://example.test', note: 'Hello', status: 'PENDING', createdAt: new Date('2026-12-22T20:00:00Z'), reference: 'KKK-APP-1' }]);
+  const result = await invoke(applicationController().exportForOpportunity, { params: { id: '6' } });
+  const text = success(result).toString('utf8');
+  assert.deepEqual(applications.listForOpportunity.mock.calls[0].arguments, [6]);
+  assert.equal(result.attachment, 'mural-call-applications.xlsx');
+  for (const value of ['Asha', 'Visual Arts', 'Pending', '23 Dec 2026']) assert.ok(text.includes('>' + value + '<'), value);
 });
 test('applicationController: no sample is allowed; download lookup outage forwarded; private sample path returned only on protected download', async () => {
   opportunities.findPublished = async () => ({

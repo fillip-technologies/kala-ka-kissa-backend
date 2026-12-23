@@ -7,6 +7,7 @@ export default function opportunityModel() {
     },
     async listForAdmin(page, limit = 10) {
       return db.opportunity.findMany({
+        include: { _count: { select: { applications: true } } },
         orderBy: [{
           sortOrder: 'asc'
         }, {

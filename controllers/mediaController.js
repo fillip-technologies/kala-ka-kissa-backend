@@ -14,6 +14,16 @@ export default function mediaController() {
         return next(error);
       }
     },
+    async destroy(req, res, next) {
+      try {
+        await model.deleteImage(req.params.name);
+        return res.json({
+          message: 'Image deleted'
+        });
+      } catch (error) {
+        return next(error);
+      }
+    },
     async store(req, res, next) {
       try {
         if (!req.file) invalid('Choose an image');

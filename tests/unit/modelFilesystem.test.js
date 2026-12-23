@@ -2,6 +2,8 @@ import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 const io = { readdir: async () => [], stat: async () => ({ size: 100 }) };
 mock.module('node:fs/promises', { exports: { default: io } });
+const db = {};
+mock.module(new URL('../../config/db.js', import.meta.url), { exports: { db } });
 const { default: mediaModel } = await import('../../models/mediaModel.js');
 test('mediaModel: absent image directory is empty, permission/disk errors are forwarded', async () => {
   io.readdir = async () => {
@@ -13,6 +15,22 @@ test('mediaModel: absent image directory is empty, permission/disk errors are fo
     throw denied;
   };
   await assert.rejects(mediaModel().listImages(), (error) => error === denied);
+});
+test('mediaModel: delete refuses paths, built-in files and images still in use', async () => {
+  io.unlink = mock.fn(async () => {});
+  db.$queryRaw = async () => [{ tableName: 'NewsArticle', columnName: 'cover' }, { tableName: 'NewsArticle', columnName: 'body' }];
+  db.$queryRawUnsafe = mock.fn(async () => [{ found: 1 }]);
+  for (const name of ['../server.jpg', 'a/b.jpg', '..\\x.png', 'notes.txt', '.jpg'])
+    await assert.rejects(mediaModel().deleteImage(name), { status: 422 });
+  await assert.rejects(mediaModel().deleteImage('used.jpg'), { status: 409, message: /Art news/ });
+  assert.equal(io.unlink.mock.callCount(), 0);
+  assert.deepEqual(db.$queryRawUnsafe.mock.calls[0].arguments.slice(1), ['used.jpg', 'used.jpg']);
+  db.$queryRawUnsafe = async () => [];
+  await mediaModel().deleteImage('free.jpg');
+  assert.match(io.unlink.mock.calls[0].arguments[0], /uploads[\\/]free\.jpg$/);
+  db.$queryRawUnsafe = async () => { throw new Error('Database down'); };
+  await assert.rejects(mediaModel().deleteImage('free.jpg'), /Database down/);
+  assert.equal(io.unlink.mock.callCount(), 1);
 });
 test('mediaModel: nested public images are encoded; non-image and symlink entries excluded', async () => {
   const entry = (name, type) => ({

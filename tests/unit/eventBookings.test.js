@@ -30,8 +30,10 @@ test('eventBookingController: history is owner scoped, admin can filter all even
   const calls = [];
   model.list = async (...args) => { calls.push(args); return { rows: [], total: 0 }; };
   await invoke(controller.mine, { account: { id: 7 }, query: { page: '2', status: 'CONFIRMED', eventId: '3', userId: 99 } });
-  await invoke(controller.index);
-  assert.deepEqual(calls, [[7, 2, 'CONFIRMED', 3], [null, 1, '', null]]);
+  model.adminSummary = async (...args) => { calls.push(args); return { counts: { CONFIRMED: 2 }, events: [] }; };
+  const admin = await invoke(controller.index, { query: { eventId: '3', q: ' Asha ' } });
+  assert.deepEqual(calls, [[7, 2, 'CONFIRMED', 3], [null, 1, '', 3, 'Asha'], [3, 'Asha']]);
+  assert.deepEqual(admin.body.counts, { CONFIRMED: 2 });
   model.list = async () => { throw new Error('Database unavailable'); };
   assert.equal((await invoke(controller.mine)).error?.message, 'Database unavailable');
 });

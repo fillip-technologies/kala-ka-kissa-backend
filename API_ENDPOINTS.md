@@ -102,8 +102,10 @@ Generated from `shared/apiEndpoints.js`. Edit constants there; run `npm run docs
 | GET | `/api/admin/site/inbox/applications` | `ADMIN_ENDPOINTS.SITE_INBOX_APPLICATIONS` | routes/inboxRoutes.js |
 | POST | `/api/admin/site/inbox/applications/:id/review` | `ADMIN_ENDPOINTS.SITE_INBOX_APPLICATIONS_BY_ID_REVIEW` | routes/inboxRoutes.js |
 | GET | `/api/admin/site/applications/:id/sample` | `ADMIN_ENDPOINTS.SITE_APPLICATIONS_BY_ID_SAMPLE` | routes/inboxRoutes.js |
+| GET | `/api/admin/site/opportunities/:id/applications.xlsx` | `ADMIN_ENDPOINTS.SITE_OPPORTUNITIES_BY_ID_APPLICATIONS_EXPORT` | routes/inboxRoutes.js |
 | GET | `/api/admin/media` | `ADMIN_ENDPOINTS.MEDIA` | routes/mediaRoutes.js |
 | POST | `/api/admin/media` | `ADMIN_ENDPOINTS.MEDIA` | routes/mediaRoutes.js |
+| POST | `/api/admin/media/:name/delete` | `ADMIN_ENDPOINTS.MEDIA_BY_NAME_DELETE` | routes/mediaRoutes.js |
 | GET | `/api/admin/mytestroute` | `ADMIN_ENDPOINTS.MYTESTROUTE` | routes/myRoutes.js |
 | GET | `/api/admin/site/news` | `ADMIN_ENDPOINTS.SITE_NEWS` | routes/newsRoutes.js |
 | GET | `/api/admin/site/news/edit/new` | `ADMIN_ENDPOINTS.SITE_NEWS_EDIT_NEW` | routes/newsRoutes.js |

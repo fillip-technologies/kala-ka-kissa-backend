@@ -20,4 +20,5 @@ router.post(ADMIN_ENDPOINTS.SITE_INBOX_SUBMISSIONS_BY_ID_REVIEW, requireSuperadm
 router.get(ADMIN_ENDPOINTS.SITE_INBOX_APPLICATIONS, requireSuperadmin, applications.index);
 router.post(ADMIN_ENDPOINTS.SITE_INBOX_APPLICATIONS_BY_ID_REVIEW, requireSuperadmin, applications.review);
 router.get(ADMIN_ENDPOINTS.SITE_APPLICATIONS_BY_ID_SAMPLE, requireSuperadmin, applications.download);
+router.get(ADMIN_ENDPOINTS.SITE_OPPORTUNITIES_BY_ID_APPLICATIONS_EXPORT, requireSuperadmin, applications.exportForOpportunity);
 export default router;
