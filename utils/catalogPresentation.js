@@ -1,5 +1,5 @@
 import { cropData, galleryViews } from './presentation.js';
-import { CONDITION_LABELS, isPreOwned, publicInfo } from './artworkCondition.js';
+import { CONDITION_LABELS, isPreOwned, publicInfo, resolvePaintingOrientation } from './artworkCondition.js';
 // Numeric slugs remain stable when a title changes; React routes already accept a slug.
 export function artistData(row) {
   if (!row) return null;
@@ -58,6 +58,7 @@ export function paintingData(row) {
       position: row.additional_information?.presentation?.imagePosition
     }).position,
     ratio: row.additional_information?.presentation?.ratio || "4 / 5",
+    orientation: resolvePaintingOrientation(row),
     featured: row.featured,
     views: galleryViews(row, true),
     description: row.about,

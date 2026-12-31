@@ -628,3 +628,47 @@ model UserRequest {
   @@index([status, typeId, createdAt])
   @@index([categoryKind, categoryId, createdAt])
 }
+
+// Real-time chat (buyer/customer <-> seller/vendor on products, and vendor <-> superadmin).
+// Superadmin can inspect all conversation histories.
+model ChatThread {
+  id              Int           @id @default(autoincrement())
+  kind            String        @db.VarChar(30) // 'PRODUCT' | 'VENDOR_ADMIN'
+  productType     String?       @db.VarChar(15) // 'painting' | 'craft'
+  productId       Int?
+  productTitle    String?       @db.VarChar(255)
+  productImage    String?       @db.VarChar(500)
+  buyerUserId     Int?
+  buyerName       String?       @db.VarChar(191)
+  sellerAdminId   Int?
+  sellerName      String?       @db.VarChar(191)
+  vendorAdminId   Int?
+  vendorName      String?       @db.VarChar(191)
+  lastMessageText String        @default("") @db.VarChar(500)
+  lastMessageAt   DateTime      @default(now())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  messages        ChatMessage[]
+
+  @@index([kind, lastMessageAt])
+  @@index([buyerUserId, lastMessageAt])
+  @@index([sellerAdminId, lastMessageAt])
+  @@index([vendorAdminId, lastMessageAt])
+  @@index([productType, productId])
+}
+
+model ChatMessage {
+  id         Int        @id @default(autoincrement())
+  threadId   Int
+  thread     ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  senderType String     @db.VarChar(20) // 'USER' | 'VENDOR' | 'ADMIN'
+  senderId   Int
+  senderName String     @db.VarChar(191)
+  body       String     @db.Text
+  isRead     Boolean    @default(false)
+  readAt     DateTime?
+  createdAt  DateTime   @default(now())
+
+  @@index([threadId, createdAt])
+  @@index([threadId, isRead, senderType])
+}

@@ -1,3 +1,4 @@
+import chatRoutes from './chatRoutes.js';
 import userRequestRoutes from './userRequestRoutes.js';
 import creatorRoutes from './creatorRoutes.js';
 import eventBookingRoutes from './eventBookingRoutes.js';
@@ -19,6 +20,7 @@ import deliveryRoutes from './deliveryRoutes.js';
 import commerceAdminController from '../controllers/commerceAdminController.js';
 const router = Router();
 router.get(PUBLIC_ENDPOINTS.PAYMENT_GATEWAYS, commerceAdminController().gateways);
+router.use(chatRoutes);
 router.use(userRequestRoutes);
 router.use(creatorRoutes);
 router.use(eventBookingRoutes);
