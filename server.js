@@ -17,6 +17,7 @@ import { originGuard } from './middleware/auth.js';
 import { db } from './config/db.js';
 import paymentCallbackRoutes from './routes/paymentCallbackRoutes.js';
 import { reconcilePayments } from './payments/service.js';
+import { attachChatWebSocket } from './utils/chatHub.js';
 const dir = path.dirname(fileURLToPath(import.meta.url)),
   root = dir;
 if (
@@ -118,6 +119,7 @@ const port = Number(process.env.PORT || new URL(APP_CONFIG.backendOrigin).port |
 const server = app.listen(port, () =>
   console.log(`Backend ready on http://localhost:${port}`),
 );
+attachChatWebSocket(server);
 const reconciliationTimer = setInterval(() => {
   reconcilePayments().catch((error) =>
     console.error('Payment reconciliation:', error.message),

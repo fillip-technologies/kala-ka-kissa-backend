@@ -42,3 +42,50 @@ export function applyConditionChoice(info, choice) {
   else if (isPreOwned(next.condition)) delete next.condition;
   return next;
 }
+
+export const PAINTING_ORIENTATIONS = ['PORTRAIT', 'LANDSCAPE'];
+
+export const isValidOrientation = (orientation) =>
+  PAINTING_ORIENTATIONS.includes(String(orientation || '').trim().toUpperCase());
+
+/**
+ * Apply the admin form's "Orientation" select to the product's additional information.
+ * Allowed values: 'PORTRAIT', 'LANDSCAPE', or '' (clears the saved orientation).
+ * `undefined` (field not sent, e.g. an older client) leaves the info untouched.
+ */
+export function applyOrientationChoice(info, choice) {
+  if (choice === undefined) return info;
+  const value = String(choice).trim().toUpperCase();
+  if (value && !PAINTING_ORIENTATIONS.includes(value)) return null;
+  const next = { ...info };
+  if (value) next.orientation = value;
+  else delete next.orientation;
+  return next;
+}
+
+/**
+ * Resolve normalized public orientation ('portrait' | 'landscape') for a painting.
+ * Prefers explicit admin-set `additional_information.orientation`, then `presentation.ratio`,
+ * then parsed `size` dimensions (width vs height).
+ */
+export function resolvePaintingOrientation(row) {
+  const explicit = String(row?.additional_information?.orientation || '').trim().toUpperCase();
+  if (explicit === 'PORTRAIT') return 'portrait';
+  if (explicit === 'LANDSCAPE') return 'landscape';
+  const ratio = String(row?.additional_information?.presentation?.ratio || '');
+  const rm = /(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(ratio);
+  if (rm) {
+    const rw = Number(rm[1]);
+    const rh = Number(rm[2]);
+    if (rw > rh) return 'landscape';
+    if (rh > rw) return 'portrait';
+  }
+  const sm = /(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i.exec(String(row?.size || ''));
+  if (sm) {
+    const sw = Number(sm[1]);
+    const sh = Number(sm[2]);
+    if (sw > sh) return 'landscape';
+    if (sh > sw) return 'portrait';
+  }
+  return 'portrait';
+}

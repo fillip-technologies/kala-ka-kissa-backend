@@ -1,3 +1,5 @@
+import adminChatRoutes from './adminChatRoutes.js';
+import aiSettingsRoutes from './aiSettingsRoutes.js';
 import requestAdminRoutes from './requestAdminRoutes.js';
 import creatorAdminRoutes from './creatorAdminRoutes.js';
 import eventBookingAdminRoutes from './eventBookingAdminRoutes.js';
@@ -47,6 +49,8 @@ const router = Router();
 router.use(adminAuthRoutes);
 router.use(protect('admin'));
 router.use(requireApprovedVendor);
+router.use(adminChatRoutes);
+router.use(aiSettingsRoutes);
 router.use(eventBookingAdminRoutes);
   router.use(requestAdminRoutes);
   router.use(creatorAdminRoutes);
